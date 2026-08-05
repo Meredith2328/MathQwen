@@ -142,6 +142,13 @@ Qwen3-0.6B 的智能体能力。基于 verl 的多轮工具调用框架
 （`examples/data_preprocess/gsm8k_tool_agent_loop.py` / `agent_loop_get_started`），
 结果记录于 `results/agent/`。
 
+> 状态（2026-08-06，GPU 额度受限提前收尾）：已确认可跑通——BFCL 风格函数调用基准
+> （12 个虚拟工具：calculator/weather/datetime/unit/currency/search/wikipedia/email/
+> alarm/reminder/calendar/translate），Qwen3-0.6B 用 TRL GRPO + LoRA 训练 6 步冒烟成功
+> （45.8 s，loss 收敛，wandb run `agent_grpo_smoke`）。完整基线→GRPO→评估未跑，
+> 数据（400/150）、训练脚本（`remote/step240-245_*`）与冒烟 checkpoint 已保存，
+> 环境释放后可继续。
+
 ## 8. 监控与发布
 
 - wandb：所有训练同步至 `10pi-fudan-university-school-of-management/agenticrl`

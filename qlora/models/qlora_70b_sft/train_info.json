@@ -1,0 +1,10 @@
+{
+  "exp": "qlora_70b_sft",
+  "model": "Qwen2.5-72B-Instruct (bnb-4bit QLoRA)",
+  "lora_r": 16,
+  "max_steps": 40,
+  "global_batch": 8,
+  "max_memory_allocated_gb": 17.44,
+  "train_loss_first": 2.247623920440674,
+  "train_loss_last": -1.0
+}
