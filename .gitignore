@@ -22,3 +22,4 @@ __pycache__/
 # local runtime
 wandb/
 .wandb/
+showcase/shot_*.png
