@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 11 Agentic-RL 最优 checkpoint 效果展示</title>
+<style>
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; margin: 0; background: #f5f7fa; color: #222; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { font-size: 26px; border-bottom: 3px solid #54a24b; padding-bottom: 10px; }
+  h2 { font-size: 20px; margin-top: 42px; color: #1f4e2e; }
+  .card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); padding: 20px; margin: 18px 0; }
+  img { max-width: 100%; height: auto; border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid #dde3e9; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef6ef; }
+  .ok { color: #1a7f37; font-weight: bold; }
+  .bad { color: #c0392b; font-weight: bold; }
+  .kpi { display: flex; gap: 16px; flex-wrap: wrap; }
+  .kpi div { flex: 1; min-width: 150px; background: #eef6ef; border-radius: 8px; padding: 14px; text-align: center; }
+  .kpi .num { font-size: 30px; font-weight: bold; color: #1a7f37; }
+  .kpi .lab { font-size: 13px; color: #444; margin-top: 4px; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Chapter 11 · Agentic-RL：最优 checkpoint 效果展示</h1>
+  <p>任务：GSM8K 数学推理 GRPO · 模型：Qwen3-0.6B · 硬件：双卡 RTX 5090（sm_120）</p>
+
+  <div class="kpi">
+    <div><div class="num">68.8%</div><div class="lab">Verl GRPO 测试集准确率（500 题）</div></div>
+    <div><div class="num">+26.6pp</div><div class="lab">相对基座（42.2%）的提升</div></div>
+    <div><div class="num">147</div><div class="lab">基座做错 → 训练后做对的题数</div></div>
+    <div><div class="num">仅 14</div><div class="lab">训练后退化的题数</div></div>
+    <div><div class="num">27 min</div><div class="lab">达到该效果的训练时长（45 步）</div></div>
+  </div>
+
+  <h2>1. 四框架对比</h2>
+  <div class="card"><img src="fig_framework_compare.png" alt="framework comparison"></div>
+
+  <h2>2. 最优 checkpoint 的训练曲线（Verl）</h2>
+  <div class="card"><img src="fig_verl_curve.png" alt="verl training curve"></div>
+  <p>验证集准确率从 18.6%（初始）单调上升到 68.6%（step 45），测试集 68.8%，无策略坍塌。</p>
+
+  <h2>3. 典型样例：基座 vs 最优 checkpoint</h2>
+  <div class="card"><img src="fig_case_study.png" alt="case study"></div>
+
+  <h2>4. 直观指标</h2>
+  <div class="card">
+    <p>在 500 道测试题中，<b>147 道</b>基座模型答错、Verl GRPO 训练后答对（学习收益），
+    仅 <b>14 道</b> 出现退化（训练噪声）。净正确题数 +133。</p>
+    <table>
+      <tr><th>指标</th><th>基座 Qwen3-0.6B</th><th>Verl GRPO 最优 checkpoint</th></tr>
+      <tr><td>GSM8K test 准确率</td><td>42.2%</td><td class="ok">68.8%</td></tr>
+      <tr><td>平均响应长度</td><td>304.6 token</td><td>199.6 token</td></tr>
+      <tr><td>答错 → 答对</td><td>–</td><td class="ok">147 题</td></tr>
+      <tr><td>答对 → 答错</td><td>–</td><td class="bad">14 题</td></tr>
+    </table>
+  </div>
+
+  <p style="color:#777;font-size:13px">完整实验、消融、日志与论文见仓库根目录；所有训练曲线同步于 wandb
+  <code>10pi-fudan-university-school-of-management/agenticrl</code>。</p>
+</div>
+</body>
+</html>

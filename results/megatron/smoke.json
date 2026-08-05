@@ -1,0 +1,25 @@
+{
+  "track": "megatron",
+  "experiment": "smoke",
+  "status": "success",
+  "exit_code": 0,
+  "notes": "megatron native GRPO smoke: 2 steps local/unfused 2gpu",
+  "log": "/mnt/data/projects/chap11/megatron/logs/smoke.log",
+  "config": {},
+  "train": {},
+  "gpu": {
+    "gpu0_util_avg": 27.7,
+    "gpu0_util_max": 100.0,
+    "gpu0_mem_avg_mb": 15658,
+    "gpu0_mem_peak_mb": 20018.0,
+    "samples": 1158
+  },
+  "metrics": {
+    "eval_accuracy": null,
+    "eval_avg_reward": null,
+    "eval_avg_response_length": null,
+    "eval_num_samples": null
+  },
+  "eval_json": "{}",
+  "wall_time_s": 1446
+}

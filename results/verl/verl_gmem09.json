@@ -1,0 +1,25 @@
+{
+  "track": "verl",
+  "experiment": "verl_gmem09",
+  "status": "failed",
+  "exit_code": 1,
+  "notes": "verl ablation verl_gmem09",
+  "log": "/mnt/data/projects/chap11/verl/logs/verl_gmem09.log",
+  "config": {},
+  "train": {},
+  "gpu": {
+    "gpu0_util_avg": 0.0,
+    "gpu0_util_max": 0.0,
+    "gpu0_mem_avg_mb": 4415,
+    "gpu0_mem_peak_mb": 32109.0,
+    "samples": 58
+  },
+  "metrics": {
+    "eval_accuracy": null,
+    "eval_avg_reward": null,
+    "eval_avg_response_length": null,
+    "eval_num_samples": null
+  },
+  "eval_json": "{}",
+  "wall_time_s": 145
+}

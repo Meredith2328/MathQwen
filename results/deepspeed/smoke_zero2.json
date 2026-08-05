@@ -1,0 +1,19 @@
+{
+  "track": "deepspeed",
+  "experiment": "smoke_zero2",
+  "status": "success",
+  "exit_code": 0,
+  "notes": "smoke test zeRO-2 2gpu",
+  "log": "/mnt/data/projects/chap11/deepspeed/logs/smoke_zero2.log",
+  "config": {},
+  "train": {},
+  "gpu": {},
+  "metrics": {
+    "eval_accuracy": null,
+    "eval_avg_reward": null,
+    "eval_avg_response_length": null,
+    "eval_num_samples": null
+  },
+  "eval_json": "{}",
+  "wall_time_s": 54
+}

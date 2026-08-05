@@ -1,0 +1,1462 @@
+=== exp verl_gmem09 start Wed Aug  5 10:40:31 CST 2026 ===
+cmd: cd /mnt/data/projects/chap11/verl && EXPERIMENT_NAME=verl_gmem09 TOTAL_EPOCHS=2 TRAIN_BATCH_SIZE=64 PPO_MINI_BATCH_SIZE=64 PPO_MAX_TOKEN_LEN_PER_GPU=8192 ROLLOUT_GPU_MEM_UTIL=0.45 MAX_RESPONSE_LENGTH=512 NGPUS_PER_NODE=2 ROLLOUT_TP=1 ROLLOUT_GPU_MEM_UTIL=0.9 bash run_qwen3_0_6b_fsdp.sh
+[gpu_run 10:40:31] acquired GPU(s) CUDA_VISIBLE_DEVICES=0,1
+[gpu_run] cmd: cd /mnt/data/projects/chap11/verl && EXPERIMENT_NAME=verl_gmem09 TOTAL_EPOCHS=2 TRAIN_BATCH_SIZE=64 PPO_MINI_BATCH_SIZE=64 PPO_MAX_TOKEN_LEN_PER_GPU=8192 ROLLOUT_GPU_MEM_UTIL=0.45 MAX_RESPONSE_LENGTH=512 NGPUS_PER_NODE=2 ROLLOUT_TP=1 ROLLOUT_GPU_MEM_UTIL=0.9 bash run_qwen3_0_6b_fsdp.sh
+/mnt/data/projects/verl/verl/trainer/main_ppo.py:181: UserWarning: Disabled critic as algorithm.adv_estimator != gae. If it is not intended, please set critic.enable=True
+  use_critic=need_critic(config),
+2026-08-05 10:40:46,087	INFO worker.py:2015 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+[36m(TaskRunnerV1 pid=1005937)[0m /mnt/data/projects/verl/verl/workers/engine/mindspeed/transformer_impl.py:24: UserWarning: NPU not support router replay for now.
+[36m(TaskRunnerV1 pid=1005937)[0m   from verl.utils.megatron.router_replay_patch import RouterReplay
+[validate_config] All configuration checks passed successfully!
+ray init kwargs: {'num_cpus': None, 'runtime_env': {'env_vars': {'TOKENIZERS_PARALLELISM': 'true', 'NCCL_DEBUG': 'WARN', 'VLLM_LOGGING_LEVEL': 'WARN', 'VLLM_ALLOW_RUNTIME_LORA_UPDATING': 'true', 'VLLM_DISABLE_COMPILE_CACHE': '1', 'HCCL_HOST_SOCKET_PORT_RANGE': 'auto', 'HCCL_NPU_SOCKET_PORT_RANGE': 'auto', 'HSA_NO_SCRATCH_RECLAIM': '1', 'PYTHONHASHSEED': '0', 'VERL_FULL_DETERMINISM': '0', 'VLLM_BATCH_INVARIANT': '0', 'VERL_RL_INSIGHT_ENABLE': '0'}, 'working_dir': None}}
+[36m(TaskRunnerV1 pid=1005937)[0m {'actor_rollout_ref': {'actor': {'_target_': 'verl.workers.config.FSDPActorConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'calculate_entropy': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'calculate_sum_pi_squared': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'checkpoint': {'_target_': 'verl.trainer.config.CheckpointConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                 'async_save': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                 'load_contents': ['model',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                   'optimizer',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                   'extra'],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                 'save_contents': ['model',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                   'optimizer',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                   'extra'],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                 'strict': True},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'clip_ratio': 0.2,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'clip_ratio_c': 3.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'clip_ratio_high': 0.2,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'clip_ratio_low': 0.2,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'data_loader_seed': 42,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'entropy_checkpointing': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'entropy_coeff': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'entropy_from_logits_chunk_size': 2048,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'entropy_from_logits_with_chunking': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'freeze_vision_tower': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'fsdp_config': {'_target_': 'verl.workers.config.FSDPEngineConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'dtype': 'bfloat16',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'entropy_checkpointing': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'entropy_from_logits_chunk_size': 2048,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'entropy_from_logits_with_chunking': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'forward_only': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'forward_prefetch': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'fsdp_size': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'full_determinism': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'model_dtype': 'fp32',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'offload_policy': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'optimizer_offload': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'param_offload': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'qat': {'_target_': 'verl.workers.config.QATEngineConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                          'activation_observer': 'static_minmax',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                          'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                          'group_size': 16,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                          'ignore_patterns': ['lm_head',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                              'embed_tokens',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                              're:.*mlp.gate$'],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                          'mode': 'w4a16',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                          'quantization_config_path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'reshard_after_forward': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'seed': 42,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'strategy': 'fsdp',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'use_orig_params': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'use_torch_compile': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'grad_clip': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'kl_loss_coef': 0.001,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'kl_loss_type': 'low_var_kl',
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'loss_agg_mode': 'token-mean',
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'loss_scale_factor': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'optim': {'_target_': 'verl.workers.config.FSDPOptimizerConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'betas': [0.9, 0.999],
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'clip_grad': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'lr': 1e-06,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'lr_scheduler_type': 'constant',
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'lr_warmup_steps': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'min_lr_ratio': 0.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'num_cycles': 0.5,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'optimizer': 'AdamW',
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'optimizer_impl': 'torch.optim',
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'override_optimizer_config': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'total_training_steps': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'warmup_style': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'weight_decay': 0.01,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'zero_indexed_step': True},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'policy_loss': {'_target_': 'verl.workers.config.PolicyLossConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'clip_cov_lb': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'clip_cov_ratio': 0.0002,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'clip_cov_ub': 5.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'kl_cov_ratio': 0.0002,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'loss_mode': 'vanilla',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'ppo_kl_coef': 0.1},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'ppo_epochs': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'ppo_max_token_len_per_gpu': 8192,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'ppo_micro_batch_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'ppo_micro_batch_size_per_gpu': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'ppo_mini_batch_size': 64,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                               'all_ranks': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                               'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                               'ranks': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                               'save_path': 'outputs/profile',
+[36m(TaskRunnerV1 pid=1005937)[0m                                               'tool': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                               'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                       'analysis': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                       'contents': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                       'discrete': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                       'level': 'level0'},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                               'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                        'discrete': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                               'precision_debugger': {'_target_': 'verl.utils.profiler.config.PrecisionDebuggerToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                      'config_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                      'stages': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                      'steps': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                      'strict': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                               'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                         'contents': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                         'discrete': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                         'schedule': {'_target_': 'verl.utils.profiler.config.TorchProfilerScheduleConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                      'active': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                      'repeat': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                      'skip_first': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                      'wait': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                      'warmup': 0}},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                               'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                'stack_depth': 32,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'qat': {'activation_observer': 'static_minmax',
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'group_size': 16,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'ignore_patterns': ['lm_head',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                              'embed_tokens',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                              're:.*mlp.gate$'],
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'mode': 'w4a16',
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'quantization_config_path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'rollout_n': 8,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'router_replay': {'_target_': 'verl.workers.config.RouterReplayConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                    'mode': 'disabled',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                    'record_file': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                    'replay_file': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'shuffle': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'strategy': 'fsdp',
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'tau_neg': 1.05,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'tau_pos': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'use_dynamic_bsz': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'use_fused_kernels': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'use_kl_loss': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'use_prefix_grouper': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'use_remove_padding': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'use_torch_compile': True},
+[36m(TaskRunnerV1 pid=1005937)[0m                        'hybrid_engine': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                        'model': {'_target_': 'verl.workers.config.HFModelConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'custom_chat_template': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'enable_activation_offload': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'enable_gradient_checkpointing': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'exclude_modules': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'external_lib': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'fused_kernel_options': {'impl_backend': 'torch'},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'hf_config_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'lora': {'a2a_experimental': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'adapter_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'alpha': 32,
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'dropout': 0.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'dropout_position': 'pre',
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'dtype': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'exclude_modules': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'freeze_language_model': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'freeze_vision_model': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'freeze_vision_projection': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'lora_A_init_method': 'xavier',
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'lora_B_init_method': 'zero',
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'merge': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'rank': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'target_modules': ['linear_qkv',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                              'linear_proj',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                              'linear_fc1',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                              'linear_fc2'],
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'type': 'lora'},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'lora_adapter_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'lora_alpha': 16,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'lora_rank': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'mtp': {'_target_': 'verl.workers.config.MtpConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'detach_encoder': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'enable_rollout': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'enable_train': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'method': 'mtp',
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'mtp_loss_scaling_factor': 0.1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'num_speculative_tokens': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'speculative_algorithm': 'EAGLE',
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'speculative_eagle_topk': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'speculative_num_draft_tokens': 4,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'speculative_num_steps': 3},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'override_config': {},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'path': 'Qwen/Qwen3-0.6B',
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'target_modules': 'all-linear',
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'tiled_mlp': {'enabled': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'num_shards': 4},
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'tokenizer_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'trust_remote_code': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'use_fused_kernels': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'use_liger': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'use_remove_padding': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'use_shm': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                        'nccl_timeout': 600,
+[36m(TaskRunnerV1 pid=1005937)[0m                        'ref': {'_target_': 'verl.workers.config.FSDPActorConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                'entropy_checkpointing': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'entropy_from_logits_chunk_size': 2048,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'entropy_from_logits_with_chunking': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'fsdp_config': {'_target_': 'verl.workers.config.FSDPEngineConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'dtype': 'bfloat16',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'entropy_checkpointing': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'entropy_from_logits_chunk_size': 2048,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'entropy_from_logits_with_chunking': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'forward_only': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'forward_prefetch': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'fsdp_size': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'full_determinism': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'model_dtype': 'fp32',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'offload_policy': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'optimizer_offload': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'param_offload': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'qat': {'_target_': 'verl.workers.config.QATEngineConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                        'activation_observer': 'static_minmax',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                        'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                        'group_size': 16,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                        'ignore_patterns': ['lm_head',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                            'embed_tokens',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                            're:.*mlp.gate$'],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                        'mode': 'w4a16',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                        'quantization_config_path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'reshard_after_forward': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'seed': 42,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'strategy': 'fsdp',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'use_orig_params': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'use_torch_compile': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunnerV1 pid=1005937)[0m                                'log_prob_max_token_len_per_gpu': 8192,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'log_prob_micro_batch_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'log_prob_micro_batch_size_per_gpu': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'log_prob_use_dynamic_bsz': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                             'all_ranks': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                             'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                             'ranks': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                             'save_path': 'outputs/profile',
+[36m(TaskRunnerV1 pid=1005937)[0m                                             'tool': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                             'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                     'analysis': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                     'contents': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                     'discrete': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                     'level': 'level0'},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                             'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'discrete': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                             'precision_debugger': {'_target_': 'verl.utils.profiler.config.PrecisionDebuggerToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'config_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'stages': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'steps': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'strict': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                             'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                       'contents': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                       'discrete': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                       'schedule': {'_target_': 'verl.utils.profiler.config.TorchProfilerScheduleConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'active': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'repeat': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'skip_first': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'wait': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'warmup': 0}},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                             'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                              'stack_depth': 32,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                              'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunnerV1 pid=1005937)[0m                                'rollout_n': 8,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'router_replay': {'_target_': 'verl.workers.config.RouterReplayConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'mode': 'disabled',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'record_file': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'replay_file': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                                'strategy': 'fsdp',
+[36m(TaskRunnerV1 pid=1005937)[0m                                'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'use_torch_compile': True},
+[36m(TaskRunnerV1 pid=1005937)[0m                        'rollout': {'_target_': 'verl.workers.config.RolloutConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'agent': {'_target_': 'verl.workers.config.AgentLoopConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                              'agent_loop_config_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                              'custom_async_server': {'_target_': 'verl.workers.config.CustomAsyncServerConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'name': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                                              'default_agent_loop': 'single_turn_agent',
+[36m(TaskRunnerV1 pid=1005937)[0m                                              'num_workers': 8},
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'calculate_log_probs': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'checkpoint_engine': {'_target_': 'verl.workers.config.CheckpointEngineConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                          'backend': 'naive',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                          'custom_backend_module': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                          'engine_kwargs': {},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                          'update_weights_bucket_megabytes': 2048},
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'cudagraph_capture_sizes': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'data_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'disable_log_stats': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'disaggregation': {'bootstrap_port': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                       'decode_replicas': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                       'decode_tensor_model_parallel_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                       'enabled': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                       'ib_device': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                       'prefill_replicas': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                       'transfer_backend': 'nixl'},
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'do_sample': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'dtype': 'bfloat16',
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'enable_chunked_prefill': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'enable_prefix_caching': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'enable_rollout_routing_replay': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'enforce_eager': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'engine_kwargs': {'sglang': {},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                      'trtllm': {},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                      'vllm': {}},
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'expert_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'free_cache_engine': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'full_determinism': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'gpu_memory_utilization': 0.9,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'ignore_eos': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'layered_summon': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'load_format': 'dummy',
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'log_prob_max_token_len_per_gpu': 8192,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'log_prob_micro_batch_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'log_prob_micro_batch_size_per_gpu': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'log_prob_use_dynamic_bsz': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'logprobs_mode': 'processed_logprobs',
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'max_model_len': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'max_num_batched_tokens': 8192,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'max_num_seqs': 1024,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'mode': 'async',
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'moe_load_balance_metrics_interval': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'mtp': {'_target_': 'verl.workers.config.MtpConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'detach_encoder': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'enable_rollout': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'enable_train': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'method': 'mtp',
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'mtp_loss_scaling_factor': 0.1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'num_speculative_tokens': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'speculative_algorithm': 'EAGLE',
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'speculative_eagle_topk': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'speculative_num_draft_tokens': 4,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'speculative_num_steps': 3},
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'multi_stage_wake_up': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'multi_turn': {'_target_': 'verl.workers.config.MultiTurnConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'format': 'hermes',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'function_tool_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'max_assistant_turns': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'max_parallel_calls': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'max_tool_response_length': 256,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'max_user_turns': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'num_repeat_rollouts': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'tokenization_sanity_check_mode': 'strict',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'tool_config_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'tool_response_truncate_side': 'middle',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'use_inference_chat_template': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'n': 8,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'n_gpus_per_node': 2,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'name': 'vllm',
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'nnodes': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'over_sample_rate': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'pipeline_model_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                 'all_ranks': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                 'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                 'ranks': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                 'save_path': 'outputs/profile',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                 'tool': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                 'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                         'analysis': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                         'contents': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                         'discrete': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                         'level': 'level0',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                         'profile_token_end': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                         'profile_token_start': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'precision_debugger': {'_target_': 'verl.utils.profiler.config.PrecisionDebuggerToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                        'config_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                        'stages': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                        'steps': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                        'strict': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                           'contents': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                           'discrete': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                           'profile_token_end': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                           'profile_token_start': None}}},
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'prometheus': {'_target_': 'verl.workers.config.PrometheusConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'file': '/tmp/ray/session_latest/metrics/prometheus/prometheus.yml',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'port': 9090,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'served_model_name': 'Qwen/Qwen3-0.6B'},
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'prompt_length': 1024,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'qat': {'_target_': 'verl.workers.config.QATEngineConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'activation_observer': 'static_minmax',
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'group_size': 16,
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'ignore_patterns': ['lm_head',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                'embed_tokens',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                're:.*mlp.gate$'],
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'mode': 'w4a16',
+[36m(TaskRunnerV1 pid=1005937)[0m                                            'quantization_config_path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'quantization': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'quantization_config_file': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'response_length': 512,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'scheduling_policy': 'fcfs',
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'seed': 42,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'skip_tokenizer_init': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'temperature': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'tensor_model_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'top_k': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'top_p': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'trace': {'_target_': 'verl.workers.config.TraceConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                              'backend': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                              'experiment_name': 'verl_gmem09',
+[36m(TaskRunnerV1 pid=1005937)[0m                                              'max_samples_per_step_per_worker': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                              'project_name': 'agenticrl',
+[36m(TaskRunnerV1 pid=1005937)[0m                                              'token2text': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                                    'val_kwargs': {'_target_': 'verl.workers.config.SamplingConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'do_sample': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'n': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'temperature': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'top_k': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'top_p': 1.0}}},
+[36m(TaskRunnerV1 pid=1005937)[0m  'algorithm': {'_target_': 'verl.trainer.config.AlgoConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                'adv_estimator': 'grpo',
+[36m(TaskRunnerV1 pid=1005937)[0m                'filter_groups': {'_target_': 'verl.trainer.config.FilterGroupsConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'max_inflight_gen_batches': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'max_num_gen_batches': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                  'metric': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                'gamma': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                'kl_ctrl': {'_target_': 'verl.trainer.config.KLControlConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                            'horizon': 10000,
+[36m(TaskRunnerV1 pid=1005937)[0m                            'kl_coef': 0.001,
+[36m(TaskRunnerV1 pid=1005937)[0m                            'target_kl': 0.1,
+[36m(TaskRunnerV1 pid=1005937)[0m                            'type': 'fixed'},
+[36m(TaskRunnerV1 pid=1005937)[0m                'kl_penalty': 'kl',
+[36m(TaskRunnerV1 pid=1005937)[0m                'lam': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                'norm_adv_by_std_in_grpo': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                'pf_ppo': {'reweight_method': 'pow', 'weight_pow': 2.0},
+[36m(TaskRunnerV1 pid=1005937)[0m                'rollout_correction': {'bypass_mode': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                       'loss_type': 'ppo_clip',
+[36m(TaskRunnerV1 pid=1005937)[0m                                       'rollout_is': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                       'rollout_is_batch_normalize': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                       'rollout_is_threshold': 2.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                       'rollout_rs': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                       'rollout_rs_threshold': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                'use_kl_in_reward': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                'use_pf_ppo': False},
+[36m(TaskRunnerV1 pid=1005937)[0m  'critic': {'_target_': 'verl.workers.config.FSDPCriticConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m             'checkpoint': {'_target_': 'verl.trainer.config.CheckpointConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                            'async_save': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                            'load_contents': ['model', 'optimizer', 'extra'],
+[36m(TaskRunnerV1 pid=1005937)[0m                            'save_contents': ['model', 'optimizer', 'extra']},
+[36m(TaskRunnerV1 pid=1005937)[0m             'cliprange_value': 0.5,
+[36m(TaskRunnerV1 pid=1005937)[0m             'data_loader_seed': 42,
+[36m(TaskRunnerV1 pid=1005937)[0m             'enable': None,
+[36m(TaskRunnerV1 pid=1005937)[0m             'forward_max_token_len_per_gpu': 32768,
+[36m(TaskRunnerV1 pid=1005937)[0m             'forward_micro_batch_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m             'forward_micro_batch_size_per_gpu': None,
+[36m(TaskRunnerV1 pid=1005937)[0m             'fsdp': {'_target_': 'verl.workers.config.FSDPEngineConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                      'dtype': 'bfloat16',
+[36m(TaskRunnerV1 pid=1005937)[0m                      'entropy_checkpointing': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'entropy_from_logits_chunk_size': 2048,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'entropy_from_logits_with_chunking': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'forward_only': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'forward_prefetch': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'fsdp_size': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'full_determinism': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'model_dtype': 'fp32',
+[36m(TaskRunnerV1 pid=1005937)[0m                      'offload_policy': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'optimizer_offload': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'param_offload': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'qat': {'_target_': 'verl.workers.config.QATEngineConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                              'activation_observer': 'static_minmax',
+[36m(TaskRunnerV1 pid=1005937)[0m                              'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                              'group_size': 16,
+[36m(TaskRunnerV1 pid=1005937)[0m                              'ignore_patterns': ['lm_head',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'embed_tokens',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  're:.*mlp.gate$'],
+[36m(TaskRunnerV1 pid=1005937)[0m                              'mode': 'w4a16',
+[36m(TaskRunnerV1 pid=1005937)[0m                              'quantization_config_path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                      'reshard_after_forward': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'seed': 42,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'strategy': 'fsdp',
+[36m(TaskRunnerV1 pid=1005937)[0m                      'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'use_orig_params': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'use_torch_compile': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunnerV1 pid=1005937)[0m             'grad_clip': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m             'loss_agg_mode': 'token-mean',
+[36m(TaskRunnerV1 pid=1005937)[0m             'loss_scale_factor': None,
+[36m(TaskRunnerV1 pid=1005937)[0m             'model': {'_target_': 'verl.workers.config.HFModelConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                       'custom_chat_template': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'enable_activation_offload': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'enable_gradient_checkpointing': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'exclude_modules': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'external_lib': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'fused_kernel_options': {'impl_backend': 'torch'},
+[36m(TaskRunnerV1 pid=1005937)[0m                       'hf_config_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'lora': {'a2a_experimental': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'adapter_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'alpha': 32,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'dropout': 0.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'dropout_position': 'pre',
+[36m(TaskRunnerV1 pid=1005937)[0m                                'dtype': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'exclude_modules': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                'freeze_language_model': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'freeze_vision_model': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'freeze_vision_projection': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'lora_A_init_method': 'xavier',
+[36m(TaskRunnerV1 pid=1005937)[0m                                'lora_B_init_method': 'zero',
+[36m(TaskRunnerV1 pid=1005937)[0m                                'merge': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'rank': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'target_modules': ['linear_qkv',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'linear_proj',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'linear_fc1',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'linear_fc2'],
+[36m(TaskRunnerV1 pid=1005937)[0m                                'type': 'lora'},
+[36m(TaskRunnerV1 pid=1005937)[0m                       'lora_adapter_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'lora_alpha': 16,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'lora_rank': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'mtp': {'_target_': 'verl.workers.config.MtpConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                               'detach_encoder': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'enable_rollout': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'enable_train': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'method': 'mtp',
+[36m(TaskRunnerV1 pid=1005937)[0m                               'mtp_loss_scaling_factor': 0.1,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'num_speculative_tokens': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'speculative_algorithm': 'EAGLE',
+[36m(TaskRunnerV1 pid=1005937)[0m                               'speculative_eagle_topk': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'speculative_num_draft_tokens': 4,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'speculative_num_steps': 3},
+[36m(TaskRunnerV1 pid=1005937)[0m                       'override_config': {},
+[36m(TaskRunnerV1 pid=1005937)[0m                       'path': '~/models/deepseek-llm-7b-chat',
+[36m(TaskRunnerV1 pid=1005937)[0m                       'target_modules': 'all-linear',
+[36m(TaskRunnerV1 pid=1005937)[0m                       'tiled_mlp': {'enabled': False, 'num_shards': 4},
+[36m(TaskRunnerV1 pid=1005937)[0m                       'tokenizer_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'trust_remote_code': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'use_fused_kernels': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'use_liger': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'use_remove_padding': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'use_shm': False},
+[36m(TaskRunnerV1 pid=1005937)[0m             'optim': {'_target_': 'verl.workers.config.FSDPOptimizerConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                       'betas': [0.9, 0.999],
+[36m(TaskRunnerV1 pid=1005937)[0m                       'clip_grad': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'lr': 1e-05,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'lr_scheduler_type': 'constant',
+[36m(TaskRunnerV1 pid=1005937)[0m                       'lr_warmup_steps': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'min_lr_ratio': 0.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'num_cycles': 0.5,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'optimizer': 'AdamW',
+[36m(TaskRunnerV1 pid=1005937)[0m                       'optimizer_impl': 'torch.optim',
+[36m(TaskRunnerV1 pid=1005937)[0m                       'override_optimizer_config': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'total_training_steps': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'warmup_style': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'weight_decay': 0.01,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'zero_indexed_step': True},
+[36m(TaskRunnerV1 pid=1005937)[0m             'ppo_epochs': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m             'ppo_max_token_len_per_gpu': 32768,
+[36m(TaskRunnerV1 pid=1005937)[0m             'ppo_micro_batch_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m             'ppo_micro_batch_size_per_gpu': None,
+[36m(TaskRunnerV1 pid=1005937)[0m             'ppo_mini_batch_size': 64,
+[36m(TaskRunnerV1 pid=1005937)[0m             'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                          'all_ranks': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                          'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                          'ranks': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                          'save_path': 'outputs/profile',
+[36m(TaskRunnerV1 pid=1005937)[0m                          'tool': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                          'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'analysis': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'contents': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'discrete': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                  'level': 'level0'},
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'discrete': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'precision_debugger': {'_target_': 'verl.utils.profiler.config.PrecisionDebuggerToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'config_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'stages': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'steps': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'strict': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                    'contents': [],
+[36m(TaskRunnerV1 pid=1005937)[0m                                                    'discrete': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                    'schedule': {'_target_': 'verl.utils.profiler.config.TorchProfilerScheduleConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'active': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'repeat': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'skip_first': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'wait': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                 'warmup': 0}},
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                           'stack_depth': 32,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                           'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunnerV1 pid=1005937)[0m             'rollout_n': 8,
+[36m(TaskRunnerV1 pid=1005937)[0m             'shuffle': False,
+[36m(TaskRunnerV1 pid=1005937)[0m             'strategy': 'fsdp',
+[36m(TaskRunnerV1 pid=1005937)[0m             'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m             'use_dynamic_bsz': True},
+[36m(TaskRunnerV1 pid=1005937)[0m  'custom_reward_function': {'name': None, 'path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m  'data': {'apply_chat_template_kwargs': {},
+[36m(TaskRunnerV1 pid=1005937)[0m           'audio_key': 'audios',
+[36m(TaskRunnerV1 pid=1005937)[0m           'continuous_token': {'enable': False, 'model_family': 'auto'},
+[36m(TaskRunnerV1 pid=1005937)[0m           'custom_cls': {'name': None, 'path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m           'dataloader_num_workers': 8,
+[36m(TaskRunnerV1 pid=1005937)[0m           'filter_overlong_prompts': True,
+[36m(TaskRunnerV1 pid=1005937)[0m           'filter_overlong_prompts_workers': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m           'function_tool_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m           'gen_batch_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m           'image_key': 'images',
+[36m(TaskRunnerV1 pid=1005937)[0m           'image_patch_size': 14,
+[36m(TaskRunnerV1 pid=1005937)[0m           'max_prompt_length': 1024,
+[36m(TaskRunnerV1 pid=1005937)[0m           'max_response_length': 512,
+[36m(TaskRunnerV1 pid=1005937)[0m           'mm_processor_kwargs': {},
+[36m(TaskRunnerV1 pid=1005937)[0m           'prompt_key': 'prompt',
+[36m(TaskRunnerV1 pid=1005937)[0m           'return_full_prompt': False,
+[36m(TaskRunnerV1 pid=1005937)[0m           'return_multi_modal_inputs': True,
+[36m(TaskRunnerV1 pid=1005937)[0m           'return_raw_chat': True,
+[36m(TaskRunnerV1 pid=1005937)[0m           'return_raw_input_ids': False,
+[36m(TaskRunnerV1 pid=1005937)[0m           'reward_fn_key': 'data_source',
+[36m(TaskRunnerV1 pid=1005937)[0m           'seed': None,
+[36m(TaskRunnerV1 pid=1005937)[0m           'shuffle': True,
+[36m(TaskRunnerV1 pid=1005937)[0m           'tokenizer': None,
+[36m(TaskRunnerV1 pid=1005937)[0m           'tool_config_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m           'train_batch_size': 64,
+[36m(TaskRunnerV1 pid=1005937)[0m           'train_files': ['/mnt/data/projects/chap11/verl/data/train500.parquet'],
+[36m(TaskRunnerV1 pid=1005937)[0m           'train_max_samples': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m           'truncation': 'error',
+[36m(TaskRunnerV1 pid=1005937)[0m           'trust_remote_code': False,
+[36m(TaskRunnerV1 pid=1005937)[0m           'use_shm': False,
+[36m(TaskRunnerV1 pid=1005937)[0m           'val_batch_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m           'val_files': ['/mnt/data/projects/chap11/verl/data/test500.parquet'],
+[36m(TaskRunnerV1 pid=1005937)[0m           'val_max_samples': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m           'validation_shuffle': False,
+[36m(TaskRunnerV1 pid=1005937)[0m           'video_key': 'videos'},
+[36m(TaskRunnerV1 pid=1005937)[0m  'distillation': {'_target_': 'verl.workers.config.DistillationConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                   'distillation_loss': {'_target_': 'verl.workers.config.DistillationLossConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'clip_ratio': 0.2,
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'clip_ratio_high': 0.2,
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'clip_ratio_low': 0.2,
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'distillation_loss_coef': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'log_prob_min_clamp': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'loss_max_clamp': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'loss_mode': 'k3',
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'policy_loss_mode': 'vanilla',
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'topk': 32,
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'use_policy_gradient': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                         'use_task_rewards': True},
+[36m(TaskRunnerV1 pid=1005937)[0m                   'enabled': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'n_gpus_per_node': 8,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'nnodes': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'teacher_key': 'data_source',
+[36m(TaskRunnerV1 pid=1005937)[0m                   'teacher_models': {'teacher_model': {'_target_': 'verl.workers.config.DistillationTeacherModelConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                        'inference': {'_target_': 'verl.workers.config.RolloutConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'cudagraph_capture_sizes': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'data_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'disable_log_stats': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'dtype': 'bfloat16',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'enable_chunked_prefill': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'enable_prefix_caching': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'enforce_eager': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'engine_kwargs': {},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'expert_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'free_cache_engine': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'gpu_memory_utilization': 0.5,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'limit_images': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'load_format': 'auto',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'max_model_len': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'max_num_batched_tokens': 8192,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'max_num_seqs': 1024,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'name': 'vllm',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'prompt_length': 1024,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'response_length': 512,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'skip_tokenizer_init': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'temperature': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                      'tensor_model_parallel_size': 2},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                        'key': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                        'model_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                        'num_replicas': 0}}},
+[36m(TaskRunnerV1 pid=1005937)[0m  'global_profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                      'global_tool_config': {'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                      'controller_nsight_options': {'cuda-graph-trace': 'graph',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'cuda-memory-usage': 'true',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                    'trace': 'cuda,nvtx,cublas,ucx'},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                      'discrete': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                      'worker_nsight_options': {'capture-range': 'cudaProfilerApi',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                'capture-range-end': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                'cuda-graph-trace': 'graph',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                'cuda-memory-usage': 'true',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                'kill': 'none',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                                'trace': 'cuda,nvtx,cublas,ucx'}},
+[36m(TaskRunnerV1 pid=1005937)[0m                                             'precision_debugger': {'_target_': 'verl.utils.profiler.config.PrecisionDebuggerToolConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                    'config_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                    'stages': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                    'steps': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                                    'strict': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                                             'torch_memory': {'context': 'all',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                              'kw_args': {},
+[36m(TaskRunnerV1 pid=1005937)[0m                                                              'stack_depth': 32,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                              'stacks': 'all',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                              'trace_alloc_max_entries': 100000}},
+[36m(TaskRunnerV1 pid=1005937)[0m                      'profile_continuous_steps': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'save_path': 'outputs/profile',
+[36m(TaskRunnerV1 pid=1005937)[0m                      'steps': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                      'tool': None},
+[36m(TaskRunnerV1 pid=1005937)[0m  'model_engine': 'dp',
+[36m(TaskRunnerV1 pid=1005937)[0m  'ray_kwargs': {'ray_init': {'num_cpus': None}, 'timeline_json_file': None},
+[36m(TaskRunnerV1 pid=1005937)[0m  'reward': {'_target_': 'verl.workers.config.RewardConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m             'custom_reward_function': {'name': 'compute_score', 'path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m             'num_workers': 8,
+[36m(TaskRunnerV1 pid=1005937)[0m             'reward_manager': {'_target_': 'verl.workers.config.reward.RewardManagerConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                'module': {'_target_': 'verl.trainer.config.config.ModuleConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'name': 'custom_reward_manager',
+[36m(TaskRunnerV1 pid=1005937)[0m                                           'path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                                'name': 'naive',
+[36m(TaskRunnerV1 pid=1005937)[0m                                'source': 'register'},
+[36m(TaskRunnerV1 pid=1005937)[0m             'reward_model': {'_target_': 'verl.workers.config.RewardModelConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                              'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                              'enable_resource_pool': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                              'model_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                              'n_gpus_per_node': 8,
+[36m(TaskRunnerV1 pid=1005937)[0m                              'nnodes': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m                              'rollout': {'_target_': 'verl.workers.config.RolloutConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'cudagraph_capture_sizes': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'data_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'disable_log_stats': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'disaggregation': {'bootstrap_port': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                             'decode_replicas': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                             'decode_tensor_model_parallel_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                             'enabled': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                             'ib_device': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                             'prefill_replicas': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                             'transfer_backend': 'nixl'},
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'do_sample': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'dtype': 'bfloat16',
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'enable_chunked_prefill': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'enable_prefix_caching': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'enforce_eager': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'engine_kwargs': {},
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'expert_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'free_cache_engine': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'full_determinism': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'gpu_memory_utilization': 0.5,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'ignore_eos': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'layered_summon': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'limit_images': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'load_format': 'auto',
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'max_model_len': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'max_num_batched_tokens': 8192,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'max_num_seqs': 1024,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'mtp': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'multi_stage_wake_up': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'n': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'name': '???',
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'pipeline_model_parallel_size': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'prompt_length': 2048,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'quantization': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'quantization_config_file': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'response_length': 2048,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'scheduling_policy': 'fcfs',
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'seed': 42,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'skip_tokenizer_init': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'temperature': 1.0,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'tensor_model_parallel_size': 2,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'top_k': -1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                          'top_p': 1}},
+[36m(TaskRunnerV1 pid=1005937)[0m             'sandbox_fusion': {'_target_': 'verl.workers.config.SandboxFusionConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m                                'max_concurrent': 64,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'memory_limit_mb': 1024,
+[36m(TaskRunnerV1 pid=1005937)[0m                                'url': None}},
+[36m(TaskRunnerV1 pid=1005937)[0m  'reward_model': {'enable': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'enable_resource_pool': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'model': {'external_lib': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                             'path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                             'trust_remote_code': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                   'n_gpus_per_node': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'nnodes': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'num_workers': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'reward_loop_class_name': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'reward_loop_module_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'reward_loop_source': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'reward_manager': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                   'rollout': {'cudagraph_capture_sizes': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'data_parallel_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'disable_log_stats': None,[36m(TaskRunnerV1 pid=1005937)[0m /mnt/data/projects/verl/verl/trainer/ppo/v1/trainer_base.py:127: UserWarning: Disabled critic as algorithm.adv_estimator != gae. If it is not intended, please set critic.enable=True
+[36m(TaskRunnerV1 pid=1005937)[0m   self.use_critic = need_critic(self.config)
+[36m(TaskRunnerV1 pid=1005937)[0m Setting TOKENIZERS_PARALLELISM=false for forked processes.
+[36m(TaskRunnerV1 pid=1005937)[0m WARNING:2026-08-05 10:41:11,190:Setting TOKENIZERS_PARALLELISM=false for forked processes.
+[36m(TaskRunnerV1 pid=1005937)[0m Filtering prompts longer than 1024 tokens (num_proc=1):   0%|          | 0/500 [00:00<?, ? examples/s]
+[36m(TaskRunnerV1 pid=1005937)[0m Filtering prompts longer than 1024 tokens (num_proc=1): 100%|██████████| 500/500 [00:02<00:00, 217.88 examples/s]
+[36m(TaskRunnerV1 pid=1005937)[0m Filtering prompts longer than 1024 tokens (num_proc=1): 100%|██████████| 500/500 [00:02<00:00, 209.10 examples/s]
+[36m(TaskRunnerV1 pid=1005937)[0m Setting TOKENIZERS_PARALLELISM=false for forked processes.
+[36m(TaskRunnerV1 pid=1005937)[0m WARNING:2026-08-05 10:41:15,260:Setting TOKENIZERS_PARALLELISM=false for forked processes.
+[36m(TaskRunnerV1 pid=1005937)[0m Filtering prompts longer than 1024 tokens (num_proc=1):   0%|          | 0/500 [00:00<?, ? examples/s]
+[36m(TaskRunnerV1 pid=1005937)[0m Filtering prompts longer than 1024 tokens (num_proc=1): 100%|██████████| 500/500 [00:02<00:00, 218.67 examples/s]
+[36m(TaskRunnerV1 pid=1005937)[0m Filtering prompts longer than 1024 tokens (num_proc=1): 100%|██████████| 500/500 [00:02<00:00, 209.56 examples/s]
+[36m(TaskRunnerV1 pid=1005937)[0m INFO:2026-08-05 10:41:17,648:train and validate dataloader initialized, train dataset size: 500, val dataset size: 500
+[36m(TaskRunnerV1 pid=1005937)[0m INFO:2026-08-05 10:41:17,649:Total training steps: 14
+[36m(TaskRunnerV1 pid=1005937)[0m /mnt/data/projects/verl/verl/trainer/ppo/v1/trainer_base.py:751: UserWarning: Disabled critic as algorithm.adv_estimator != gae. If it is not intended, please set critic.enable=True
+[36m(TaskRunnerV1 pid=1005937)[0m   if need_critic(config):
+[36m(TaskRunnerV1 pid=1005937)[0m INFO:2026-08-05 10:41:17,653:worker group kwargs: {'device_name': 'cuda'}
+[36m(TaskRunnerV1 pid=1005937)[0m INFO:2026-08-05 10:41:18,732:create worker group dict_keys(['actor_rollout_ref'])
+[36m(WorkerDict pid=1006839)[0m /mnt/data/projects/verl/verl/workers/engine/mindspeed/transformer_impl.py:24: UserWarning: NPU not support router replay for now.
+[36m(WorkerDict pid=1006839)[0m   from verl.utils.megatron.router_replay_patch import RouterReplay
+[36m(WorkerDict pid=1006838)[0m Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+[36m(WorkerDict pid=1006838)[0m Loading weights:   0%|          | 1/311 [00:00<01:30,  3.44it/s]
+[36m(WorkerDict pid=1006838)[0m Loading weights:  97%|█████████▋| 301/311 [00:00<00:00, 981.92it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 781.32it/s]
+[36m(WorkerDict pid=1006839)[0m Loading weights: 100%|██████████| 311/311 [00:00<00:00, 789.32it/s]
+
+[36m(TaskRunnerV1 pid=1005937)[0m                               'dtype': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'enable_chunked_prefill': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'enable_prefix_caching': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'enforce_eager': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'engine_kwargs': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'expert_parallel_size': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'free_cache_engine': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'gpu_memory_utilization': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'limit_images': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'load_format': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'max_model_len': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'max_num_batched_tokens': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'max_num_seqs': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'name': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'prompt_length': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'response_length': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'skip_tokenizer_init': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                               'tensor_model_parallel_size': None}},
+[36m(TaskRunnerV1 pid=1005937)[0m  'sandbox_fusion': {'max_concurrent': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                     'memory_limit_mb': None,
+[36m(TaskRunnerV1 pid=1005937)[0m                     'url': None},
+[36m(TaskRunnerV1 pid=1005937)[0m  'skip': {'_target_': 'verl.utils.skip.SkipManagerConfig',
+[36m(TaskRunnerV1 pid=1005937)[0m           'async_rollout': {'action': 'cache',
+[36m(TaskRunnerV1 pid=1005937)[0m                             'dump_dir': '~/.verl/rollout_dump',
+[36m(TaskRunnerV1 pid=1005937)[0m                             'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                             'steps': []},
+[36m(TaskRunnerV1 pid=1005937)[0m           'rollout': {'action': 'cache',
+[36m(TaskRunnerV1 pid=1005937)[0m                       'dump_dir': '~/.verl/rollout_dump',
+[36m(TaskRunnerV1 pid=1005937)[0m                       'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                       'steps': []},
+[36m(TaskRunnerV1 pid=1005937)[0m           'rollout_tq': {'action': 'cache',
+[36m(TaskRunnerV1 pid=1005937)[0m                          'dump_dir': '~/.verl/rollout_dump',
+[36m(TaskRunnerV1 pid=1005937)[0m                          'enable': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                          'steps': []}},
+[36m(TaskRunnerV1 pid=1005937)[0m  'trainer': {'balance_batch': True,
+[36m(TaskRunnerV1 pid=1005937)[0m              'critic_warmup': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m              'default_hdfs_dir': None,
+[36m(TaskRunnerV1 pid=1005937)[0m              'default_local_dir': '/mnt/data/projects/chap11/verl/ckpt/verl_gmem09',
+[36m(TaskRunnerV1 pid=1005937)[0m              'del_local_ckpt_after_load': False,
+[36m(TaskRunnerV1 pid=1005937)[0m              'device': 'cuda',
+[36m(TaskRunnerV1 pid=1005937)[0m              'esi_redundant_time': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m              'experiment_name': 'verl_gmem09',
+[36m(TaskRunnerV1 pid=1005937)[0m              'log_val_generations': 0,
+[36m(TaskRunnerV1 pid=1005937)[0m              'logger': ['console', 'wandb'],
+[36m(TaskRunnerV1 pid=1005937)[0m              'max_actor_ckpt_to_keep': None,
+[36m(TaskRunnerV1 pid=1005937)[0m              'max_critic_ckpt_to_keep': None,
+[36m(TaskRunnerV1 pid=1005937)[0m              'n_gpus_per_node': 2,
+[36m(TaskRunnerV1 pid=1005937)[0m              'nnodes': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m              'project_name': 'agenticrl',
+[36m(TaskRunnerV1 pid=1005937)[0m              'ray_wait_register_center_timeout': 300,
+[36m(TaskRunnerV1 pid=1005937)[0m              'resume_from_path': None,
+[36m(TaskRunnerV1 pid=1005937)[0m              'resume_mode': 'auto',
+[36m(TaskRunnerV1 pid=1005937)[0m              'rollout_data_dir': None,
+[36m(TaskRunnerV1 pid=1005937)[0m              'save_freq': 12,
+[36m(TaskRunnerV1 pid=1005937)[0m              'test_freq': 12,
+[36m(TaskRunnerV1 pid=1005937)[0m              'total_epochs': 2,
+[36m(TaskRunnerV1 pid=1005937)[0m              'total_training_steps': None,
+[36m(TaskRunnerV1 pid=1005937)[0m              'use_v1': True,
+[36m(TaskRunnerV1 pid=1005937)[0m              'v1': {'colocate_async': {'num_warmup_batches': 1},
+[36m(TaskRunnerV1 pid=1005937)[0m                     'sampler': {'custom_sampler': {'name': None, 'path': None},
+[36m(TaskRunnerV1 pid=1005937)[0m                                 'max_off_policy_strategy': 'drop',
+[36m(TaskRunnerV1 pid=1005937)[0m                                 'max_off_policy_threshold': 8,
+[36m(TaskRunnerV1 pid=1005937)[0m                                 'sampler_kwargs': {},
+[36m(TaskRunnerV1 pid=1005937)[0m                                 'sync_refill_failed_groups': False},
+[36m(TaskRunnerV1 pid=1005937)[0m                     'separate_async': {'num_warmup_batches': 1,
+[36m(TaskRunnerV1 pid=1005937)[0m                                        'parameter_sync_step': 4},
+[36m(TaskRunnerV1 pid=1005937)[0m                     'sync': {},
+[36m(TaskRunnerV1 pid=1005937)[0m                     'trainer_mode': 'sync'},
+[36m(TaskRunnerV1 pid=1005937)[0m              'val_before_train': True,
+[36m(TaskRunnerV1 pid=1005937)[0m              'val_only': False,
+[36m(TaskRunnerV1 pid=1005937)[0m              'validation_data_dir': None},
+[36m(TaskRunnerV1 pid=1005937)[0m  'transfer_queue': {'backend': {'MooncakeStore': {'auto_init': False,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'device_name': '',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'global_segment_size': 4294967296,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'local_buffer_size': 1073741824,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'local_hostname': 'localhost',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'master_server_address': 'localhost:50124',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'metadata_server': 'localhost:50123',
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'protocol': 'tcp'},
+[36m(TaskRunnerV1 pid=1005937)[0m                                 'SimpleStorage': {'num_data_storage_units': 8,
+[36m(TaskRunnerV1 pid=1005937)[0m                                                   'total_storage_size': 100000},
+[36m(TaskRunnerV1 pid=1005937)[0m                                 'storage_backend': 'SimpleStorage'},
+[36m(TaskRunnerV1 pid=1005937)[0m                     'enable': True,
+[36m(TaskRunnerV1 pid=1005937)[0m                     'metrics': {'enabled': False, 'port': 0}}}
+[36m(TaskRunnerV1 pid=1005937)[0m Using dataset class: RLHFDataset
+[36m(TaskRunnerV1 pid=1005937)[0m dataset len: 500
+[36m(TaskRunnerV1 pid=1005937)[0m filter dataset len: 500
+[36m(TaskRunnerV1 pid=1005937)[0m Using dataset class: RLHFDataset
+[36m(TaskRunnerV1 pid=1005937)[0m dataset len: 500
+[36m(TaskRunnerV1 pid=1005937)[0m filter dataset len: 500
+[36m(TaskRunnerV1 pid=1005937)[0m colocated worker base class <class 'verl.single_controller.base.worker.Worker'>
+[36m(WorkerDict pid=1006839)[0m Warning: Failed to set NUMA affinity: libnuma.so: cannot open shared object file: No such file or directory
+[36m(WorkerDict pid=1006839)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention
+[36m(WorkerDict pid=1006839)[0m Skipping monkey patch for Qwen3ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch[36m(WorkerDict pid=1006838)[0m /mnt/data/projects/verl/verl/workers/engine/fsdp/transformer_impl.py:465: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+[36m(WorkerDict pid=1006838)[0m   FSDP.set_state_dict_type(
+[36m(WorkerDict pid=1006838)[0m /mnt/data/projects/verl/verl/workers/engine/mindspeed/transformer_impl.py:24: UserWarning: NPU not support router replay for now.
+[36m(WorkerDict pid=1006838)[0m   from verl.utils.megatron.router_replay_patch import RouterReplay
+[36m(WorkerDict pid=1006839)[0m Loading weights:  89%|████████▊ | 276/311 [00:00<00:00, 912.37it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 750.47it/s]
+[36m(TaskRunnerV1 pid=1005937)[0m INFO:2026-08-05 10:41:43,304:actor and ref model engine initialized
+[36m(WorkerDict pid=1006839)[0m Loading weights:   0%|          | 0/311 [00:00<?, ?it/s][32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1006839)[0m Loading weights:   0%|          | 1/311 [00:00<01:29,  3.48it/s][32m [repeated 4x across cluster][0m
+[36m(WorkerDict pid=1006838)[0m Loading weights: 100%|██████████| 311/311 [00:00<00:00, 755.46it/s]
+[36m(TaskRunnerV1 pid=1005937)[0m INFO:2026-08-05 10:41:43,406:reward loop manager initialized
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+[36m(WorkerDict pid=1006839)[0m /mnt/data/projects/verl/verl/workers/engine/fsdp/transformer_impl.py:465: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1006839)[0m   FSDP.set_state_dict_type([32m [repeated 3x across cluster][0m
+[36m(vLLMHttpServer pid=1007549)[0m Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:01, 34.14it/s]
+[36m(vLLMHttpServer pid=1007549)[0m Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:01, 31.67it/s]
+
+[36m(WorkerDict pid=1006838)[0m Qwen3ForCausalLM contains 596.05M parameters
+[36m(WorkerDict pid=1006838)[0m Before FSDP, memory allocated (GB): 0.00, memory reserved (GB): 0.00, device memory used/total (GB): 0.50/31.36
+[36m(WorkerDict pid=1006838)[0m After FSDP, memory allocated (GB): 0.00, memory reserved (GB): 1.64, device memory used/total (GB): 2.45/31.36
+[36m(WorkerDict pid=1006838)[0m Warning: Failed to set NUMA affinity: libnuma.so: cannot open shared object file: No such file or directory[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(WorkerDict pid=1006838)[0m Qwen3ForCausalLM contains 596.05M parameters
+[36m(WorkerDict pid=1006838)[0m Before FSDP, memory allocated (GB): 0.00, memory reserved (GB): 1.64, device memory used/total (GB): 2.45/31.36
+[36m(WorkerDict pid=1006838)[0m After FSDP, memory allocated (GB): 1.11, memory reserved (GB): 2.51, device memory used/total (GB): 3.32/31.36
+[36m(WorkerDict pid=1006838)[0m Total steps: 14, num_warmup_steps: 0
+[36m(vLLMHttpServer pid=1007549)[0m ['serve',
+[36m(vLLMHttpServer pid=1007549)[0m  'Qwen/Qwen3-0.6B',
+[36m(vLLMHttpServer pid=1007549)[0m  '--dtype',
+[36m(vLLMHttpServer pid=1007549)[0m  'bfloat16',
+[36m(vLLMHttpServer pid=1007549)[0m  '--load_format',
+[36m(vLLMHttpServer pid=1007549)[0m  'dummy',
+[36m(vLLMHttpServer pid=1007549)[0m  '--distributed_executor_backend',
+[36m(vLLMHttpServer pid=1007549)[0m  'mp',
+[36m(vLLMHttpServer pid=1007549)[0m  '--worker_extension_cls',
+[36m(vLLMHttpServer pid=1007549)[0m  'verl.workers.rollout.vllm_rollout.utils.vLLMColocateWorkerExtension',
+[36m(vLLMHttpServer pid=1007549)[0m  '--max_model_len',
+[36m(vLLMHttpServer pid=1007549)[0m  '40960',
+[36m(vLLMHttpServer pid=1007549)[0m  '--max_num_seqs',
+[36m(vLLMHttpServer pid=1007549)[0m  '1024',
+[36m(vLLMHttpServer pid=1007549)[0m  '--enable_chunked_prefill',
+[36m(vLLMHttpServer pid=1007549)[0m  '--max_num_batched_tokens',
+[36m(vLLMHttpServer pid=1007549)[0m  '8192',
+[36m(vLLMHttpServer pid=1007549)[0m  '--enable_prefix_caching',
+[36m(vLLMHttpServer pid=1007549)[0m  '--enable_sleep_mode',
+[36m(vLLMHttpServer pid=1007549)[0m  '--logprobs_mode',
+[36m(vLLMHttpServer pid=1007549)[0m  'processed_logprobs',
+[36m(vLLMHttpServer pid=1007549)[0m  '--gpu_memory_utilization',
+[36m(vLLMHttpServer pid=1007549)[0m  '0.9',
+[36m(vLLMHttpServer pid=1007549)[0m  '--disable_log_stats',
+[36m(vLLMHttpServer pid=1007549)[0m  '--tensor_parallel_size',
+[36m(vLLMHttpServer pid=1007549)[0m  '1',
+[36m(vLLMHttpServer pid=1007549)[0m  '--seed',
+[36m(vLLMHttpServer pid=1007549)[0m  '42',
+[36m(vLLMHttpServer pid=1007549)[0m  '--override_generation_config',
+[36m(vLLMHttpServer pid=1007549)[0m  '{"temperature": 1.0, "top_k": -1, "top_p": 1, "repetition_penalty": 1.0, '
+[36m(vLLMHttpServer pid=1007549)[0m  '"max_new_tokens": 512}',
+[36m(vLLMHttpServer pid=1007549)[0m  '--hf_overrides',
+[36m(vLLMHttpServer pid=1007549)[0m  '{}',
+[36m(vLLMHttpServer pid=1007549)[0m  '--scheduling_policy',
+[36m(vLLMHttpServer pid=1007549)[0m  'fcfs',
+[36m(vLLMHttpServer pid=1007549)[0m  '--compilation_config',
+[36m(vLLMHttpServer pid=1007549)[0m  '{"cudagraph_mode": "FULL_AND_PIECEWISE"}']
+[36m(WorkerDict pid=1006838)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1006838)[0m Skipping monkey patch for Qwen3ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch[32m [repeated 3x across cluster][0m
+[36m(vLLMHttpServer pid=1007549)[0m WARNING 08-05 10:42:13 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: In a Ray actor and can only be spawned; CUDA is initialized
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007] WorkerProc hit an exception.
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007] Traceback (most recent call last):
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 999, in worker_busy_loop
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     output = func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]              ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 784, in compile_or_warm_up_model
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     cuda_graph_memory_bytes = self.model_runner.capture_model()
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 727, in capture_model
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     self.cudagraph_manager.capture(
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/cudagraph_utils.py", line 565, in capture
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     super().capture(create_forward_fn, progress_bar_desc)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/cudagraph_utils.py", line 325, in capture
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     forward_fn(CUDAGraphMode.NONE)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/cudagraph_utils.py", line 529, in forward_fn
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     model_output = model(**model_inputs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                    ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self._call_impl(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return forward_call(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/model_executor/models/qwen3.py", line 326, in forward
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     hidden_states = self.model(
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                     ^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/decorators.py", line 581, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return TorchCompileWithNoGuardsWrapper.__call__(self, *args, **kwargs)  # type: ignore[arg-type]
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/wrapper.py", line 188, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self._call_with_optional_nvtx_range(
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/wrapper.py", line 70, in _call_with_optional_nvtx_range
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return callable_fn(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/model_executor/models/qwen2.py", line 397, in forward
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     def forward(
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return fn(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/caching.py", line 217, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.optimized_call(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "<string>", line 155, in execution_fn
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/cuda_graph.py", line 254, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.runnable(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/piecewise_backend.py", line 380, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return range_entry.runnable(*args)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 122, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self._compiled_fn(*args)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return fn(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1200, in forward
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return compiled_fn(full_args)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2298, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.compiled_fn(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 580, in runtime_wrapper
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     all_outs = call_func_at_runtime_with_args(
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 138, in call_func_at_runtime_with_args
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     out = normalize_as_list(f(args))
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                             ^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 783, in wrapper
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return compiled_fn(runtime_args)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 656, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.current_callable(inputs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3401, in run
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     out = model(new_inputs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]           ^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/tmp/torchinductor_ubuntu/l7/cl72n64lip3ptk4dzrnfsi4nqicu7x6h3yg3yznclo23dbaekijs.py", line 1129, in call
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     buf4 = empty_strided_cuda((s72, 3072), (3072, 1), torch.bfloat16)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 2.00 MiB is free. Process 1006838 has 2.03 GiB memory in use. Including non-PyTorch memory, this process has 29.31 GiB memory in use. Of the allocated memory 28.54 GiB is allocated by PyTorch, with 111.14 MiB allocated in private pools (e.g., CUDA Graphs), and 25.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007] Traceback (most recent call last):
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 999, in worker_busy_loop
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     output = func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]              ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 784, in compile_or_warm_up_model
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     cuda_graph_memory_bytes = self.model_runner.capture_model()
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 727, in capture_model
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     self.cudagraph_manager.capture(
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/cudagraph_utils.py", line 565, in capture
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     super().capture(create_forward_fn, progress_bar_desc)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/cudagraph_utils.py", line 325, in capture
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     forward_fn(CUDAGraphMode.NONE)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/cudagraph_utils.py", line 529, in forward_fn
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     model_output = model(**model_inputs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                    ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self._call_impl(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return forward_call(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/model_executor/models/qwen3.py", line 326, in forward
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     hidden_states = self.model(
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                     ^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/decorators.py", line 581, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return TorchCompileWithNoGuardsWrapper.__call__(self, *args, **kwargs)  # type: ignore[arg-type]
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/wrapper.py", line 188, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self._call_with_optional_nvtx_range(
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/wrapper.py", line 70, in _call_with_optional_nvtx_range
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return callable_fn(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/model_executor/models/qwen2.py", line 397, in forward
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     def forward(
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return fn(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/caching.py", line 217, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.optimized_call(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "<string>", line 155, in execution_fn
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/cuda_graph.py", line 254, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.runnable(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/piecewise_backend.py", line 380, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return range_entry.runnable(*args)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 122, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self._compiled_fn(*args)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return fn(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1200, in forward
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return compiled_fn(full_args)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2298, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.compiled_fn(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 580, in runtime_wrapper
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     all_outs = call_func_at_runtime_with_args(
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 138, in call_func_at_runtime_with_args
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     out = normalize_as_list(f(args))
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                             ^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 783, in wrapper
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return compiled_fn(runtime_args)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 656, in __call__
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.current_callable(inputs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3401, in run
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     out = model(new_inputs)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]           ^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/tmp/torchinductor_ubuntu/l7/cl72n64lip3ptk4dzrnfsi4nqicu7x6h3yg3yznclo23dbaekijs.py", line 1129, in call
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     buf4 = empty_strided_cuda((s72, 3072), (3072, 1), torch.bfloat16)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 2.00 MiB is free. Process 1006838 has 2.03 GiB memory in use. Including non-PyTorch memory, this process has 29.31 GiB memory in use. Of the allocated memory 28.54 GiB is allocated by PyTorch, with 111.14 MiB allocated in private pools (e.g., CUDA Graphs), and 25.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[36m(vLLMHttpServer pid=1007549)[0m (Worker pid=1007926) ERROR 08-05 10:42:50 [multiproc_executor.py:1007] 
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330] EngineCore failed to start.
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330] Traceback (most recent call last):
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1299, in run_engine_core
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     return func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]            ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1065, in __init__
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     super().__init__(
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 136, in __init__
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     return func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]            ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 324, in _initialize_kv_caches
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     self.model_executor.initialize_from_config(kv_cache_configs)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 124, in initialize_from_config
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     compilation_times: list[CompilationTimes] = self.collective_rpc(
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]                                                 ^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 405, in collective_rpc
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     return future if non_block else future.result()
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]                                     ^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 91, in result
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     return super().result()[36m(vLLMHttpServer pid=1007549)[0m Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:00<00:00, 33.68it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:00<00:00, 33.23it/s]
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) Process EngineCore:
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) Traceback (most recent call last):
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     self.run()
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/multiprocessing/process.py", line 108, in run
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     self._target(*self._args, **self._kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1334, in run_engine_core
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     raise e
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1299, in run_engine_core
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     return func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)            ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1065, in __init__
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     super().__init__(
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 136, in __init__
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     kv_cache_config = self._initialize_kv_caches(vllm_config)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     return func(*args, **kwargs)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)            ^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 324, in _initialize_kv_caches
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     self.model_executor.initialize_from_config(kv_cache_configs)
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 124, in initialize_from_config
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     compilation_times: list[CompilationTimes] = self.collective_rpc(
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)                                                 ^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 405, in collective_rpc
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     return future if non_block else future.result()
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)                                     ^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 91, in result
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     return super().result()
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)            ^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     return self.__get_result()
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)            ^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     raise self._exception
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 95, in _wait_for_response
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     response = self.aggregate(self.get_response())
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)                               ^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 394, in get_response
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866)     raise RuntimeError(
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) RuntimeError: Worker failed with error 'CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 2.00 MiB is free. Process 1006838 has 2.03 GiB memory in use. Including non-PyTorch memory, this process has 29.31 GiB memory in use. Of the allocated memory 28.54 GiB is allocated by PyTorch, with 111.14 MiB allocated in private pools (e.g., CUDA Graphs), and 25.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)', please check the stack trace above for the root cause
+
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]            ^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     return self.__get_result()
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]            ^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     raise self._exception
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 95, in _wait_for_response
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     response = self.aggregate(self.get_response())
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]                               ^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 394, in get_response
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330]     raise RuntimeError(
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:50 [core.py:1330] RuntimeError: Worker failed with error 'CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 2.00 MiB is free. Process 1006838 has 2.03 GiB memory in use. Including non-PyTorch memory, this process has 29.31 GiB memory in use. Of the allocated memory 28.54 GiB is allocated by PyTorch, with 111.14 MiB allocated in private pools (e.g., CUDA Graphs), and 25.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)', please check the stack trace above for the root cause
+[36m(vLLMHttpServer pid=1007543)[0m WARNING 08-05 10:42:13 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: In a Ray actor and can only be spawned; CUDA is initialized
+[36m(vLLMHttpServer pid=1007549)[0m (EngineCore pid=1007866) ERROR 08-05 10:42:53 [multiproc_executor.py:284] Worker proc VllmWorker-0 died unexpectedly (exit code: None), shutting down executor.
+Error executing job with overrides: ['algorithm.adv_estimator=grpo', 'algorithm.use_kl_in_reward=False', "data.train_files=['/mnt/data/projects/chap11/verl/data/train500.parquet']", "data.val_files=['/mnt/data/projects/chap11/verl/data/test500.parquet']", 'data.train_batch_size=64', 'data.max_prompt_length=1024', 'data.max_response_length=512', 'data.filter_overlong_prompts=True', 'data.truncation=error', 'actor_rollout_ref.model.path=Qwen/Qwen3-0.6B', 'actor_rollout_ref.model.use_remove_padding=True', 'actor_rollout_ref.model.enable_gradient_checkpointing=True', 'actor_rollout_ref.actor.optim.lr=1e-6', 'actor_rollout_ref.actor.ppo_mini_batch_size=64', 'actor_rollout_ref.actor.ppo_epochs=1', 'actor_rollout_ref.actor.use_dynamic_bsz=True', 'actor_rollout_ref.actor.ppo_max_token_len_per_gpu=8192', 'actor_rollout_ref.actor.use_kl_loss=True', 'actor_rollout_ref.actor.kl_loss_coef=0.001', 'actor_rollout_ref.actor.kl_loss_type=low_var_kl', 'actor_rollout_ref.actor.entropy_coeff=0', 'actor_rollout_ref.actor.fsdp_config.param_offload=False', 'actor_rollout_ref.actor.fsdp_config.optimizer_offload=False', 'actor_rollout_ref.rollout.name=vllm', 'actor_rollout_ref.rollout.tensor_model_parallel_size=1', 'actor_rollout_ref.rollout.gpu_memory_utilization=0.9', 'actor_rollout_ref.rollout.n=8', 'actor_rollout_ref.rollout.log_prob_use_dynamic_bsz=True', 'actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=8192', 'actor_rollout_ref.ref.log_prob_use_dynamic_bsz=True', 'actor_rollout_ref.ref.log_prob_max_token_len_per_gpu=8192', 'actor_rollout_ref.ref.fsdp_config.param_offload=True', 'trainer.balance_batch=True', 'trainer.logger=["console","wandb"]', 'trainer.project_name=agenticrl', 'trainer.experiment_name=verl_gmem09', 'trainer.n_gpus_per_node=2', 'trainer.nnodes=1', 'trainer.save_freq=12', 'trainer.test_freq=12', 'trainer.total_epochs=2', 'trainer.default_local_dir=/mnt/data/projects/chap11/verl/ckpt/verl_gmem09']
+Traceback (most recent call last):
+  File "/mnt/data/projects/verl/verl/trainer/main_ppo.py", line 185, in main
+    run_ppo(config, task_runner_class=TaskRunnerV1)
+  File "/mnt/data/projects/verl/verl/trainer/main_ppo.py", line 94, in run_ppo
+    ray.get(runner.run.remote(config))
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/ray/_private/auto_init_hook.py", line 22, in auto_init_wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/ray/_private/client_mode_hook.py", line 110, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/ray/_private/worker.py", line 2968, in get
+    values, debugger_breakpoint = worker.get_objects(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/ray/_private/worker.py", line 1050, in get_objects
+    raise value.as_instanceof_cause()
+ray.exceptions.RayTaskError(RuntimeError): [36mray::TaskRunnerV1.run()[39m (pid=1005937, ip=10.1.4.41, actor_id=59870c3a89c6fd1a8aeebe7101000000, repr=<main_ppo.TaskRunnerV1 object at 0x7f893eb8bc20>)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/projects/verl/verl/trainer/main_ppo.py", line 154, in run
+    self.trainer.init()
+  File "/mnt/data/projects/verl/verl/trainer/ppo/v1/trainer_base.py", line 226, in init
+    self._setup()
+  File "/mnt/data/projects/verl/verl/trainer/ppo/v1/trainer_base.py", line 351, in _setup
+    self.llm_server_manager: LLMServerManager = LLMServerManager.create(
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/projects/verl/verl/utils/ray_utils.py", line 123, in wrapper
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+  File "/mnt/data/projects/verl/verl/workers/rollout/llm_server.py", line 495, in create
+    await instance._initialize_llm_servers()
+  File "/mnt/data/projects/verl/verl/workers/rollout/llm_server.py", line 548, in _initialize_llm_servers
+    await asyncio.gather(*[server.init_hybrid(self.worker_group) for server in self.rollout_replicas])
+  File "/mnt/data/projects/verl/verl/workers/rollout/replica.py", line 141, in init_hybrid
+    await self.launch_servers()
+  File "/mnt/data/projects/verl/verl/workers/rollout/vllm_rollout/vllm_async_server.py", line 1182, in launch_servers
+    await asyncio.gather(
+  File "/mnt/data/envs/verl/lib/python3.12/asyncio/tasks.py", line 684, in _wrap_awaitable
+    return await awaitable
+           ^^^^^^^^^^^^^^^
+ray.exceptions.RayTaskError(RuntimeError): [36mray::vLLMHttpServer.launch_server()[39m (pid=1007549, ip=10.1.4.41, actor_id=ce9757a13dcf08bcaf34bcad01000000, repr=<verl.workers.rollout.vllm_rollout.vllm_async_server.vLLMHttpServer object at 0x7f3bd883de80>)
+  File "/mnt/data/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/projects/verl/verl/workers/rollout/vllm_rollout/vllm_async_server.py", line 430, in launch_server
+    await self.run_server(server_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/projects/verl/verl/workers/rollout/vllm_rollout/vllm_async_server.py", line 447, in run_server
+    engine_client = AsyncLLM.from_vllm_config(vllm_config=vllm_config, usage_context=usage_context, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 217, in from_vllm_config
+    return cls(
+           ^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 146, in __init__
+    self.engine_core = EngineCoreClient.make_async_mp_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 132, in make_async_mp_client
+    return AsyncMPClient(*client_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 963, in __init__
+    super().__init__(
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 573, in __init__
+    with launch_core_engines(
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/envs/verl/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1213, in launch_core_engines
+    wait_for_engine_startup(
+  File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1272, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007] WorkerProc hit an exception.
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007] Traceback (most recent call last):[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 999, in worker_busy_loop[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     output = func(*args, **kwargs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                    ^^^^^^^^^^^^^^^^^^^^^[32m [repeated 10x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return func(*args, **kwargs)[32m [repeated 6x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 784, in compile_or_warm_up_model[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     cuda_graph_memory_bytes = self.model_runner.capture_model()[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 4x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context[32m [repeated 4x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 727, in capture_model[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     self.cudagraph_manager.capture([32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/cudagraph_utils.py", line 325, in capture[32m [repeated 4x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     super().capture(create_forward_fn, progress_bar_desc)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     forward_fn(CUDAGraphMode.NONE)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu/cudagraph_utils.py", line 529, in forward_fn[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     model_output = model(**model_inputs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self._call_impl(*args, **kwargs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return forward_call(*args, **kwargs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 4x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1200, in forward[32m [repeated 6x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     hidden_states = self.model([32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                     ^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 656, in __call__[32m [repeated 16x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return TorchCompileWithNoGuardsWrapper.__call__(self, *args, **kwargs)  # type: ignore[arg-type][32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self._call_with_optional_nvtx_range([32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 4x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/compilation/wrapper.py", line 70, in _call_with_optional_nvtx_range[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return callable_fn(*args, **kwargs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     def forward([32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn[32m [repeated 4x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return fn(*args, **kwargs)[32m [repeated 4x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^[32m [repeated 4x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.optimized_call(*args, **kwargs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "<string>", line 155, in execution_fn[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.runnable(*args, **kwargs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return range_entry.runnable(*args)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self._compiled_fn(*args)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return compiled_fn(full_args)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.compiled_fn(*args, **kwargs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 580, in runtime_wrapper[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     all_outs = call_func_at_runtime_with_args([32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 138, in call_func_at_runtime_with_args[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     out = normalize_as_list(f(args))[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]                             ^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 783, in wrapper[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return compiled_fn(runtime_args)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     return self.current_callable(inputs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3401, in run[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     out = model(new_inputs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]           ^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]   File "/tmp/torchinductor_ubuntu/l7/cl72n64lip3ptk4dzrnfsi4nqicu7x6h3yg3yznclo23dbaekijs.py", line 1129, in call[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]     buf4 = empty_strided_cuda((s72, 3072), (3072, 1), torch.bfloat16)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 2.06 MiB is free. Process 1006839 has 2.03 GiB memory in use. Including non-PyTorch memory, this process has 29.31 GiB memory in use. Of the allocated memory 28.54 GiB is allocated by PyTorch, with 111.14 MiB allocated in private pools (e.g., CUDA Graphs), and 25.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) ERROR 08-05 10:42:50 [multiproc_executor.py:1007] 
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330] EngineCore failed to start.
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330] Traceback (most recent call last):
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1299, in run_engine_core
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     return func(*args, **kwargs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]            ^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 136, in __init__[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     super().__init__([36m(vLLMHttpServer pid=1007543)[0m (Worker pid=1007931) Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+[36m(vLLMHttpServer pid=1007543)[0m Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:00<00:00, 34.25it/s][32m [repeated 10x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:00<00:00, 34.53it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:00<00:00, 33.87it/s]
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) Process EngineCore:
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) Traceback (most recent call last):
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     self.run()
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/multiprocessing/process.py", line 108, in run
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     self._target(*self._args, **self._kwargs)
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1299, in run_engine_core[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     raise e
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     return func(*args, **kwargs)[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)            ^^^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 136, in __init__[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     super().__init__(
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     kv_cache_config = self._initialize_kv_caches(vllm_config)
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 324, in _initialize_kv_caches
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     self.model_executor.initialize_from_config(kv_cache_configs)
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 124, in initialize_from_config
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     compilation_times: list[CompilationTimes] = self.collective_rpc(
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)                                                 ^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 405, in collective_rpc
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     return future if non_block else future.result()
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)                                     ^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 449, in result[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     return super().result()
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)            ^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     return self.__get_result()
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)                               ^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     raise self._exception
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 95, in _wait_for_response
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     response = self.aggregate(self.get_response())
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 394, in get_response
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873)     raise RuntimeError(
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) RuntimeError: Worker failed with error 'CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 2.06 MiB is free. Process 1006839 has 2.03 GiB memory in use. Including non-PyTorch memory, this process has 29.31 GiB memory in use. Of the allocated memory 28.54 GiB is allocated by PyTorch, with 111.14 MiB allocated in private pools (e.g., CUDA Graphs), and 25.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)', please check the stack trace above for the root cause
+
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 324, in _initialize_kv_caches
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     self.model_executor.initialize_from_config(kv_cache_configs)
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 124, in initialize_from_config
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     compilation_times: list[CompilationTimes] = self.collective_rpc(
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]                                                 ^^^^^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 405, in collective_rpc
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     return future if non_block else future.result()
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]                                     ^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 449, in result[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     return super().result()
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]            ^^^^^^^^^^^^^^^^
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     return self.__get_result()
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]                               ^^^^^^^^^^^^^^^^^^^[32m [repeated 2x across cluster][0m
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     raise self._exception
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 95, in _wait_for_response
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     response = self.aggregate(self.get_response())
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]   File "/mnt/data/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 394, in get_response
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330]     raise RuntimeError(
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:50 [core.py:1330] RuntimeError: Worker failed with error 'CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 2.06 MiB is free. Process 1006839 has 2.03 GiB memory in use. Including non-PyTorch memory, this process has 29.31 GiB memory in use. Of the allocated memory 28.54 GiB is allocated by PyTorch, with 111.14 MiB allocated in private pools (e.g., CUDA Graphs), and 25.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)', please check the stack trace above for the root cause
+[36m(vLLMHttpServer pid=1007543)[0m (EngineCore pid=1007873) ERROR 08-05 10:42:53 [multiproc_executor.py:284] Worker proc VllmWorker-0 died unexpectedly (exit code: None), shutting down executor.
+=== exp verl_gmem09 end rc=1 wall=145s Wed Aug  5 10:42:56 CST 2026 ===

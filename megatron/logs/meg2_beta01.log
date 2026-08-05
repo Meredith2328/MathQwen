@@ -1,0 +1,1803 @@
+=== exp meg2_beta01 start Wed Aug  5 16:07:36 CST 2026 ===
+cmd: EXP_NAME=meg2_beta01 EXIT_INTERVAL=16 SAVE_INTERVAL=16 PROMPTS_PER_STEP=64 G=8 KL_BETA=0.001 LR=1e-6 MAX_SEQ=1024 INF_MAX_REQS=64 BUFFER_GB=4 KL_BETA=0.01 bash /mnt/data/projects/chap11/megatron/run_qwen3_0_6b_grpo.sh
+[gpu_run 16:07:36] acquired GPU(s) CUDA_VISIBLE_DEVICES=0,1
+[gpu_run] cmd: EXP_NAME=meg2_beta01 EXIT_INTERVAL=16 SAVE_INTERVAL=16 PROMPTS_PER_STEP=64 G=8 KL_BETA=0.001 LR=1e-6 MAX_SEQ=1024 INF_MAX_REQS=64 BUFFER_GB=4 KL_BETA=0.01 bash /mnt/data/projects/chap11/megatron/run_qwen3_0_6b_grpo.sh
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W0805 16:07:37.770000 1278403 site-packages/torch/distributed/run.py:852] 
+W0805 16:07:37.770000 1278403 site-packages/torch/distributed/run.py:852] *****************************************
+W0805 16:07:37.770000 1278403 site-packages/torch/distributed/run.py:852] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0805 16:07:37.770000 1278403 site-packages/torch/distributed/run.py:852] *****************************************
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/__init__.py:25: UserWarning: Transformer Engine and Apex are not installed. Falling back to Torch optimizers.
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/__init__.py:25: UserWarning: Transformer Engine and Apex are not installed. Falling back to Torch optimizers.
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/distributed/fsdp/src/megatron_fsdp/mixed_precision.py:115: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/distributed/fsdp/src/megatron_fsdp/mixed_precision.py:115: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/optimizer.py:29: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/clip_grads.py:32: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier, multi_tensor_l2norm, and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/optimizer.py:29: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/clip_grads.py:32: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier, multi_tensor_l2norm, and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/models/backends.py:34: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/backends.py:34: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:74: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:74: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/gpt/heterogeneous/heterogeneous_layer_specs.py:68: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/training/utils/common_utils.py:27: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_l2norm
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/models/gpt/heterogeneous/heterogeneous_layer_specs.py:68: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/training/utils/common_utils.py:27: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_l2norm
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/extensions/transformer_engine_spec_provider.py:88: UserWarning: Only transformer-engine>=1.7.0 supports MoE experts, but your version is 0.0.0. Use local linear implementation instead.
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/extensions/transformer_engine_spec_provider.py:88: UserWarning: Only transformer-engine>=1.7.0 supports MoE experts, but your version is 0.0.0. Use local linear implementation instead.
+  warnings.warn(
+Import of FP8GlobalStateManager from megatron.core.extensions.transformer_engine failed with: Traceback (most recent call last):
+  File "/mnt/data/projects/Megatron-Bridge/src/megatron/bridge/utils/import_utils.py", line 324, in safe_import_from
+    return getattr(imported_module, symbol), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'megatron.core.extensions.transformer_engine' has no attribute 'FP8GlobalStateManager'
+
+INFO:megatron.bridge.utils.import_utils:Import of FP8GlobalStateManager from megatron.core.extensions.transformer_engine failed with: Traceback (most recent call last):
+  File "/mnt/data/projects/Megatron-Bridge/src/megatron/bridge/utils/import_utils.py", line 324, in safe_import_from
+    return getattr(imported_module, symbol), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'megatron.core.extensions.transformer_engine' has no attribute 'FP8GlobalStateManager'
+
+Import of FP8GlobalStateManager from megatron.core.extensions.transformer_engine failed with: Traceback (most recent call last):
+  File "/mnt/data/projects/Megatron-Bridge/src/megatron/bridge/utils/import_utils.py", line 324, in safe_import_from
+    return getattr(imported_module, symbol), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'megatron.core.extensions.transformer_engine' has no attribute 'FP8GlobalStateManager'
+
+INFO:megatron.bridge.utils.import_utils:Import of FP8GlobalStateManager from megatron.core.extensions.transformer_engine failed with: Traceback (most recent call last):
+  File "/mnt/data/projects/Megatron-Bridge/src/megatron/bridge/utils/import_utils.py", line 324, in safe_import_from
+    return getattr(imported_module, symbol), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'megatron.core.extensions.transformer_engine' has no attribute 'FP8GlobalStateManager'
+
+/mnt/data/projects/Megatron-LM/megatron/core/models/vision/vit_layer_specs.py:31: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/vision/vit_layer_specs.py:31: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+INFO:megatron.bridge.models.gemma.gemma2_provider:Gemma2: PyTorch FlexAttention available — softcap+SWA fused via Triton score_mod.
+INFO:megatron.bridge.models.gemma.gemma2_provider:Gemma2: PyTorch FlexAttention available — softcap+SWA fused via Triton score_mod.
+/mnt/data/envs/megatron/lib/python3.12/site-packages/modelopt/torch/__init__.py:51: UserWarning: transformers 5.12.1 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+/mnt/data/envs/megatron/lib/python3.12/site-packages/modelopt/torch/__init__.py:51: UserWarning: transformers 5.12.1 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+LANG_RL Log directory: None
+LANG_RL Log directory: None
+using world size: 2, data-parallel size: 2, context-parallel size: 1, hierarchical context-parallel sizes: None, tensor-model-parallel size: 1, pipeline-model-parallel size: 1
+Number of virtual stages per pipeline stage: None
+using torch.bfloat16 for parameters ...
+------------------------ arguments ------------------------
+  _is_global_batch_size_explicitly_specified ...... True
+  account_for_embedding_in_pipeline_split ......... False
+  account_for_loss_in_pipeline_split .............. False
+  accumulate_allreduce_grads_in_fp32 .............. True
+  activation_func_clamp_value ..................... None
+  activation_offload_fraction ..................... 1.0
+  adam_beta1 ...................................... 0.9
+  adam_beta2 ...................................... 0.95
+  adam_eps ........................................ 1e-08
+  add_bias_linear ................................. False
+  add_position_embedding .......................... True
+  add_qkv_bias .................................... False
+  adlr_autoresume ................................. False
+  adlr_autoresume_interval ........................ 1000
+  align_grad_reduce ............................... True
+  align_param_gather .............................. False
+  allow_ambiguous_pad_tokens ...................... False
+  app_tag_run_name ................................ None
+  app_tag_run_version ............................. 0.0.0
+  apply_query_key_layer_scaling ................... False
+  apply_residual_connection_post_layernorm ........ False
+  apply_rope_fusion ............................... False
+  apply_wd_to_qk_layernorm ........................ False
+  async_ckpt_cpu_priority ......................... 10
+  async_ckpt_io_priority .......................... 3
+  async_ckpt_use_cpu_shm .......................... False
+  async_save ...................................... False
+  async_strategy .................................. mcore
+  attention_backend ............................... AttnBackend.flash
+  attention_dropout ............................... 0.0
+  attention_output_gate ........................... False
+  attention_softmax_in_fp32 ....................... True
+  auto_detect_ckpt_format ......................... False
+  barrier_with_L1_time ............................ True
+  batch_boundaries ................................ None
+  batch_invariant_mode ............................ False
+  bert_binary_head ................................ True
+  bert_embedder_type .............................. megatron
+  bert_load ....................................... None
+  bf16 ............................................ True
+  bias_dropout_fusion ............................. False
+  bias_gelu_fusion ................................ False
+  bias_swiglu_fusion .............................. False
+  biencoder_projection_dim ........................ 0
+  biencoder_shared_query_context_model ............ False
+  block_data_path ................................. None
+  cache_mla_latents ............................... False
+  calc_ft_timeouts ................................ False
+  calculate_per_token_loss ........................ True
+  chat_template ................................... None
+  check_for_large_grads ........................... False
+  check_for_nan_in_loss_and_grad .................. True
+  check_for_spiky_loss ............................ False
+  check_weight_hash_across_dp_replicas_interval ... None
+  ckpt_assume_constant_structure .................. False
+  ckpt_convert_format ............................. None
+  ckpt_convert_save ............................... None
+  ckpt_convert_update_legacy_dist_opt_format ...... False
+  ckpt_format ..................................... torch_dist
+  ckpt_fully_parallel_load ........................ False
+  ckpt_fully_parallel_load_exchange_algo .......... broadcast
+  ckpt_fully_parallel_load_process_group .......... dp
+  ckpt_fully_parallel_save ........................ True
+  ckpt_fully_parallel_save_deprecated ............. False
+  ckpt_fully_parallel_save_process_group .......... dp
+  ckpt_load_validate_sharding_integrity ........... True
+  ckpt_step ....................................... None
+  classes_fraction ................................ 1.0
+  clip_grad ....................................... 1.0
+  clone_scatter_output_in_embedding ............... True
+  config_logger_dir ............................... 
+  consumed_train_samples .......................... 0
+  consumed_valid_samples .......................... 0
+  context_parallel_size ........................... 1
+  coordinator_schedule_output_path ................ None
+  cp_comm_type .................................... ['p2p']
+  cpu_offloading_num_layers ....................... 0
+  cpu_offloading_retain_pinned_cpu_buffers ........ False
+  create_all_gather_group ......................... False
+  create_attention_mask_in_dataloader ............. True
+  cross_entropy_fusion_impl ....................... native
+  cross_entropy_loss_fusion ....................... False
+  cuda_graph_impl ................................. none
+  cuda_graph_modules .............................. []
+  cuda_graph_warmup_steps ......................... 3
+  data_args_path .................................. None
+  data_cache_path ................................. /mnt/data/projects/chap11/megatron/data_cache/meg2_beta01
+  data_parallel_random_init ....................... True
+  data_parallel_sharding_strategy ................. optim_grads_params
+  data_parallel_size .............................. 2
+  data_path ....................................... None
+  data_per_class_fraction ......................... 1.0
+  data_sharding ................................... True
+  dataloader_defer_npy_index_mmap ................. False
+  dataloader_fast_cache_load ...................... False
+  dataloader_inter_document_masking ............... False
+  dataloader_type ................................. single
+  ddp_average_in_collective ....................... False
+  ddp_bucket_size ................................. None
+  ddp_num_buckets ................................. None
+  ddp_pad_buckets_for_high_nccl_busbw ............. False
+  ddp_param_name_patterns_for_fp32_local_accumulation  []
+  ddp_reduce_scatter_with_fp32_accumulation ....... False
+  decode_only_cuda_graphs ......................... False
+  decoder_first_pipeline_num_layers ............... None
+  decoder_last_pipeline_num_layers ................ None
+  decoder_num_layers .............................. None
+  decoder_seq_length .............................. None
+  decoupled_lr .................................... None
+  decoupled_min_lr ................................ None
+  decrease_batch_size_if_needed ................... False
+  defer_embedding_wgrad_compute ................... False
+  delay_offload_until_cuda_graph .................. False
+  delay_wgrad_compute ............................. False
+  delta_offload_bytes_across_pp_ranks ............. 0
+  deprecated_use_mcore_models ..................... True
+  deterministic_mode .............................. False
+  dino_bottleneck_size ............................ 256
+  dino_freeze_last_layer .......................... 1
+  dino_head_hidden_size ........................... 2048
+  dino_local_crops_number ......................... 10
+  dino_local_img_size ............................. 96
+  dino_norm_last_layer ............................ False
+  dino_teacher_temp ............................... 0.07
+  dino_warmup_teacher_temp ........................ 0.04
+  dino_warmup_teacher_temp_epochs ................. 30
+  disable_bf16_reduced_precision_matmul ........... False
+  disable_jit_fuser ............................... False
+  disable_msc_deprecated .......................... False
+  disable_straggler_on_startup .................... False
+  disable_symmetric_registration .................. False
+  dist_ckpt_format_deprecated ..................... None
+  dist_ckpt_optim_fully_reshardable ............... False
+  dist_ckpt_save_pre_mcore_014 .................... False
+  dist_ckpt_strictness ............................ assume_ok_unexpected
+  dist_ckpt_workers ............................... 1
+  distrib_optim_fully_reshardable_mem_efficient ... False
+  distribute_saved_activations .................... False
+  distributed_backend ............................. nccl
+  distributed_timeout_minutes ..................... 60
+  distributed_timeout_seconds_after_init .......... None
+  drain_between_batches ........................... False
+  dsa_indexer_head_dim ............................ None
+  dsa_indexer_k_norm_epsilon ...................... None
+  dsa_indexer_k_norm_fp32 ......................... False
+  dsa_indexer_loss_coeff .......................... None
+  dsa_indexer_n_heads ............................. None
+  dsa_indexer_rope_interleaved .................... False
+  dsa_indexer_rotate_activation ................... True
+  dsa_indexer_scoring_relu ........................ True
+  dsa_indexer_skip_topk_offset .................... 0
+  dsa_indexer_topk ................................ None
+  dsa_indexer_topk_freq ........................... 1
+  dsa_indexer_use_sparse_loss ..................... False
+  dsa_kernel_backend .............................. none
+  dump_param_to_param_group_map ................... None
+  embedding_init_method_std ....................... None
+  embedding_path .................................. None
+  empty_unused_memory_level ....................... 0
+  enable_chunked_prefill .......................... False
+  enable_cuda_graph ............................... False
+  enable_experimental ............................. False
+  enable_ft_package ............................... False
+  enable_full_sharding_in_hsdp .................... False
+  enable_msc ...................................... False
+  enable_one_logger ............................... True
+  encoder_num_layers .............................. 28
+  encoder_seq_length .............................. 1024
+  end_weight_decay ................................ 0.0
+  eod_mask_loss ................................... False
+  ep_overlap_early_attn_memory_release ............ False
+  error_injection_rate ............................ 0
+  error_injection_type ............................ transient_error
+  eval_global_batch_size .......................... 64
+  eval_interval ................................... 16
+  eval_iters ...................................... 100
+  eval_micro_batch_size ........................... 1
+  evidence_data_path .............................. None
+  exit_duration_in_mins ........................... None
+  exit_interval ................................... 16
+  exit_on_missing_checkpoint ...................... False
+  exit_signal ..................................... 15
+  exit_signal_handler ............................. False
+  exit_signal_handler_for_dataloader .............. False
+  exit_signal_handler_for_training ................ False
+  exp_avg_dtype ................................... torch.float32
+  exp_avg_sq_dtype ................................ torch.float32
+  experimental_attention_variant .................. None
+  expert_gtp_weight_remat_size .................... 1
+  expert_model_parallel_size ...................... 1
+  expert_tensor_parallel_num_weight_shards ........ 1
+  expert_tensor_parallel_size ..................... 1
+  external_cuda_graph ............................. False
+  fake_process_group .............................. False
+  fault_injector_delay_start_iteration ............ None
+  fault_injector_fault_delay ...................... None
+  fault_injector_fault_probabilities .............. None
+  fault_injector_fault_types ...................... None
+  fault_injector_mtti_seconds ..................... None
+  fault_injector_num_ranks ........................ None
+  fault_injector_offset_seconds ................... None
+  fault_injector_ranks ............................ None
+  fault_injector_seed ............................. None
+  ffn_hidden_size ................................. 3072
+  fim_data ........................................ False
+  fim_eod_token ................................... <|endoftext|>
+  fim_fragment_rate ............................... None
+  fim_middle_token ................................ <fim_middle>
+  fim_no_prefix ................................... None
+  fim_pad_token ................................... <fim_pad>
+  fim_prefix_token ................................ <fim_prefix>
+  fim_rate ........................................ 0.5
+  fim_split_sample ................................ None
+  fim_spm_rate .................................... 0.5
+  fim_suffix_token ................................ <fim_suffix>
+  fine_grained_activation_offloading .............. False
+  fine_grained_offloading_max_inflight_offloads ... None
+  finetune ........................................ True
+  first_last_layers_bf16 .......................... False
+  flash_attention_version ......................... None
+  flash_decode .................................... False
+  flight_recorder_dump_on_timeout ................. True
+  flight_recorder_dump_path ....................... None
+  flight_recorder_extra_dump_on_exec .............. True
+  flight_recorder_include_only_active ............. True
+  flight_recorder_include_stack_trace ............. False
+  flight_recorder_trace_buffer_size ............... 2000
+  fp16 ............................................ False
+  fp16_lm_cross_entropy ........................... False
+  fp32_residual_connection ........................ False
+  fp4 ............................................. None
+  fp4_param_gather ................................ False
+  fp4_quantizer_factory ........................... None
+  fp4_recipe ...................................... nvfp4
+  fp8 ............................................. None
+  fp8_amax_compute_algo ........................... most_recent
+  fp8_amax_history_len ............................ 1
+  fp8_interval .................................... 1
+  fp8_margin ...................................... 0
+  fp8_output_proj ................................. False
+  fp8_param_gather ................................ False
+  fp8_quantizer_factory ........................... None
+  fp8_recipe ...................................... delayed
+  fp8_wgrad ....................................... True
+  freeze_all_layers ............................... False
+  fsdp_db_use_persist_buf_on_alloc_fail ........... False
+  fsdp_double_buffer .............................. False
+  fsdp_manual_registration ........................ False
+  ft_num_warmup_iters ............................. 5
+  full_validation ................................. False
+  fused_residual_rmsnorm .......................... False
+  global_batch_size ............................... 64
+  glu_linear_offset ............................... 0.0
+  gpu_sniff_test_interval ......................... None
+  grad_reduce_in_bf16 ............................. False
+  gradient_accumulation_fusion .................... False
+  gradient_reduce_div_fusion ...................... True
+  group_query_attention ........................... True
+  grpo_clamp_eps_lower ............................ 0.2
+  grpo_clamp_eps_upper ............................ 0.28
+  grpo_entropy_term_weight ........................ 0.0
+  grpo_filter_groups_with_same_reward ............. False
+  grpo_group_size ................................. 8
+  grpo_iterations ................................. 1
+  grpo_kl_beta .................................... 0.01
+  grpo_prompts_per_step ........................... 64
+  grpo_samples_per_iteration ...................... 512
+  gtp_remat_reduce_scatter_with_fp32_accumulation . False
+  gtp_weight_remat_size ........................... 1
+  head_lr_mult .................................... 1.0
+  heterogeneous_layers_config_encoded_json ........ None
+  heterogeneous_layers_config_path ................ None
+  hidden_dropout .................................. 0.0
+  hidden_size ..................................... 1024
+  hierarchical_context_parallel_sizes ............. None
+  high_priority_a2a_comm_stream ................... False
+  high_priority_stream_groups ..................... []
+  hybrid_context_parallel ......................... False
+  hybrid_layer_pattern ............................ None
+  hybrid_override_pattern ......................... None
+  hysteresis ...................................... 2
+  ict_head_size ................................... None
+  ict_load ........................................ None
+  img_h ........................................... 224
+  img_w ........................................... 224
+  incoming_requests_duration ...................... 10.0
+  incoming_requests_per_sec ....................... 100.0
+  incoming_requests_per_step ...................... None
+  indexer_batch_size .............................. 128
+  indexer_log_interval ............................ 1000
+  inference_batch_times_seqlen_threshold .......... -1
+  inference_ckpt_non_strict ....................... False
+  inference_coordinator_port ...................... None
+  inference_cuda_graph_all_prefills ............... False
+  inference_cuda_graph_max_tokens ................. 512
+  inference_cuda_graph_scope ...................... InferenceCudaGraphScope.none
+  inference_disable_ep_consensus .................. False
+  inference_disable_triton_nvls_kernels ........... False
+  inference_dynamic_batching ...................... False
+  inference_dynamic_batching_async_sched_mode ..... legacy
+  inference_dynamic_batching_block_size ........... 256
+  inference_dynamic_batching_buffer_size_gb ....... 4.0
+  inference_dynamic_batching_cuda_graph_mixed_prefill_count  16
+  inference_dynamic_batching_cuda_graph_sizing_distribution  exponential
+  inference_dynamic_batching_enable_prefix_caching  False
+  inference_dynamic_batching_logprobs_mode ........ raw_logprobs
+  inference_dynamic_batching_mamba_memory_ratio ... None
+  inference_dynamic_batching_max_requests ......... None
+  inference_dynamic_batching_max_tokens ........... None
+  inference_dynamic_batching_num_cuda_graphs ...... 1
+  inference_dynamic_batching_paused_buffer_size_gb  None
+  inference_dynamic_batching_prefix_caching_coordinator_policy  load_balanced
+  inference_dynamic_batching_prefix_caching_eviction_policy  ref_zero
+  inference_dynamic_batching_prefix_caching_mamba_gb  None
+  inference_dynamic_batching_prefix_caching_routing_alpha  0.5
+  inference_dynamic_batching_sampling_backend ..... torch
+  inference_dynamic_batching_track_generated_token_events  False
+  inference_dynamic_batching_track_paused_request_events  False
+  inference_dynamic_batching_unified_memory_level . 0
+  inference_fuse_tp_communication ................. False
+  inference_grouped_gemm_backend .................. vllm
+  inference_logging_step_interval ................. 0
+  inference_max_requests .......................... 64
+  inference_max_seq_length ........................ 1024
+  inference_moe_disable_fused_quant_kernels ....... False
+  inference_moe_token_dispatcher_type ............. nvls
+  inference_repeat_n .............................. 1
+  inference_rng_tracker ........................... False
+  inference_shards ................................ None
+  inference_text_gen_server_logging ............... False
+  inference_use_synchronous_zmq_collectives ....... False
+  inference_wandb_logging ......................... False
+  init_method_std ................................. 0.02
+  init_method_xavier_uniform ...................... False
+  init_model_with_meta_device ..................... False
+  initial_loss_scale .............................. 4294967296
+  inprocess_active_world_size ..................... 2
+  inprocess_barrier_timeout ....................... 120
+  inprocess_completion_timeout .................... 120
+  inprocess_empty_cuda_cache ...................... False
+  inprocess_granularity ........................... node
+  inprocess_hard_timeout .......................... 90
+  inprocess_heartbeat_interval .................... 30
+  inprocess_heartbeat_timeout ..................... 60
+  inprocess_last_call_wait ........................ 1
+  inprocess_max_iterations ........................ None
+  inprocess_monitor_process_interval .............. 1.0
+  inprocess_monitor_thread_interval ............... 1.0
+  inprocess_progress_watchdog_interval ............ 1.0
+  inprocess_restart ............................... False
+  inprocess_soft_timeout .......................... 60
+  inprocess_termination_grace_time ................ 1
+  is_hybrid_model ................................. False
+  iter_per_epoch .................................. 1250
+  iterations_to_skip .............................. []
+  keep_fp8_transpose_cache ........................ False
+  kitchen_attention_backend ....................... sdpa
+  kv_channels ..................................... 128
+  kv_lora_rank .................................... 32
+  langrl_env_config ............................... /mnt/data/projects/chap11/megatron/gsm8k.yaml
+  layernorm_epsilon ............................... 1e-06
+  layernorm_zero_centered_gamma ................... False
+  lazy_mpu_init ................................... False
+  linear_attention_freq ........................... None
+  linear_conv_kernel_dim .......................... 4
+  linear_key_head_dim ............................. 128
+  linear_num_key_heads ............................ 16
+  linear_num_value_heads .......................... 32
+  linear_value_head_dim ........................... 128
+  lion_beta1 ...................................... 0.95
+  lion_beta2 ...................................... 0.98
+  load ............................................ /mnt/data/projects/chap11/megatron/ckpt/meg2_beta01
+  load_main_params_from_ckpt ...................... False
+  local_rank ...................................... 0
+  log_device_memory_used .......................... False
+  log_energy ...................................... False
+  log_interval .................................... 1
+  log_loss_scale_to_tensorboard ................... True
+  log_max_attention_logit ......................... False
+  log_memory_interval ............................. None
+  log_memory_to_tensorboard ....................... False
+  log_num_zeros_in_grad ........................... False
+  log_params_norm ................................. False
+  log_progress .................................... False
+  log_straggler ................................... False
+  log_throughput .................................. False
+  log_timers_to_tensorboard ....................... True
+  log_validation_ppl_to_tensorboard ............... False
+  log_world_size_to_tensorboard ................... False
+  logging_level ................................... None
+  logits_load_decode_threads ...................... 4
+  logits_load_dir ................................. None
+  logits_load_ignore_errors ....................... False
+  logits_load_kd_loss_alpha ....................... 1.0
+  logits_load_msc_prefetch_depth .................. 2
+  logits_load_prefetch_factor ..................... 3
+  logits_save_dir ................................. None
+  logits_save_dtype ............................... fp16
+  logits_save_top_k ............................... None
+  logits_save_top_p ............................... None
+  logits_save_top_p_min_k ......................... 1
+  loss_scale ...................................... None
+  loss_scale_window ............................... 1000
+  lr .............................................. 1e-06
+  lr_decay_iters .................................. None
+  lr_decay_samples ................................ None
+  lr_decay_style .................................. linear
+  lr_warmup_fraction .............................. None
+  lr_warmup_init .................................. 0.0
+  lr_warmup_iters ................................. 0
+  lr_warmup_samples ............................... 0
+  lr_wsd_decay_iters .............................. None
+  lr_wsd_decay_samples ............................ None
+  lr_wsd_decay_style .............................. exponential
+  main_grads_dtype ................................ torch.float32
+  main_params_dtype ............................... torch.float32
+  make_vocab_size_divisible_by .................... 128
+  mamba_head_dim .................................. 64
+  mamba_inference_conv_states_dtype ............... torch.bfloat16
+  mamba_inference_ssm_states_dtype ................ torch.bfloat16
+  mamba_num_groups ................................ 8
+  mamba_num_heads ................................. None
+  mamba_state_dim ................................. 128
+  mamba_training_ssm_states_dtype ................. None
+  manual_gc ....................................... False
+  manual_gc_eval .................................. True
+  manual_gc_interval .............................. 0
+  mask_factor ..................................... 1.0
+  mask_prob ....................................... 0.15
+  mask_type ....................................... random
+  masked_softmax_fusion ........................... False
+  max_position_embeddings ......................... 40960
+  max_seqlen_per_dp_cp_rank ....................... None
+  max_tokens_to_oom ............................... 12000
+  megatron_fsdp_enable_fine_grained_param_gather .. False
+  megatron_fsdp_grad_comm_dtype ................... None
+  megatron_fsdp_main_grads_dtype .................. None
+  megatron_fsdp_main_params_dtype ................. torch.float32
+  megatron_fsdp_max_pool_double_buffer ............ False
+  megatron_fsdp_version ........................... 1
+  memory_snapshot_path ............................ snapshot.pickle
+  merge_file ...................................... None
+  metadata_path ................................... None
+  micro_batch_size ................................ 1
+  microbatch_group_size_per_vp_stage .............. None
+  mid_level_dataset_surplus ....................... 0.005
+  min_loss_scale .................................. 1.0
+  min_lr .......................................... 1e-07
+  min_offloaded_tensor_size ....................... 1048576
+  mla_down_proj_fusion ............................ False
+  mlp_chunks_for_prefill .......................... 1
+  mlp_chunks_for_training ......................... 1
+  mmap_bin_files .................................. True
+  mock_data ....................................... True
+  model_provider .................................. gpt
+  moe_apply_probs_on_input ........................ False
+  moe_aux_loss_coeff .............................. 0.0
+  moe_deepep_num_sms .............................. None
+  moe_enable_deepep ............................... False
+  moe_enable_routing_replay ....................... False
+  moe_expert_capacity_factor ...................... None
+  moe_expert_rank_capacity_factor ................. None
+  moe_ffn_hidden_size ............................. None
+  moe_flex_dispatcher_backend ..................... deepep
+  moe_flex_dispatcher_num_sms ..................... None
+  moe_grouped_gemm ................................ False
+  moe_hybridep_num_blocks_permute ................. None
+  moe_hybridep_num_blocks_unpermute ............... None
+  moe_hybridep_num_sms ............................ None
+  moe_hybridep_num_sms_preprocessing .............. 108
+  moe_hybridep_pad_uneven_dispatch_inputs ......... False
+  moe_input_jitter_eps ............................ None
+  moe_latent_size ................................. None
+  moe_layer_freq .................................. 1
+  moe_layer_recompute ............................. False
+  moe_mlp_glu_interleave_size ..................... None
+  moe_ncclep_static_shape ......................... False
+  moe_ncclep_zero_copy ............................ False
+  moe_pad_expert_input_to_capacity ................ False
+  moe_pad_experts_for_cuda_graph_inference ........ False
+  moe_paged_stash ................................. False
+  moe_paged_stash_buffer_size_factor_cpu .......... 0.0
+  moe_paged_stash_buffer_size_factor_cuda ......... 1.1
+  moe_paged_stash_page_size ....................... 64
+  moe_per_layer_logging ........................... False
+  moe_permute_fusion .............................. False
+  moe_permute_fusion_into_hybridep ................ False
+  moe_router_bias_update_rate ..................... 0.001
+  moe_router_dtype ................................ None
+  moe_router_enable_expert_bias ................... False
+  moe_router_force_biased ......................... None
+  moe_router_force_load_balancing ................. False
+  moe_router_fusion ............................... False
+  moe_router_group_topk ........................... None
+  moe_router_load_balancing_type .................. aux_loss
+  moe_router_num_groups ........................... None
+  moe_router_padding_for_fp8 ...................... False
+  moe_router_padding_for_quantization ............. False
+  moe_router_pre_softmax .......................... False
+  moe_router_quantile_balancing_ema ............... 0.0
+  moe_router_score_function ....................... softmax
+  moe_router_topk ................................. 2
+  moe_router_topk_scaling_factor .................. None
+  moe_routing_trace_capture_hidden_states ......... False
+  moe_routing_trace_capture_logits ................ False
+  moe_routing_trace_dump_weights .................. False
+  moe_routing_trace_max_inference_steps ........... None
+  moe_routing_trace_max_training_iters ............ None
+  moe_routing_trace_path .......................... None
+  moe_shared_expert_gate .......................... False
+  moe_shared_expert_glu_interleave_size ........... None
+  moe_shared_expert_intermediate_size ............. None
+  moe_shared_expert_overlap ....................... False
+  moe_single_grouped_bias ......................... False
+  moe_single_grouped_weight ....................... False
+  moe_token_dispatcher_type ....................... allgather
+  moe_token_drop_policy ........................... probs
+  moe_upcycling_granularity ....................... 1
+  moe_use_upcycling ............................... False
+  moe_z_loss_coeff ................................ None
+  mrope_section ................................... None
+  mscale .......................................... 1.0
+  mscale_all_dim .................................. 0.0
+  mtp_detach_heads ................................ False
+  mtp_hybrid_override_pattern ..................... None
+  mtp_loss_scaling_factor ......................... 0.1
+  mtp_num_layers .................................. None
+  mtp_standalone .................................. False
+  mtp_use_repeated_layer .......................... False
+  multi_latent_attention .......................... False
+  multiple_validation_sets ........................ False
+  muon_coefficient_type ........................... quintic
+  muon_extra_scale_factor ......................... 1.0
+  muon_fp32_matmul_prec ........................... medium
+  muon_momentum ................................... 0.9
+  muon_nesterov ................................... False
+  muon_num_ns_steps ............................... 5
+  muon_scalar_optimizer ........................... adam
+  muon_scale_mode ................................. spectral
+  muon_split_qkv .................................. True
+  muon_tp_mode .................................... blockwise
+  mup_attn_scale_power ............................ 1.0
+  mup_base_head_dim ............................... None
+  mup_base_hidden_size ............................ None
+  mup_embedding_mult .............................. 1.0
+  mup_output_mult ................................. 1.0
+  mup_width_mult .................................. 1.0
+  nccl_all_reduce_for_prefill ..................... False
+  nccl_communicator_config_path ................... None
+  nccl_ub ......................................... False
+  no_load_optim ................................... None
+  no_load_rng ..................................... None
+  no_persist_layer_norm ........................... True
+  no_rope_freq .................................... None
+  no_save_optim ................................... None
+  no_save_rng ..................................... None
+  no_weight_decay_cond_type ....................... None
+  non_persistent_ckpt_type ........................ None
+  non_persistent_global_ckpt_dir .................. None
+  non_persistent_local_ckpt_algo .................. fully_parallel
+  non_persistent_local_ckpt_dir ................... None
+  non_persistent_save_interval .................... None
+  normalization ................................... RMSNorm
+  null_tokenizer_eod_id ........................... None
+  null_tokenizer_pad_id ........................... -1
+  num_attention_heads ............................. 16
+  num_channels .................................... 3
+  num_classes ..................................... 1000
+  num_dataset_builder_threads ..................... 1
+  num_distributed_optimizer_instances ............. 1
+  num_experts ..................................... None
+  num_layers ...................................... 28
+  num_layers_at_end_in_bf16 ....................... 1
+  num_layers_at_start_in_bf16 ..................... 1
+  num_layers_per_virtual_pipeline_stage ........... None
+  num_query_groups ................................ 8
+  num_speculative_tokens .......................... 0
+  num_tokens_from_file ............................ False
+  num_tokens_to_generate .......................... 30
+  num_tokens_to_prompt ............................ [64, 1024]
+  num_virtual_stages_per_pipeline_rank ............ None
+  num_workers ..................................... 2
+  nvtx_ranges ..................................... False
+  object_storage_cache_path ....................... None
+  offload_modules ................................. []
+  offset_sampling_seed_by_dp_rank ................. True
+  one_logger_async ................................ False
+  one_logger_project .............................. megatron-lm
+  one_logger_run_name ............................. None
+  onnx_safe ....................................... None
+  openai_gelu ..................................... False
+  optimizer ....................................... adam
+  optimizer_cpu_offload ........................... False
+  optimizer_cuda_graph ............................ False
+  optimizer_offload_fraction ...................... 1.0
+  outer_dp_sharding_strategy ...................... no_shard
+  output_bert_embeddings .......................... False
+  output_every_n_results .......................... 1
+  output_path ..................................... None
+  output_request_events ........................... False
+  overlap_cpu_optimizer_d2h_h2d ................... False
+  overlap_dispatch_backward_with_experts_wgrad .... False
+  overlap_grad_reduce ............................. False
+  overlap_moe_expert_parallel_comm ................ False
+  overlap_p2p_comm ................................ False
+  overlap_p2p_comm_warmup_flush ................... False
+  overlap_param_gather ............................ False
+  overlap_param_gather_with_optimizer_step ........ False
+  override_ckpt_iteration ......................... None
+  override_opt_param_scheduler .................... False
+  pad_vocab_size .................................. True
+  padded_vocab_size ............................... None
+  params_dtype .................................... torch.bfloat16
+  patch_dim ....................................... 16
+  per_dataset_sequences_path ...................... None
+  per_split_data_args_path ........................ None
+  perform_initialization .......................... True
+  perform_rl_step ................................. True
+  phase_transition_iterations ..................... None
+  pin_cpu_grads ................................... True
+  pin_cpu_params .................................. True
+  pipeline_model_parallel_comm_backend ............ None
+  pipeline_model_parallel_layout .................. None
+  pipeline_model_parallel_size .................... 1
+  position_embedding_type ......................... rope
+  pretrained_checkpoint ........................... /mnt/data/projects/chap11/megatron/ckpt/qwen3_0_6b_mcore
+  profile ......................................... False
+  profile_ranks ................................... []
+  profile_step_end ................................ 12
+  profile_step_start .............................. 10
+  prompt_file ..................................... None
+  prompt_file_num_truncate ........................ None
+  prompts ......................................... None
+  pytorch_profiler_collect_callstack .............. False
+  pytorch_profiler_collect_chakra ................. False
+  pytorch_profiler_collect_shapes ................. False
+  q_lora_rank ..................................... None
+  qk_clip ......................................... False
+  qk_clip_alpha ................................... 0.5
+  qk_clip_threshold ............................... 100
+  qk_head_dim ..................................... 128
+  qk_l2_norm ...................................... False
+  qk_layernorm .................................... True
+  qk_pos_emb_head_dim ............................. 64
+  query_in_block_prob ............................. 0.1
+  quick_geglu ..................................... False
+  rampup_batch_size ............................... None
+  rank ............................................ 0
+  recompute_granularity ........................... selective
+  recompute_method ................................ None
+  recompute_modules ............................... ['core_attn']
+  recompute_num_layers ............................ None
+  record_memory_history ........................... False
+  record_shapes ................................... False
+  record_throughput ............................... True
+  refit_method .................................... gloo
+  relative_attention_max_distance ................. 128
+  relative_attention_num_buckets .................. 32
+  replication ..................................... False
+  replication_factor .............................. 2
+  replication_jump ................................ None
+  rerun_mode ...................................... validate_results
+  reset_attention_mask ............................ False
+  reset_position_ids .............................. False
+  result_rejected_tracker_filename ................ None
+  retriever_report_topk_accuracies ................ []
+  retriever_score_scaling ......................... False
+  return_log_probs ................................ False
+  reuse_grad_buf_for_mxfp8_param_ag ............... False
+  rl_consumption_granularity ...................... B
+  rl_default_temperature .......................... 1.0
+  rl_default_top_k ................................ -1
+  rl_default_top_p ................................ 0
+  rl_generation_lag ............................... 0
+  rl_importance_sampling_truncation_coef .......... None
+  rl_inference_expert_model_parallel_size ......... None
+  rl_inference_expert_tensor_model_parallel_size .. None
+  rl_inference_logprobs_is_correction ............. False
+  rl_inference_model_unified_memory_level ......... 0
+  rl_inference_parsers ............................ []
+  rl_inference_pipeline_model_parallel_size ....... None
+  rl_inference_tensor_model_parallel_size ......... None
+  rl_kv_cache_management_mode ..................... persist
+  rl_offload_inference_model_weights_when_idle .... False
+  rl_offload_optimizer_during_inference ........... False
+  rl_partial_rollouts ............................. False
+  rl_persist_cuda_graphs .......................... False
+  rl_profile ...................................... False
+  rl_profile_dir .................................. None
+  rl_prompts_per_eval ............................. 32
+  rl_sequence_packing_algo ........................ fifo
+  rl_sequence_packing_max_sequences_per_bin ....... 50
+  rl_skip_bos_token ............................... False
+  rl_submission_granularity ....................... B
+  rl_training_cuda_graphs ......................... False
+  rl_use_sequence_packing ......................... False
+  rl_verify_model_weights_swap .................... False
+  rope_scaling_factor ............................. 8.0
+  rope_type ....................................... None
+  rotary_base ..................................... 1000000
+  rotary_interleaved .............................. False
+  rotary_percent .................................. 1.0
+  rotary_scaling_factor ........................... 1.0
+  rotary_seq_len_interpolation_factor ............. None
+  run_workload_inspector_server ................... False
+  sample_rate ..................................... 1.0
+  save ............................................ /mnt/data/projects/chap11/megatron/ckpt/meg2_beta01
+  save_activations_interval ....................... None
+  save_dgrads_interval ............................ None
+  save_interval ................................... 16
+  save_params_interval ............................ None
+  save_retain_interval ............................ None
+  save_tokens_per_expert_interval ................. None
+  save_wgrads_interval ............................ None
+  seed ............................................ 42
+  seq_length ...................................... 1024
+  sequence_parallel ............................... False
+  sft ............................................. False
+  sft_tokenizer_prompt_format ..................... nemotron-h-aligned
+  sgd_momentum .................................... 0.9
+  sharp_enabled_group ............................. None
+  short_seq_prob .................................. 0.1
+  skip_prompt_log_probs ........................... False
+  skip_train ...................................... False
+  skipped_train_samples ........................... 0
+  softmax_type .................................... vanilla
+  spec ............................................ None
+  special_tokens .................................. None
+  split ........................................... None
+  squared_relu .................................... False
+  start_eval_at_iter .............................. None
+  start_weight_decay .............................. 0.0
+  step_batch_size_schedule ........................ None
+  stop_words ...................................... None
+  straggler_ctrlr_port ............................ 65535
+  straggler_minmax_count .......................... 1
+  stream_ckpt_dequant ............................. True
+  strict_fsdp_dtensor_load ........................ True
+  suggested_communication_unit_size ............... None
+  suspend_resume_interval ......................... None
+  suspend_timeout ................................. 0.0
+  swiglu .......................................... True
+  swin_backbone_type .............................. tiny
+  symmetric_ar_type ............................... None
+  te_precision_config_file ........................ None
+  te_rng_tracker .................................. False
+  temperature ..................................... 1.0
+  tensor_model_parallel_size ...................... 1
+  tensor_parallel_num_weight_shards ............... 1
+  tensorboard_dir ................................. /mnt/data/projects/chap11/megatron/tb/meg2_beta01
+  tensorboard_log_interval ........................ 1
+  tensorboard_queue_size .......................... 1000
+  termination_id .................................. None
+  test_data_path .................................. None
+  test_mode ....................................... False
+  throughput_check_only ........................... False
+  tiktoken_num_special_tokens ..................... 1000
+  tiktoken_pattern ................................ None
+  timing_log_level ................................ 1
+  timing_log_option ............................... minmax
+  titles_data_path ................................ None
+  tokenizer_hf_no_include_special_tokens .......... False
+  tokenizer_hf_no_use_fast ........................ False
+  tokenizer_model ................................. /mnt/data/models/Qwen3-0.6B
+  tokenizer_sentencepiece_ignore_extra_whitespaces  True
+  tokenizer_sentencepiece_legacy .................. False
+  tokenizer_type .................................. HuggingFaceTokenizer
+  top_k ........................................... 1
+  top_n_logprobs .................................. 0
+  top_p ........................................... 0.0
+  torch_fsdp2_reshard_after_forward ............... True
+  tp_comm_bootstrap_backend ....................... nccl
+  tp_comm_bulk_dgrad .............................. True
+  tp_comm_bulk_wgrad .............................. True
+  tp_comm_overlap ................................. False
+  tp_comm_overlap_ag .............................. True
+  tp_comm_overlap_cfg ............................. None
+  tp_comm_overlap_rs .............................. True
+  tp_comm_overlap_rs_dgrad ........................ False
+  tp_comm_split_ag ................................ True
+  tp_comm_split_rs ................................ True
+  train_data_path ................................. None
+  train_iters ..................................... None
+  train_samples ................................... 1000000
+  train_sync_interval ............................. None
+  transformer_impl ................................ local
+  transformer_pipeline_model_parallel_size ........ 1
+  trust_remote_code ............................... False
+  untie_embeddings_and_output_weights ............. False
+  use_checkpoint_args ............................. False
+  use_checkpoint_opt_param_scheduler .............. False
+  use_cpu_initialization .......................... None
+  use_dist_ckpt ................................... True
+  use_dist_ckpt_deprecated ........................ False
+  use_distributed_optimizer ....................... True
+  use_flash_attn .................................. False
+  use_flashinfer_fused_rope ....................... False
+  use_fused_weighted_squared_relu ................. False
+  use_gloo_process_groups ......................... True
+  use_grouped_gemm_for_dense_mlp .................. False
+  use_grouped_gemm_for_shared_expert .............. False
+  use_kitchen_attention ........................... False
+  use_layer_wise_distributed_optimizer ............ False
+  use_layer_wise_param_layout ..................... True
+  use_legacy_static_engine ........................ False
+  use_mamba_mem_eff_path .......................... True
+  use_megatron_fsdp ............................... False
+  use_mp_args_from_checkpoint_args ................ False
+  use_mup ......................................... False
+  use_one_sent_docs ............................... False
+  use_persistent_ckpt_worker ...................... False
+  use_precision_aware_optimizer ................... False
+  use_pytorch_profiler ............................ False
+  use_ring_exchange_p2p ........................... False
+  use_rope_scaling ................................ False
+  use_rotary_position_embeddings .................. True
+  use_sharp ....................................... False
+  use_te_activation_func .......................... False
+  use_tokenizer_model_from_checkpoint_args ........ True
+  use_torch_fsdp2 ................................. False
+  use_torch_optimizer_for_cpu_offload ............. False
+  use_tp_pp_dp_mapping ............................ False
+  use_transformer_engine_op_fuser ................. False
+  v_head_dim ...................................... 128
+  valid_data_path ................................. None
+  validation_set_names ............................ None
+  variable_seq_lengths ............................ False
+  verify_integrity ................................ False
+  virtual_pipeline_model_parallel_size ............ None
+  vision_backbone_type ............................ vit
+  vision_pretraining .............................. False
+  vision_pretraining_type ......................... classify
+  vocab_extra_ids ................................. 0
+  vocab_file ...................................... None
+  vocab_size ...................................... 151936
+  wandb_entity .................................... None
+  wandb_exp_name .................................. None
+  wandb_project ................................... None
+  wandb_save_dir .................................. None
+  weight_decay .................................... 0.0
+  weight_decay_incr_style ......................... constant
+  wgrad_deferral_limit ............................ 0
+  window_attn_skip_freq ........................... None
+  window_size ..................................... None
+  world_size ...................................... 2
+  yaml_cfg ........................................ None
+  yarn_beta_fast .................................. None
+  yarn_beta_slow .................................. None
+  yarn_correction_range_round_to_int .............. None
+  yarn_original_max_position_embeddings ........... None
+-------------------- end of arguments ---------------------
+INFO:megatron.core.num_microbatches_calculator:setting number of microbatches to constant 32
+> setting tensorboard ...
+WARNING: one_logger package is required to enable e2e metrics tracking. please go to https://confluence.nvidia.com/display/MLWFO/Package+Repositories for details to install it
+/mnt/data/projects/Megatron-LM/megatron/core/transformer/transformer_config.py:1831: UserWarning: If you are using transformer_engine as the transformer implementation, the core_attn is from transformer_engine and may be the fused version. For fused attention, you have no need to set 'core_attn' to recompute. Please check that the core_attn recompute is really needed.
+  warnings.warn(
+INFO:megatron.core.tokenizers.utils.build_tokenizer: > padded vocab (size: 151669) with 11 dummy tokens (new size: 151680)
+/mnt/data/projects/Megatron-LM/megatron/core/transformer/transformer_config.py:1831: UserWarning: If you are using transformer_engine as the transformer implementation, the core_attn is from transformer_engine and may be the fused version. For fused attention, you have no need to set 'core_attn' to recompute. Please check that the core_attn recompute is really needed.
+  warnings.warn(
+WARNING:megatron.core.rerun_state_machine:RerunStateMachine initialized in mode RerunMode.VALIDATE_RESULTS
+> initializing torch distributed ...
+[Gloo] Rank [Gloo] Rank 01 is connected to  is connected to 11 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 11
+
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank [Gloo] Rank 10 is connected to  is connected to 11 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 11
+
+> initialized tensor model parallel with size 1
+> initialized gtp weight remat with size 1
+> initialized pipeline model parallel with size 1
+> setting random seeds to 42 ...
+> compiling dataset index builder ...
+make: Entering directory '/mnt/data/projects/Megatron-LM/megatron/core/datasets'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/mnt/data/projects/Megatron-LM/megatron/core/datasets'
+>>> done with dataset index builder. Compilation time: 0.022 seconds
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W805 16:08:02.077513381 ProcessGroupNCCL.cpp:5138] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+NCCL version 2.28.9+cuda13.0
+time to initialize megatron (seconds): 7.215
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[after in-process setup and before initialize_megatron] datetime: 2026-08-05 16:08:02.535643 
+[after in-job setup and before initialize_megatron] datetime: 2026-08-05 16:08:02.601155 
+[after megatron is initialized] datetime: 2026-08-05 16:08:04.217887 
+WARNING:megatron.core.models.gpt.gpt_model:GPTModel IS DEPRECATED. GPTModel is only accepting critical bug fixes, no new features. Please reference the migration guide `docs/user-guide/hybrid-model-migration.md` for details on how to use `HybridModel`
+ > number of parameters on (tensor, gtp_remat, pipeline) model parallel rank (0, 0, 0): 595787776
+INFO:megatron.core.distributed.distributed_data_parallel:Setting up DistributedDataParallel with config DistributedDataParallelConfig(grad_reduce_in_fp32=True, overlap_grad_reduce=False, overlap_param_gather=False, align_param_gather=False, use_distributed_optimizer=True, num_distributed_optimizer_instances=1, check_for_nan_in_grad=True, check_for_large_grads=False, bucket_size=None, num_buckets=None, pad_buckets_for_high_nccl_busbw=False, reduce_scatter_with_fp32_accumulation=False, param_name_patterns_for_fp32_local_accumulation=(), average_in_collective=False, fp8_param_gather=False, fp4_param_gather=False, reuse_grad_buf_for_mxfp8_param_ag=False, use_megatron_fsdp=False, megatron_fsdp_version=1, use_custom_fsdp=False, data_parallel_sharding_strategy='optim_grads_params', gradient_reduce_div_fusion=True, suggested_communication_unit_size=None, keep_fp8_transpose_cache=False, nccl_ub=False, fsdp_double_buffer=False, fsdp_db_use_persist_buf_on_alloc_fail=False, fsdp_all_gather_in_start_param_sync=True, outer_dp_sharding_strategy='no_shard', disable_symmetric_registration=False, fsdp_manual_registration=False, delay_wgrad_compute=False, megatron_fsdp_main_params_dtype=torch.float32, megatron_fsdp_main_grads_dtype=None, megatron_fsdp_grad_comm_dtype=None, megatron_fsdp_use_decoupled_grad=False, megatron_fsdp_cuda_graph_mode=False, megatron_fsdp_enable_fine_grained_param_gather=False, megatron_fsdp_max_pool_double_buffer=False)
+INFO:megatron.core.distributed.param_and_grad_buffer:Number of buckets for gradient all-reduce / reduce-scatter: 1
+Params for bucket 1 (595787776 elements, 595787776 padded size, 0 param(s) with extra main_grads):
+	module.decoder.final_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.27.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.27.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.27.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.27.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.27.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.27.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.27.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.27.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.26.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.26.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.26.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.26.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.26.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.26.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.26.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.26.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.25.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.25.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.25.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.25.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.25.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.25.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.25.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.25.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.24.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.24.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.24.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.24.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.24.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.24.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.24.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.24.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.23.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.23.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.23.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.23.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.23.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.23.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.23.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.23.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.22.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.22.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.22.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.22.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.22.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.22.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.22.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.22.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.21.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.21.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.21.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.21.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.21.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.21.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.21.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.21.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.20.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.20.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.20.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.20.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.20.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.20.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.20.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.20.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.19.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.19.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.19.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.19.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.19.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.19.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.19.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.19.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.18.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.18.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.18.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.18.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.18.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.18.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.18.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.18.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.17.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.17.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.17.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.17.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.17.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.17.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.17.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.17.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.16.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.16.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.16.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.16.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.16.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.16.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.16.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.16.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.15.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.15.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.15.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.15.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.15.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.15.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.15.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.15.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.14.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.14.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.14.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.14.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.14.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.14.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.14.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.14.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.13.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.13.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.13.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.13.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.13.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.13.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.13.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.13.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.12.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.12.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.12.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.12.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.12.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.12.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.12.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.12.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.11.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.11.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.11.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.11.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.11.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.11.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.11.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.11.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.10.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.10.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.10.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.10.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.10.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.10.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.10.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.10.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.9.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.9.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.9.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.9.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.9.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.9.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.9.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.9.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.8.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.8.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.8.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.8.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.8.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.8.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.8.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.8.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.7.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.7.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.7.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.7.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.7.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.7.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.7.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.7.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.6.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.6.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.6.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.6.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.6.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.6.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.6.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.6.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.5.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.5.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.5.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.5.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.5.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.5.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.5.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.5.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.4.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.4.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.4.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.4.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.4.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.4.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.4.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.4.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.3.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.3.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.3.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.3.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.3.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.3.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.3.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.3.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.2.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.2.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.2.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.2.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.2.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.2.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.2.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.2.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.1.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.1.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.1.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.1.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.1.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.1.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.1.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.1.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.0.mlp.linear_fc2.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.0.mlp.linear_fc1.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.0.pre_mlp_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.0.self_attention.k_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.0.self_attention.q_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.0.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.0.self_attention.linear_proj.weight (param.main_grad.dtype=torch.float32)
+	module.decoder.layers.0.input_layernorm.weight (param.main_grad.dtype=torch.float32)
+	module.embedding.word_embeddings.weight (param.main_grad.dtype=torch.float32)
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+/mnt/data/projects/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+/mnt/data/projects/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+INFO:megatron.core.optimizer:Setting up optimizer with config OptimizerConfig(lr=1e-06, min_lr=1e-07, decoupled_lr=None, decoupled_min_lr=None, weight_decay=0.0, apply_wd_to_qk_layernorm=False, fp8_recipe='delayed', fp16=False, bf16=True, reuse_grad_buf_for_mxfp8_param_ag=False, params_dtype=torch.bfloat16, use_precision_aware_optimizer=False, store_param_remainders=True, main_grads_dtype=torch.float32, main_params_dtype=torch.float32, exp_avg_dtype=torch.float32, exp_avg_sq_dtype=torch.float32, optimizer='adam', loss_scale=None, initial_loss_scale=4294967296, min_loss_scale=1.0, loss_scale_window=1000, hysteresis=2, adam_beta1=0.9, adam_beta2=0.95, adam_eps=1e-08, decoupled_weight_decay=True, sgd_momentum=0.9, muon_momentum=0.9, muon_split_qkv=True, muon_nesterov=False, muon_scale_mode='spectral', muon_fp32_matmul_prec='medium', muon_coefficient_type='quintic', muon_num_ns_steps=5, muon_tp_mode='blockwise', muon_extra_scale_factor=1.0, muon_scalar_optimizer='adam', lion_beta1=0.95, lion_beta2=0.98, soap_shampoo_beta=0.95, soap_precondition_frequency=1, soap_use_kl_shampoo=True, adaptive_muon_moment2_method='adamuon', adaptive_muon_beta2=0.95, adaptive_muon_eps=1e-08, use_distributed_optimizer=True, use_layer_wise_distributed_optimizer=False, overlap_param_gather=False, overlap_param_gather_with_optimizer_step=False, optimizer_cpu_offload=False, optimizer_offload_fraction=1.0, use_torch_optimizer_for_cpu_offload=False, overlap_cpu_optimizer_d2h_h2d=False, pin_cpu_grads=True, pin_cpu_params=True, clip_grad=1.0, grad_norm_skip_threshold=inf, log_num_zeros_in_grad=False, barrier_with_L1_time=True, timers=<megatron.core.timers.Timers object at 0x7fbeca71e6f0>, config_logger_dir='', optimizer_cuda_graph=False)
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+setting training iterations to 15625
+INFO:megatron.core.optimizer_param_scheduler:> learning rate decay style: linear
+Checkpoint file not found in load directory /mnt/data/projects/chap11/megatron/ckpt/meg2_beta01 attempting to finetune with checkpoint in /mnt/data/projects/chap11/megatron/ckpt/qwen3_0_6b_mcore
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/checkpoint/utils.py:483: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+  return func(*args, **kwargs)
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/checkpoint/utils.py:483: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+  return func(*args, **kwargs)
+WARNING: TP size not found in checkpoint args, using 1 as default.
+WARNING: PP size not found in checkpoint args, using 1 as default.
+sharded_state_dict metadata loaded from the checkpoint: {'singleton_local_shards': False, 'chained_optim_avoid_prefix': True}
+Job sharding has changed: Rerun state will be ignored
+ loading distributed checkpoint from /mnt/data/projects/chap11/megatron/ckpt/qwen3_0_6b_mcore at iteration 0
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/checkpoint/logger.py:90: UserWarning: The argument order of load has been changed. Please check the document to avoid future breakages.
+  result = func(*args, **kwargs)
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/checkpoint/utils.py:481: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+  return func(args[0], **kwargs)
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/checkpoint/planner_helpers.py:419: FutureWarning: Please use DTensor instead and we are deprecating ShardedTensor.
+  device = getattr(value, "device", None)
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/checkpoint/default_planner.py:483: FutureWarning: Please use DTensor instead and we are deprecating ShardedTensor.
+  and md.size != obj.size()
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/checkpoint/logger.py:90: UserWarning: The argument order of load has been changed. Please check the document to avoid future breakages.
+  result = func(*args, **kwargs)
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/checkpoint/utils.py:481: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+  return func(args[0], **kwargs)
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/checkpoint/planner_helpers.py:419: FutureWarning: Please use DTensor instead and we are deprecating ShardedTensor.
+  device = getattr(value, "device", None)
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/checkpoint/default_planner.py:483: FutureWarning: Please use DTensor instead and we are deprecating ShardedTensor.
+  and md.size != obj.size()
+could not find arguments in the checkpoint ...
+ checkpoint version 3.0
+  successfully loaded checkpoint from /mnt/data/projects/chap11/megatron/ckpt/qwen3_0_6b_mcore [ t 1/1, gtp_remat 1/1, p 1/1 ] at iteration 0
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    load-checkpoint ................................: (544.77, 544.80)
+[after model, optimizer, and learning rate scheduler are built] datetime: 2026-08-05 16:08:04.998684 
+> building train, validation, and test datasets ...
+[after dataloaders are built] datetime: 2026-08-05 16:08:04.999211 
+done with setup ...
+training ...
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    model-and-optimizer-setup ......................: (780.37, 780.55)
+    train/valid/test-data-iterators-setup ..........: (0.23, 0.26)
+> Loading pretrained checkpoint for reference weights in RL training...
+Checkpoint file not found in load directory None attempting to finetune with checkpoint in /mnt/data/projects/chap11/megatron/ckpt/qwen3_0_6b_mcore
+WARNING: TP size not found in checkpoint args, using 1 as default.
+WARNING: PP size not found in checkpoint args, using 1 as default.
+sharded_state_dict metadata loaded from the checkpoint: {'singleton_local_shards': False, 'chained_optim_avoid_prefix': True}
+Job sharding has changed: Rerun state will be ignored
+ loading distributed checkpoint from /mnt/data/projects/chap11/megatron/ckpt/qwen3_0_6b_mcore at iteration 0
+could not find arguments in the checkpoint ...
+ checkpoint version 3.0
+  successfully loaded checkpoint from /mnt/data/projects/chap11/megatron/ckpt/qwen3_0_6b_mcore [ t 1/1, gtp_remat 1/1, p 1/1 ] at iteration 0
+> Reloading RL training checkpoint...
+Checkpoint file not found in load directory /mnt/data/projects/chap11/megatron/ckpt/meg2_beta01 attempting to finetune with checkpoint in /mnt/data/projects/chap11/megatron/ckpt/qwen3_0_6b_mcore
+WARNING: TP size not found in checkpoint args, using 1 as default.
+WARNING: PP size not found in checkpoint args, using 1 as default.
+sharded_state_dict metadata loaded from the checkpoint: {'singleton_local_shards': False, 'chained_optim_avoid_prefix': True}
+Job sharding has changed: Rerun state will be ignored
+ loading distributed checkpoint from /mnt/data/projects/chap11/megatron/ckpt/qwen3_0_6b_mcore at iteration 0
+could not find arguments in the checkpoint ...
+ checkpoint version 3.0
+  successfully loaded checkpoint from /mnt/data/projects/chap11/megatron/ckpt/qwen3_0_6b_mcore [ t 1/1, gtp_remat 1/1, p 1/1 ] at iteration 0
+> Reinitializing microbatch calculator for GRPO training...
+INFO:megatron.core.num_microbatches_calculator:setting number of microbatches to constant 32
+> GRPO training: num_microbatches set to 32
+Overwriting rerun_state_machine.current_iteration from -1 to 0...
+[before the start of training step] datetime: 2026-08-05 16:08:06.742188 
+WARNING:megatron.rl.inference.megatron:WARNING: Tokenizer has no BOS token so prompt will not have BOS token
+INFO:root:DynamicInferenceContext: configuration summary
+  max_requests:            144
+  max_tokens:              16384
+  max_sequence_length:     1024
+  block_size_tokens:       256
+  max_kv_blocks_per_req:   4
+  KV cache:
+    block_size_bytes:      28 MB
+    pool_size:             146 (3.99 GB)
+    usable_blocks:         145 (3.96 GB)
+    paused_limit:          0 (0 bytes)
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/__init__.py:25: UserWarning: Transformer Engine and Apex are not installed. Falling back to Torch optimizers.
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/distributed/fsdp/src/megatron_fsdp/mixed_precision.py:115: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/optimizer.py:29: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/clip_grads.py:32: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier, multi_tensor_l2norm, and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/models/backends.py:34: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:74: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/gpt/heterogeneous/heterogeneous_layer_specs.py:68: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/training/utils/common_utils.py:27: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_l2norm
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/extensions/transformer_engine_spec_provider.py:88: UserWarning: Only transformer-engine>=1.7.0 supports MoE experts, but your version is 0.0.0. Use local linear implementation instead.
+  warnings.warn(
+Import of FP8GlobalStateManager from megatron.core.extensions.transformer_engine failed with: Traceback (most recent call last):
+  File "/mnt/data/projects/Megatron-Bridge/src/megatron/bridge/utils/import_utils.py", line 324, in safe_import_from
+    return getattr(imported_module, symbol), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'megatron.core.extensions.transformer_engine' has no attribute 'FP8GlobalStateManager'
+
+INFO:megatron.bridge.utils.import_utils:Import of FP8GlobalStateManager from megatron.core.extensions.transformer_engine failed with: Traceback (most recent call last):
+  File "/mnt/data/projects/Megatron-Bridge/src/megatron/bridge/utils/import_utils.py", line 324, in safe_import_from
+    return getattr(imported_module, symbol), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'megatron.core.extensions.transformer_engine' has no attribute 'FP8GlobalStateManager'
+
+/mnt/data/projects/Megatron-LM/megatron/core/models/vision/vit_layer_specs.py:31: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+INFO:megatron.bridge.models.gemma.gemma2_provider:Gemma2: PyTorch FlexAttention available — softcap+SWA fused via Triton score_mod.
+/mnt/data/envs/megatron/lib/python3.12/site-packages/modelopt/torch/__init__.py:51: UserWarning: transformers 5.12.1 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+INFO:root:Inference Coordinator: waiting for connections from data parallel ranks...
+NCCL version 2.28.9+cuda13.0
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+INFO:root:Inference Coordinator: Connected with data parallel ranks...
+INFO:root:Inference co-ordinator is ready to receive requests!
+INFO:root:Data parallel coordinator can be found at tcp://10.1.4.41:41521
+WARNING:root:HTTP/2 is not supported by aiohttp transport, using HTTP/1.1 instead.
+INFO:root:Client: Connecting to InferenceCoordinator...
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Started text gen frontend replica 1/4 (PID: 1278847)
+INFO:root:Client: Connecting to InferenceCoordinator...
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Rank 0: InferenceClient connected.
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Starting text generation server on http://ml-ubuntu22-04-desktop-v3-4-240gb-25m:8294
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Using tokenizer: <class 'megatron.core.tokenizers.text.models.default_tokenizer.DefaultTokenizerText'>
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Using parsers: []
+[2026-08-05 16:08:19 +0800] [1278847] [INFO] Running on http://0.0.0.0:8294 (CTRL + C to quit)
+INFO:hypercorn.error:Running on http://0.0.0.0:8294 (CTRL + C to quit)
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Started text gen frontend replica 2/4 (PID: 1278850)
+INFO:root:Client: Connecting to InferenceCoordinator...
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Rank 0: InferenceClient connected.
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Starting text generation server on http://ml-ubuntu22-04-desktop-v3-4-240gb-25m:8294
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Using tokenizer: <class 'megatron.core.tokenizers.text.models.default_tokenizer.DefaultTokenizerText'>
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Using parsers: []
+[2026-08-05 16:08:19 +0800] [1278850] [INFO] Running on http://0.0.0.0:8294 (CTRL + C to quit)
+INFO:hypercorn.error:Running on http://0.0.0.0:8294 (CTRL + C to quit)
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Started text gen frontend replica 3/4 (PID: 1278853)
+INFO:root:Client: Connecting to InferenceCoordinator...
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Rank 0: InferenceClient connected.
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Starting text generation server on http://ml-ubuntu22-04-desktop-v3-4-240gb-25m:8294
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Using tokenizer: <class 'megatron.core.tokenizers.text.models.default_tokenizer.DefaultTokenizerText'>
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Using parsers: []
+[2026-08-05 16:08:19 +0800] [1278853] [INFO] Running on http://0.0.0.0:8294 (CTRL + C to quit)
+INFO:hypercorn.error:Running on http://0.0.0.0:8294 (CTRL + C to quit)
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Started text gen frontend replica 4/4 (PID: 1278856)
+WARNING:root:HTTP/2 is not supported by aiohttp transport, using HTTP/1.1 instead.
+INFO:root:Client: Connecting to InferenceCoordinator...
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Rank 0: InferenceClient connected.
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Starting text generation server on http://ml-ubuntu22-04-desktop-v3-4-240gb-25m:8294
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Using tokenizer: <class 'megatron.core.tokenizers.text.models.default_tokenizer.DefaultTokenizerText'>
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Using parsers: []
+[2026-08-05 16:08:19 +0800] [1278856] [INFO] Running on http://0.0.0.0:8294 (CTRL + C to quit)
+INFO:hypercorn.error:Running on http://0.0.0.0:8294 (CTRL + C to quit)
+math_verify is installed. Using math_verify to verify answers.
+math_verify is installed. Using math_verify to verify answers.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO:megatron.rl.rl_utils:Collecting rollouts, Iteration 0...
+INFO:megatron.rl.agent.weighted_multi_task:WeightedMultiTask distribution: sub=B cons=B num_groups=64 rollouts_per_group=8 total_pgt=1 per_agent=gsm8k(groups=64, pgt=1, slots=1)
+INFO:megatron.core.utils:_RolloutPipeline._infer_one completed in 9488.610 ms, lifetime avg: 9488.610 ms, lifetime cnt: 1
+INFO:megatron.core.utils:_RolloutPipeline._infer_one completed in 11324.831 ms, lifetime avg: 10406.721 ms, lifetime cnt: 2
+INFO:megatron.core.utils:_RolloutPipeline._infer_one completed in 15957.524 ms, lifetime avg: 13293.439 ms, lifetime cnt: 11
+INFO:megatron.core.utils:_RolloutPipeline._infer_one completed in 36575.699 ms, lifetime avg: 25762.692 ms, lifetime cnt: 101
+INFO:root:[rank 1] dynamic engine suspended, unified 0, deallocating 0.0 gb in 0.000 sec ... abs mem usage: cpu: 4.0 gb, gpu: alloc 8.5 gb, res 9.9 gb
+INFO:root:[rank 0] dynamic engine suspended, unified 0, deallocating 0.0 gb in 0.000 sec ... abs mem usage: cpu: 4.1 gb, gpu: alloc 8.5 gb, res 9.8 gb
+INFO:megatron.rl.rl_utils:Tokenizer vocab size: 151669
+INFO:megatron.rl.rl_utils:Tokenizer PAD: '<|endoftext|> (151643)'
+INFO:megatron.rl.rl_utils:Tokenizer EOD: '<|im_end|> (151645)'
+INFO:megatron.rl.rl_utils:[0] Rollout counts:
+INFO:megatron.rl.rl_utils:[0] 	gsm8k: 256
+INFO:megatron.rl.rl_utils:[1] Rollout counts:
+INFO:megatron.rl.rl_utils:[1] 	gsm8k: 256
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+INFO:megatron.core.num_microbatches_calculator:setting number of microbatches to constant 32
+WARNING:megatron.core.rerun_state_machine:Result validation enabled
+/mnt/data/projects/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/mnt/data/projects/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+ [2026-08-05 16:11:22.505934] iteration        1/   15625 | consumed samples:           64 | elapsed time per iteration (ms): 195763.7 | learning rate: 9.999424E-07 | global batch size:    64 | lm loss: 8.835571E-02 | rl/kl_term: 0.000000E+00 | rl/pi_over_pi_old: 1.000000E+00 | rl/entropy_term: 1.153785E-01 | rl/truncated_from_above: 0.000000E+00 | rl/truncated_from_below: 0.000000E+00 | loss scale: 1.0 | grad norm: 1.192 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 335 | toks/s/gpu: 167 |Number of parameters in transformer block in billions:  0.44
+
+Number of active parameters in transformer block in billions:  0.44
+Number of parameters in embedding layers in billions: 0.16
+Total number of parameters in billions: 0.60
+Total number of active parameters in billions: 0.60
+Number of parameters in most loaded shard in billions: 0.5958
+compute_activation_memory_without_sp
+Activation memory footprint per transformer layer (precise, without SP): 34.0 MB
+Theoretical memory footprints: weight and optimizer=6818.17 MB, activation=1313.82 MB, total=8131.99 MB
+
+[Rank 0] (after 1 iterations) memory (MB) | allocated: 10965.60 | max allocated: 12101.56 | reserved: 12446.00 | max reserved: 12446.00
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (27442.16, 28062.59)
+    embedding-grads-all-reduce .....................: (0.02, 0.04)
+    all-grads-sync .................................: (60.27, 60.28)
+    params-all-gather ..............................: (21.86, 21.86)
+    optimizer-copy-to-main-grad ....................: (0.54, 1.28)
+    optimizer-inner-step ...........................: (35.88, 38.92)
+    optimizer-copy-main-to-model-params ............: (1.27, 2.10)
+    optimizer ......................................: (106.94, 106.95)
+    rl/rollout-collection ..........................: (165357.10, 165406.39)
+    rl/prepare-data-for-update .....................: (26647.11, 26670.37)
+    rl/inference-setup .............................: (6739.68, 12106.92)
+    rl/collect-rollouts ............................: (0.03, 139415.10)
+    rl/sync-rollouts ...............................: (31.13, 80.65)
+    rl/suspend-engine ..............................: (601.72, 145595.15)
+    rl/prefetch-weights-to-gpu .....................: (0.02, 0.02)
+    rl/compute-group-stats .........................: (215.56, 241.50)
+    rl/prepare-trajectories ........................: (230.20, 240.75)
+    rl/get-ltor-masks ..............................: (3.09, 3.44)
+    rl/create-dataloader ...........................: (0.26, 0.47)
+    rl/align-inference-logprobs ....................: (224.23, 271.73)
+    rl/compute-logprobs ............................: (25915.24, 25970.04)
+    rl/compute-old-logprobs ........................: (12331.28, 12363.47)
+    rl/compute-ref-logprobs ........................: (13583.85, 13606.44)
+    rl/get-logprobs ................................: (23930.03, 24616.85)
+    rl/forward-pass ................................: (23572.31, 24257.14)
+    rl/log-softmax .................................: (325.41, 327.12)
+Number of parameters in transformer block in billions:  0.44 [2026-08-05 16:11:25.964277] iteration        2/   15625 | consumed samples:          128 | elapsed time per iteration (ms): 99611.0 | learning rate: 9.998848E-07 | global batch size:    64 | lm loss: 4.258837E-02 | rl/kl_term: 1.679312E-04 | rl/pi_over_pi_old: 1.000438E+00 | rl/entropy_term: 1.123719E-01 | rl/truncated_from_above: 1.209482E-04 | rl/truncated_from_below: 3.762834E-04 | loss scale: 1.0 | grad norm: 0.631 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 658 | toks/s/gpu: 329 |
+Number of active parameters in transformer block in billions:  0.44
+
+Number of parameters in embedding layers in billions: 0.16
+Total number of parameters in billions: 0.60
+Total number of active parameters in billions: 0.60
+Number of parameters in most loaded shard in billions: 0.5958
+compute_activation_memory_without_sp
+Activation memory footprint per transformer layer (precise, without SP): 34.0 MB
+Theoretical memory footprints: weight and optimizer=6818.17 MB, activation=1313.82 MB, total=8131.99 MB
+
+[Rank 0] (after 2 iterations) memory (MB) | allocated: 10965.61 | max allocated: 13568.53 | reserved: 13888.00 | max reserved: 13888.00
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (30846.68, 31467.11)
+    embedding-grads-all-reduce .....................: (0.03, 0.05)
+    all-grads-sync .................................: (109.96, 109.98)
+    params-all-gather ..............................: (42.97, 42.98)
+    optimizer-copy-to-main-grad ....................: (1.07, 2.21)
+    optimizer-inner-step ...........................: (50.33, 53.57)
+    optimizer-copy-main-to-model-params ............: (2.51, 4.08)
+    optimizer ......................................: (150.35, 150.35)
+    rl/rollout-collection ..........................: (165357.10, 165406.39)
+    rl/prepare-data-for-update .....................: (26647.11, 26670.37)
+    rl/inference-setup .............................: (6739.68, 12106.92)
+    rl/collect-rollouts ............................: (0.03, 139415.10)
+    rl/sync-rollouts ...............................: (31.13, 80.65)
+    rl/suspend-engine ..............................: (601.72, 145595.15)
+    rl/prefetch-weights-to-gpu .....................: (0.02, 0.02)
+    rl/compute-group-stats .........................: (215.56, 241.50)
+    rl/prepare-trajectories ........................: (230.20, 240.75)
+    rl/get-ltor-masks ..............................: (3.09, 3.44)
+    rl/create-dataloader ...........................: (0.26, 0.47)
+    rl/align-inference-logprobs ....................: (224.23, 271.73)
+    rl/compute-logprobs ............................: (25915.24, 25970.04)
+    rl/compute-old-logprobs ........................: (12331.28, 12363.47)
+    rl/compute-ref-logprobs ........................: (13583.85, 13606.44)
+    rl/get-logprobs ................................: (25501.12, 26240.14)
+    rl/forward-pass ................................: (25121.91, 25858.96)
+    rl/log-softmax .................................: (344.89, 346.63)
+ [2026-08-05 16:11:29.417089] iteration        3/   15625 | consumed samples:          192 | elapsed time per iteration (ms): 3452.7 | learning rate: 9.998272E-07 | global batch size:    64 | lm loss: 7.099653E-02 | rl/kl_term: 2.840202E-04 | rl/pi_over_pi_old: 1.000662E+00 | rl/entropy_term: 1.083479E-01 | rl/truncated_from_above: 2.845760E-04 | rl/truncated_from_below: 7.114399E-04 | loss scale: 1.0 | grad norm: 1.147 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 18981 | toks/s/gpu: 9490 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3395.80, 3395.81)
+    embedding-grads-all-reduce .....................: (0.01, 0.02)
+    all-grads-sync .................................: (47.96, 47.98)
+    params-all-gather ..............................: (21.56, 21.57)
+    optimizer-copy-to-main-grad ....................: (0.54, 0.97)
+    optimizer-inner-step ...........................: (14.56, 14.70)
+    optimizer-copy-main-to-model-params ............: (1.24, 1.99)
+    optimizer ......................................: (46.37, 46.39)
+    rl/get-logprobs ................................: (1576.27, 1639.03)
+    rl/forward-pass ................................: (1555.00, 1617.40)
+    rl/log-softmax .................................: (19.27, 19.61)
+ [2026-08-05 16:11:32.881337] iteration        4/   15625 | consumed samples:          256 | elapsed time per iteration (ms): 3464.2 | learning rate: 9.997696E-07 | global batch size:    64 | lm loss: 7.723142E-02 | rl/kl_term: 3.163738E-04 | rl/pi_over_pi_old: 1.000636E+00 | rl/entropy_term: 1.182007E-01 | rl/truncated_from_above: 2.110991E-04 | rl/truncated_from_below: 1.055496E-03 | loss scale: 1.0 | grad norm: 1.182 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 18918 | toks/s/gpu: 9459 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3410.27, 3410.28)
+    embedding-grads-all-reduce .....................: (0.01, 0.01)
+    all-grads-sync .................................: (47.91, 47.92)
+    params-all-gather ..............................: (19.95, 19.96)
+    optimizer-copy-to-main-grad ....................: (0.54, 0.93)
+    optimizer-inner-step ...........................: (14.53, 14.78)
+    optimizer-copy-main-to-model-params ............: (1.26, 2.01)
+    optimizer ......................................: (44.86, 44.88)
+    rl/get-logprobs ................................: (1574.40, 1640.83)
+    rl/forward-pass ................................: (1553.11, 1619.22)
+    rl/log-softmax .................................: (19.35, 19.61)
+ [2026-08-05 16:11:36.324884] iteration        5/   15625 | consumed samples:          320 | elapsed time per iteration (ms): 3443.4 | learning rate: 9.997120E-07 | global batch size:    64 | lm loss: 4.397755E-02 | rl/kl_term: 3.352363E-04 | rl/pi_over_pi_old: 1.000802E+00 | rl/entropy_term: 1.195147E-01 | rl/truncated_from_above: 2.809535E-04 | rl/truncated_from_below: 1.037367E-03 | loss scale: 1.0 | grad norm: 1.278 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 19032 | toks/s/gpu: 9516 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3387.75, 3387.77)
+    embedding-grads-all-reduce .....................: (0.01, 0.02)
+    all-grads-sync .................................: (47.91, 47.91)
+    params-all-gather ..............................: (21.87, 21.88)
+    optimizer-copy-to-main-grad ....................: (0.56, 0.98)
+    optimizer-inner-step ...........................: (14.51, 14.70)
+    optimizer-copy-main-to-model-params ............: (1.24, 2.04)
+    optimizer ......................................: (46.62, 46.62)
+    rl/get-logprobs ................................: (1576.03, 1641.04)
+    rl/forward-pass ................................: (1554.97, 1619.32)
+    rl/log-softmax .................................: (19.20, 19.69)
+ [2026-08-05 16:11:39.769672] iteration        6/   15625 | consumed samples:          384 | elapsed time per iteration (ms): 3444.7 | learning rate: 9.996544E-07 | global batch size:    64 | lm loss: 9.758196E-02 | rl/kl_term: 3.408625E-04 | rl/pi_over_pi_old: 1.000675E+00 | rl/entropy_term: 1.097368E-01 | rl/truncated_from_above: 3.171583E-04 | rl/truncated_from_below: 1.205201E-03 | loss scale: 1.0 | grad norm: 1.212 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 19025 | toks/s/gpu: 9513 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3388.39, 3388.40)
+    embedding-grads-all-reduce .....................: (0.01, 0.01)
+    all-grads-sync .................................: (47.96, 47.98)
+    params-all-gather ..............................: (22.19, 22.20)
+    optimizer-copy-to-main-grad ....................: (0.56, 0.97)
+    optimizer-inner-step ...........................: (14.53, 14.76)
+    optimizer-copy-main-to-model-params ............: (1.26, 2.09)
+    optimizer ......................................: (47.17, 47.17)
+    rl/get-logprobs ................................: (1575.13, 1647.28)
+    rl/forward-pass ................................: (1553.83, 1625.59)
+    rl/log-softmax .................................: (19.33, 19.63)
+ [2026-08-05 16:11:43.213766] iteration        7/   15625 | consumed samples:          448 | elapsed time per iteration (ms): 3444.0 | learning rate: 9.995968E-07 | global batch size:    64 | lm loss: 1.305736E-02 | rl/kl_term: 3.168950E-04 | rl/pi_over_pi_old: 1.000143E+00 | rl/entropy_term: 1.089995E-01 | rl/truncated_from_above: 2.716710E-04 | rl/truncated_from_below: 1.253866E-03 | loss scale: 1.0 | grad norm: 1.085 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 19029 | toks/s/gpu: 9515 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3389.72, 3389.72)
+    embedding-grads-all-reduce .....................: (0.01, 0.02)
+    all-grads-sync .................................: (47.91, 47.92)
+    params-all-gather ..............................: (20.26, 20.27)
+    optimizer-copy-to-main-grad ....................: (0.54, 0.93)
+    optimizer-inner-step ...........................: (14.54, 14.70)
+    optimizer-copy-main-to-model-params ............: (1.27, 2.05)
+    optimizer ......................................: (45.08, 45.09)
+    rl/get-logprobs ................................: (1564.96, 1647.22)
+    rl/forward-pass ................................: (1543.71, 1625.57)
+    rl/log-softmax .................................: (19.31, 19.62)
+ [2026-08-05 16:11:46.643599] iteration        8/   15625 | consumed samples:          512 | elapsed time per iteration (ms): 3429.7 | learning rate: 9.995392E-07 | global batch size:    64 | lm loss: 6.549121E-02 | rl/kl_term: 3.625575E-04 | rl/pi_over_pi_old: 1.000595E+00 | rl/entropy_term: 1.153824E-01 | rl/truncated_from_above: 4.391134E-04 | rl/truncated_from_below: 1.040006E-03 | loss scale: 1.0 | grad norm: 1.310 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 19108 | toks/s/gpu: 9554 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3376.04, 3376.04)
+    embedding-grads-all-reduce .....................: (0.01, 0.01)
+    all-grads-sync .................................: (47.92, 47.93)
+    params-all-gather ..............................: (19.95, 19.97)
+    optimizer-copy-to-main-grad ....................: (0.55, 0.96)
+    optimizer-inner-step ...........................: (14.51, 14.71)
+    optimizer-copy-main-to-model-params ............: (1.25, 2.00)
+    optimizer ......................................: (44.71, 44.71)
+    rl/get-logprobs ................................: (1573.52, 1644.41)
+    rl/forward-pass ................................: (1552.26, 1622.73)
+    rl/log-softmax .................................: (19.28, 19.64)
+INFO:root:[rank 0] dynamic engine resumed, unified 0, deallocating 0.0 gb in 0.000 sec ... abs mem usage: cpu: 5.2 gb, gpu: alloc 10.7 gb, res 13.6 gb
+INFO:root:    > inner timing: alloc 0.000, add 0.000, capture 0.000.
+INFO:root:[rank 1] dynamic engine resumed, unified 0, deallocating 0.0 gb in 0.000 sec ... abs mem usage: cpu: 5.3 gb, gpu: alloc 10.7 gb, res 13.7 gb
+INFO:root:    > inner timing: alloc 0.000, add 0.000, capture 0.000.
+INFO:megatron.rl.rl_utils:Collecting rollouts, Iteration 8...
+INFO:megatron.rl.agent.weighted_multi_task:WeightedMultiTask distribution: sub=B cons=B num_groups=64 rollouts_per_group=8 total_pgt=1 per_agent=gsm8k(groups=64, pgt=1, slots=1)
+INFO:megatron.core.utils:_RolloutPipeline._infer_one completed in 116787.907 ms, lifetime avg: 65114.017 ms, lifetime cnt: 1001
+INFO:root:[rank 1] dynamic engine suspended, unified 0, deallocating 0.0 gb in 0.000 sec ... abs mem usage: cpu: 5.3 gb, gpu: alloc 10.7 gb, res 13.7 gb
+INFO:root:[rank 0] dynamic engine suspended, unified 0, deallocating 0.0 gb in 0.000 sec ... abs mem usage: cpu: 5.2 gb, gpu: alloc 10.7 gb, res 13.6 gb
+INFO:megatron.rl.rl_utils:Tokenizer vocab size: 151669
+INFO:megatron.rl.rl_utils:Tokenizer PAD: '<|endoftext|> (151643)'
+INFO:megatron.rl.rl_utils:Tokenizer EOD: '<|im_end|> (151645)'
+INFO:megatron.rl.rl_utils:[0] Rollout counts:
+INFO:megatron.rl.rl_utils:[0] 	gsm8k: 256
+INFO:megatron.rl.rl_utils:[1] Rollout counts:
+INFO:megatron.rl.rl_utils:[1] 	gsm8k: 256
+INFO:megatron.core.num_microbatches_calculator:setting number of microbatches to constant 32
+ [2026-08-05 16:14:30.962478] iteration        9/   15625 | consumed samples:          576 | elapsed time per iteration (ms): 164318.8 | learning rate: 9.994816E-07 | global batch size:    64 | lm loss: 9.295081E-02 | rl/kl_term: 3.699169E-04 | rl/pi_over_pi_old: 1.000000E+00 | rl/entropy_term: 1.119863E-01 | rl/truncated_from_above: 0.000000E+00 | rl/truncated_from_below: 0.000000E+00 | loss scale: 1.0 | grad norm: 1.362 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 399 | toks/s/gpu: 199 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (27766.81, 28445.76)
+    embedding-grads-all-reduce .....................: (0.01, 0.02)
+    all-grads-sync .................................: (47.90, 47.91)
+    params-all-gather ..............................: (20.16, 20.17)
+    optimizer-copy-to-main-grad ....................: (0.54, 0.94)
+    optimizer-inner-step ...........................: (14.59, 14.69)
+    optimizer-copy-main-to-model-params ............: (1.26, 2.03)
+    optimizer ......................................: (44.94, 44.95)
+    rl/rollout-collection ..........................: (133942.40, 133979.58)
+    rl/prepare-data-for-update .....................: (26884.59, 26903.76)
+    rl/inference-setup .............................: (0.70, 0.70)
+    rl/collect-rollouts ............................: (0.03, 133486.33)
+    rl/sync-rollouts ...............................: (29.70, 66.86)
+    rl/suspend-engine ..............................: (380.60, 133866.21)
+    rl/prefetch-weights-to-gpu .....................: (0.01, 0.02)
+    rl/compute-group-stats .........................: (209.60, 239.72)
+    rl/prepare-trajectories ........................: (226.27, 228.84)
+    rl/get-ltor-masks ..............................: (2.87, 3.04)
+    rl/create-dataloader ...........................: (0.24, 0.42)
+    rl/align-inference-logprobs ....................: (213.16, 254.47)
+    rl/compute-logprobs ............................: (26188.14, 26220.72)
+    rl/compute-old-logprobs ........................: (12613.52, 12621.50)
+    rl/compute-ref-logprobs ........................: (13574.52, 13599.12)
+    rl/get-logprobs ................................: (24441.61, 25194.36)
+    rl/forward-pass ................................: (24082.16, 24832.89)
+    rl/log-softmax .................................: (326.66, 328.79)
+ [2026-08-05 16:14:34.446530] iteration       10/   15625 | consumed samples:          640 | elapsed time per iteration (ms): 3483.9 | learning rate: 9.994239E-07 | global batch size:    64 | lm loss: 5.863596E-02 | rl/kl_term: 3.472640E-04 | rl/pi_over_pi_old: 1.000674E+00 | rl/entropy_term: 1.085854E-01 | rl/truncated_from_above: 2.063700E-04 | rl/truncated_from_below: 8.713398E-04 | loss scale: 1.0 | grad norm: 1.050 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 18811 | toks/s/gpu: 9405 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3429.01, 3429.03)
+    embedding-grads-all-reduce .....................: (0.02, 0.02)
+    all-grads-sync .................................: (47.92, 47.94)
+    params-all-gather ..............................: (20.55, 20.57)
+    optimizer-copy-to-main-grad ....................: (0.53, 0.94)
+    optimizer-inner-step ...........................: (14.52, 14.70)
+    optimizer-copy-main-to-model-params ............: (1.24, 1.99)
+    optimizer ......................................: (45.30, 45.35)
+    rl/get-logprobs ................................: (1603.90, 1646.74)
+    rl/forward-pass ................................: (1582.99, 1625.33)
+    rl/log-softmax .................................: (18.95, 19.39)
+ [2026-08-05 16:14:37.904820] iteration       11/   15625 | consumed samples:          704 | elapsed time per iteration (ms): 3458.2 | learning rate: 9.993664E-07 | global batch size:    64 | lm loss: 6.143470E-02 | rl/kl_term: 4.804069E-04 | rl/pi_over_pi_old: 1.000615E+00 | rl/entropy_term: 1.187782E-01 | rl/truncated_from_above: 4.116422E-04 | rl/truncated_from_below: 1.113855E-03 | loss scale: 1.0 | grad norm: 1.405 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 18951 | toks/s/gpu: 9475 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3402.59, 3402.59)
+    embedding-grads-all-reduce .....................: (0.01, 0.02)
+    all-grads-sync .................................: (47.93, 47.94)
+    params-all-gather ..............................: (21.70, 21.71)
+    optimizer-copy-to-main-grad ....................: (0.57, 0.96)
+    optimizer-inner-step ...........................: (14.51, 14.68)
+    optimizer-copy-main-to-model-params ............: (1.25, 2.05)
+    optimizer ......................................: (46.55, 46.55)
+    rl/get-logprobs ................................: (1593.83, 1647.93)
+    rl/forward-pass ................................: (1572.99, 1626.55)
+    rl/log-softmax .................................: (18.86, 19.37)
+ [2026-08-05 16:14:41.388158] iteration       12/   15625 | consumed samples:          768 | elapsed time per iteration (ms): 3483.2 | learning rate: 9.993088E-07 | global batch size:    64 | lm loss: 6.646312E-02 | rl/kl_term: 5.134626E-04 | rl/pi_over_pi_old: 1.000720E+00 | rl/entropy_term: 1.113436E-01 | rl/truncated_from_above: 4.578138E-04 | rl/truncated_from_below: 1.184930E-03 | loss scale: 1.0 | grad norm: 1.296 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 18815 | toks/s/gpu: 9407 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3428.73, 3428.73)
+    embedding-grads-all-reduce .....................: (0.01, 0.01)
+    all-grads-sync .................................: (47.88, 47.88)
+    params-all-gather ..............................: (20.62, 20.63)
+    optimizer-copy-to-main-grad ....................: (0.56, 0.95)
+    optimizer-inner-step ...........................: (14.55, 14.72)
+    optimizer-copy-main-to-model-params ............: (1.24, 2.01)
+    optimizer ......................................: (45.41, 45.42)
+    rl/get-logprobs ................................: (1611.17, 1648.72)
+    rl/forward-pass ................................: (1590.07, 1627.26)
+    rl/log-softmax .................................: (19.02, 19.43)
+ [2026-08-05 16:14:44.802080] iteration       13/   15625 | consumed samples:          832 | elapsed time per iteration (ms): 3413.8 | learning rate: 9.992513E-07 | global batch size:    64 | lm loss: 7.096475E-03 | rl/kl_term: 5.410295E-04 | rl/pi_over_pi_old: 1.000606E+00 | rl/entropy_term: 1.200549E-01 | rl/truncated_from_above: 4.985261E-04 | rl/truncated_from_below: 9.970522E-04 | loss scale: 1.0 | grad norm: 1.013 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 19197 | toks/s/gpu: 9599 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3358.95, 3358.97)
+    embedding-grads-all-reduce .....................: (0.01, 0.01)
+    all-grads-sync .................................: (47.90, 47.92)
+    params-all-gather ..............................: (21.13, 21.14)
+    optimizer-copy-to-main-grad ....................: (0.56, 0.95)
+    optimizer-inner-step ...........................: (14.50, 14.71)
+    optimizer-copy-main-to-model-params ............: (1.25, 2.01)
+    optimizer ......................................: (45.88, 45.89)
+    rl/get-logprobs ................................: (1571.99, 1638.86)
+    rl/forward-pass ................................: (1551.17, 1617.43)
+    rl/log-softmax .................................: (18.89, 19.42)
+ [2026-08-05 16:14:48.265843] iteration       14/   15625 | consumed samples:          896 | elapsed time per iteration (ms): 3463.7 | learning rate: 9.991936E-07 | global batch size:    64 | lm loss: 8.367726E-02 | rl/kl_term: 5.800237E-04 | rl/pi_over_pi_old: 1.000760E+00 | rl/entropy_term: 1.190056E-01 | rl/truncated_from_above: 4.963718E-04 | rl/truncated_from_below: 1.276385E-03 | loss scale: 1.0 | grad norm: 1.344 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 18921 | toks/s/gpu: 9460 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3407.86, 3407.88)
+    embedding-grads-all-reduce .....................: (0.01, 0.01)
+    all-grads-sync .................................: (47.92, 47.93)
+    params-all-gather ..............................: (21.89, 21.90)
+    optimizer-copy-to-main-grad ....................: (0.54, 0.94)
+    optimizer-inner-step ...........................: (14.54, 14.69)
+    optimizer-copy-main-to-model-params ............: (1.25, 2.03)
+    optimizer ......................................: (46.76, 46.76)
+    rl/get-logprobs ................................: (1580.67, 1632.53)
+    rl/forward-pass ................................: (1559.76, 1611.05)
+    rl/log-softmax .................................: (18.89, 19.46)
+ [2026-08-05 16:14:51.687119] iteration       15/   15625 | consumed samples:          960 | elapsed time per iteration (ms): 3421.1 | learning rate: 9.991360E-07 | global batch size:    64 | lm loss: 5.258200E-02 | rl/kl_term: 6.003736E-04 | rl/pi_over_pi_old: 1.000540E+00 | rl/entropy_term: 9.783413E-02 | rl/truncated_from_above: 6.359145E-04 | rl/truncated_from_below: 1.467495E-03 | loss scale: 1.0 | grad norm: 1.274 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 19156 | toks/s/gpu: 9578 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3367.38, 3367.39)
+    embedding-grads-all-reduce .....................: (0.01, 0.02)
+    all-grads-sync .................................: (47.89, 47.89)
+    params-all-gather ..............................: (19.97, 19.97)
+    optimizer-copy-to-main-grad ....................: (0.58, 0.96)
+    optimizer-inner-step ...........................: (14.54, 14.71)
+    optimizer-copy-main-to-model-params ............: (1.26, 2.00)
+    optimizer ......................................: (44.78, 44.79)
+    rl/get-logprobs ................................: (1572.91, 1660.14)
+    rl/forward-pass ................................: (1552.07, 1638.74)
+    rl/log-softmax .................................: (18.89, 19.40)
+ [2026-08-05 16:14:55.133138] iteration       16/   15625 | consumed samples:         1024 | elapsed time per iteration (ms): 3445.8 | learning rate: 9.990785E-07 | global batch size:    64 | lm loss: 3.292114E-02 | rl/kl_term: 6.569374E-04 | rl/pi_over_pi_old: 1.000509E+00 | rl/entropy_term: 1.176968E-01 | rl/truncated_from_above: 5.192540E-04 | rl/truncated_from_below: 1.910854E-03 | loss scale: 1.0 | grad norm: 0.872 | number of skipped iterations:   0 | number of nan iterations:   0 | toks/s: 19019 | toks/s/gpu: 9509 |
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    forward-backward ...............................: (3393.02, 3393.11)
+    embedding-grads-all-reduce .....................: (0.01, 0.02)
+    all-grads-sync .................................: (47.90, 47.90)
+    params-all-gather ..............................: (21.18, 21.18)
+    optimizer-copy-to-main-grad ....................: (0.53, 0.92)
+    optimizer-inner-step ...........................: (14.47, 14.62)
+    optimizer-copy-main-to-model-params ............: (1.25, 1.96)
+    optimizer ......................................: (43.45, 43.47)
+    rl/get-logprobs ................................: (1580.79, 1655.75)
+    rl/forward-pass ................................: (1559.87, 1634.32)
+    rl/log-softmax .................................: (18.92, 19.45)
+INFO:root:[rank 0] dynamic engine resumed, unified 0, deallocating 0.0 gb in 0.000 sec ... abs mem usage: cpu: 5.8 gb, gpu: alloc 10.7 gb, res 13.6 gb
+INFO:root:    > inner timing: alloc 0.000, add 0.000, capture 0.000.
+INFO:root:[rank 1] dynamic engine resumed, unified 0, deallocating 0.0 gb in 0.000 sec ... abs mem usage: cpu: 5.8 gb, gpu: alloc 10.7 gb, res 14.1 gb
+INFO:root:    > inner timing: alloc 0.000, add 0.000, capture 0.000.
+INFO:megatron.rl.rl_utils:Collecting evaluation results...
+Evaluating prompts..:   0%|          | 0/32 [00:00<?, ?it/s]Evaluating prompts..:   3%|▎         | 1/32 [03:10<1:38:34, 190.80s/it]Evaluating prompts..:   6%|▋         | 2/32 [03:30<45:10, 90.35s/it]   Evaluating prompts..:   9%|▉         | 3/32 [03:50<28:10, 58.29s/it]Evaluating prompts..:  12%|█▎        | 4/32 [03:55<17:14, 36.93s/it]Evaluating prompts..:  16%|█▌        | 5/32 [03:56<10:52, 24.18s/it]Evaluating prompts..:  19%|█▉        | 6/32 [03:59<07:22, 17.00s/it]Evaluating prompts..:  22%|██▏       | 7/32 [03:59<04:47, 11.48s/it]Evaluating prompts..:  25%|██▌       | 8/32 [04:00<03:13,  8.08s/it]Evaluating prompts..:  28%|██▊       | 9/32 [04:02<02:18,  6.00s/it]Evaluating prompts..:  31%|███▏      | 10/32 [04:02<01:34,  4.30s/it]Evaluating prompts..:  34%|███▍      | 11/32 [04:03<01:10,  3.37s/it]Evaluating prompts..:  38%|███▊      | 12/32 [04:06<01:00,  3.01s/it]Evaluating prompts..:  41%|████      | 13/32 [04:06<00:44,  2.32s/it]Evaluating prompts..:  47%|████▋     | 15/32 [04:08<00:28,  1.70s/it]Evaluating prompts..:  50%|█████     | 16/32 [04:09<00:22,  1.43s/it]Evaluating prompts..:  53%|█████▎    | 17/32 [04:10<00:18,  1.24s/it]Evaluating prompts..:  56%|█████▋    | 18/32 [04:15<00:31,  2.28s/it]Evaluating prompts..:  59%|█████▉    | 19/32 [04:15<00:22,  1.76s/it]Evaluating prompts..:  66%|██████▌   | 21/32 [04:17<00:15,  1.39s/it]Evaluating prompts..:  69%|██████▉   | 22/32 [04:17<00:11,  1.10s/it]Evaluating prompts..:  72%|███████▏  | 23/32 [04:17<00:07,  1.15it/s]Evaluating prompts..:  78%|███████▊  | 25/32 [04:27<00:17,  2.53s/it]Evaluating prompts..:  81%|████████▏ | 26/32 [04:33<00:19,  3.30s/it]Evaluating prompts..:  84%|████████▍ | 27/32 [04:33<00:13,  2.61s/it]Evaluating prompts..:  88%|████████▊ | 28/32 [04:51<00:25,  6.45s/it]Evaluating prompts..:  91%|█████████ | 29/32 [04:51<00:14,  4.82s/it]Evaluating prompts..:  94%|█████████▍| 30/32 [04:57<00:10,  5.09s/it]Evaluating prompts..:  97%|█████████▋| 31/32 [04:57<00:03,  3.81s/it]Evaluating prompts..: 100%|██████████| 32/32 [05:11<00:00,  6.52s/it]Evaluating prompts..: 100%|██████████| 32/32 [05:11<00:00,  9.72s/it]
+INFO:root:[rank 1] dynamic engine suspended, unified 0, deallocating 0.0 gb in 0.000 sec ... abs mem usage: cpu: 5.8 gb, gpu: alloc 10.7 gb, res 14.1 gb
+INFO:root:[rank 0] dynamic engine suspended, unified 0, deallocating 0.0 gb in 0.000 sec ... abs mem usage: cpu: 5.8 gb, gpu: alloc 10.7 gb, res 13.6 gb
+INFO:megatron.rl.rl_utils:Collected metrics:
+	gsm8k_eval_mean_pass_at_1 count: 32
+	gsm8k_eval_mean_pass_at_32 count: 32
+	gsm8k_eval_mean_greedy_reward count: 32
+INFO:megatron.rl.rl_utils:Evaluation results:
+	gsm8k_eval_mean_pass_at_1: 0.4756
+	gsm8k_eval_mean_pass_at_32: 0.7812
+	gsm8k_eval_mean_greedy_reward: 0.5312
+[Rank 0] (before save_checkpoint for iteration 16) memory (MB) | allocated: 10965.21 | max allocated: 13568.63 | reserved: 11558.00 | max reserved: 13888.00
+[2026-08-05 16:20:06.725512] saving checkpoint at iteration      16 to /mnt/data/projects/chap11/megatron/ckpt/meg2_beta01 in torch_dist format
+Storing distributed optimizer sharded state of type dp_reshardable
+WARNING:megatron.core.dist_checkpointing.strategies.torch:MCore's async save is deprecated and will be removed in the future releases. Please, use NVRx async solution by setting `async_strategy` to `nvrx`.
+WARNING:megatron.core.dist_checkpointing.strategies.torch:MCore's async save is deprecated and will be removed in the future releases. Please, use NVRx async solution by setting `async_strategy` to `nvrx`.
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/data/envs/megatron/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/__init__.py:25: UserWarning: Transformer Engine and Apex are not installed. Falling back to Torch optimizers.
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/__init__.py:25: UserWarning: Transformer Engine and Apex are not installed. Falling back to Torch optimizers.
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/distributed/fsdp/src/megatron_fsdp/mixed_precision.py:115: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/distributed/fsdp/src/megatron_fsdp/mixed_precision.py:115: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/optimizer.py:29: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/clip_grads.py:32: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier, multi_tensor_l2norm, and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/optimizer.py:29: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/optimizer/clip_grads.py:32: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier, multi_tensor_l2norm, and multi_tensor_scale
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/models/backends.py:34: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:74: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/backends.py:34: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:74: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/gpt/heterogeneous/heterogeneous_layer_specs.py:68: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/training/utils/common_utils.py:27: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_l2norm
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/models/gpt/heterogeneous/heterogeneous_layer_specs.py:68: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/training/utils/common_utils.py:27: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_l2norm
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/extensions/transformer_engine_spec_provider.py:88: UserWarning: Only transformer-engine>=1.7.0 supports MoE experts, but your version is 0.0.0. Use local linear implementation instead.
+  warnings.warn(
+/mnt/data/projects/Megatron-LM/megatron/core/extensions/transformer_engine_spec_provider.py:88: UserWarning: Only transformer-engine>=1.7.0 supports MoE experts, but your version is 0.0.0. Use local linear implementation instead.
+  warnings.warn(
+Import of FP8GlobalStateManager from megatron.core.extensions.transformer_engine failed with: Traceback (most recent call last):
+  File "/mnt/data/projects/Megatron-Bridge/src/megatron/bridge/utils/import_utils.py", line 324, in safe_import_from
+    return getattr(imported_module, symbol), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'megatron.core.extensions.transformer_engine' has no attribute 'FP8GlobalStateManager'
+
+INFO:megatron.bridge.utils.import_utils:Import of FP8GlobalStateManager from megatron.core.extensions.transformer_engine failed with: Traceback (most recent call last):
+  File "/mnt/data/projects/Megatron-Bridge/src/megatron/bridge/utils/import_utils.py", line 324, in safe_import_from
+    return getattr(imported_module, symbol), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'megatron.core.extensions.transformer_engine' has no attribute 'FP8GlobalStateManager'
+
+Import of FP8GlobalStateManager from megatron.core.extensions.transformer_engine failed with: Traceback (most recent call last):
+  File "/mnt/data/projects/Megatron-Bridge/src/megatron/bridge/utils/import_utils.py", line 324, in safe_import_from
+    return getattr(imported_module, symbol), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'megatron.core.extensions.transformer_engine' has no attribute 'FP8GlobalStateManager'
+
+INFO:megatron.bridge.utils.import_utils:Import of FP8GlobalStateManager from megatron.core.extensions.transformer_engine failed with: Traceback (most recent call last):
+  File "/mnt/data/projects/Megatron-Bridge/src/megatron/bridge/utils/import_utils.py", line 324, in safe_import_from
+    return getattr(imported_module, symbol), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'megatron.core.extensions.transformer_engine' has no attribute 'FP8GlobalStateManager'
+
+/mnt/data/projects/Megatron-LM/megatron/core/models/vision/vit_layer_specs.py:31: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+/mnt/data/projects/Megatron-LM/megatron/core/models/vision/vit_layer_specs.py:31: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn("Apex is not installed. Falling back to Torch Norm")
+INFO:megatron.bridge.models.gemma.gemma2_provider:Gemma2: PyTorch FlexAttention available — softcap+SWA fused via Triton score_mod.
+INFO:megatron.bridge.models.gemma.gemma2_provider:Gemma2: PyTorch FlexAttention available — softcap+SWA fused via Triton score_mod.
+/mnt/data/envs/megatron/lib/python3.12/site-packages/modelopt/torch/__init__.py:51: UserWarning: transformers 5.12.1 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+/mnt/data/envs/megatron/lib/python3.12/site-packages/modelopt/torch/__init__.py:51: UserWarning: transformers 5.12.1 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+  [2026-08-05 16:21:21.700117] successfully saved checkpoint from iteration      16 to /mnt/data/projects/chap11/megatron/ckpt/meg2_beta01 [ t 1/1, gtp_remat 1/1, p 1/1 ]
+[Rank 0] (after save_checkpoint for iteration 16) memory (MB) | allocated: 10965.21 | max allocated: 13568.63 | reserved: 11558.00 | max reserved: 13888.00
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    save-checkpoint ................................: (74974.27, 74976.40)
+[exiting program at iteration 16] datetime: 2026-08-05 16:21:21.702395 
+INFO:root:Stopping engine.
+WARNING:root:Coordinator: removed engine b'mp-coord-0' (now 1 engines)
+WARNING:root:Coordinator: removed engine b'mp-coord-1' (now 0 engines)
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Terminating 4 Text Gen frontend processes...
+INFO:root:Inference Coordinator: shut down successfully.
+LANG_RL Log directory: None
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Rank 0: Web server and client shut down.
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Rank 0: Web server and client shut down.
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Rank 0: Web server and client shut down.
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:Rank 0: Web server and client shut down.
+INFO:megatron.core.inference.text_generation_server.dynamic_text_gen_server.text_generation_server:All text gen frontend processes terminated.
+[gpu_run 16:21:39] finished rc=0
+=== exp meg2_beta01 end rc=0 wall=843s Wed Aug  5 16:21:39 CST 2026 ===

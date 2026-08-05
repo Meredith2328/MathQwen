@@ -1,0 +1,4 @@
+- agent_type: GSM8KAgent
+  agent_args:
+    format_reward: 0.0
+  weight: 1.0

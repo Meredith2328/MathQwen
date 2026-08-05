@@ -1,0 +1,30 @@
+{
+  "learned": 147,
+  "regressed": 14,
+  "examples": [
+    {
+      "question": "A new program had 60 downloads in the first month. The number of downloads in the second m...",
+      "truth": "366",
+      "base_pred": "1",
+      "best_pred": "366."
+    },
+    {
+      "question": "Toula went to the bakery and bought various types of pastries. She bought 3 dozen donuts w...",
+      "truth": "694",
+      "base_pred": "160",
+      "best_pred": "$694"
+    },
+    {
+      "question": "Melanie is a door-to-door saleswoman. She sold a third of her vacuum cleaners at the green...",
+      "truth": "18",
+      "base_pred": "2",
+      "best_pred": "18"
+    },
+    {
+      "question": "Brandon's iPhone is four times as old as Ben's iPhone. Ben's iPhone is two times older tha...",
+      "truth": "8",
+      "base_pred": "1",
+      "best_pred": "8"
+    }
+  ]
+}

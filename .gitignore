@@ -1,0 +1,24 @@
+# backups / archives
+backup/
+results_tmp2/
+results_tmp/
+*.tar.gz
+*.zip
+
+# LaTeX artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/check_*.png
+paper/page*.png
+
+# Python
+__pycache__/
+*.pyc
+
+# local runtime
+wandb/
+.wandb/
