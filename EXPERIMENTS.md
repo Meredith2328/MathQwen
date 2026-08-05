@@ -2,9 +2,10 @@
 
 ## 0. 目标
 
-以 Datawhale hello-agents 第 11 章（Agentic-RL，GRPO 数学推理）为基线，在远程双卡 RTX 5090 上分别用四种框架完成同一 GSM8K GRPO 实验：
+以 Datawhale hello-agents 第 11 章（Agentic-RL，GRPO 数学推理）为快速上手起点，
+围绕 Qwen3-0.6B 小参数模型，在远程双卡 RTX 5090 上分别用四套训练栈完成同一 GSM8K GRPO 实验：
 
-1. **original**：hello-agents 0.2.5 `RLTrainingTool`（TRL 后端，章节原始案例）
+1. **original（起点案例）**：hello-agents 0.2.5 `RLTrainingTool`（TRL 后端，第 11 章原始案例）
 2. **deepspeed**：TRL `GRPOTrainer` + Accelerate + DeepSpeed ZeRO-2/3（超参完全可控）
 3. **megatron**：NVIDIA Megatron-LM 官方 GRPO（`train_rl.py` + Megatron-Bridge 权重转换）
 4. **verl**：verl `main_ppo`（FSDP 训练 + vLLM rollout）
@@ -102,11 +103,11 @@ bash /mnt/data/scripts/gpu_run.sh any1  "训练命令"   # 等任意一张卡空
 
 ## 6. 结果摘要（GSM8K test，greedy）
 
-| 框架/配置 | 准确率 | 评估样本 | 训练墙钟 |
+| 训练栈/配置 | 准确率 | 评估样本 | 训练墙钟 |
 |---|---|---|---|
 | 基线 Qwen3-0.6B | 42.2% | 500 | – |
-| HelloAgents SFT | 57.0% | 500 | 37 s |
-| HelloAgents GRPO（默认超参） | 2.4% | 500 | 20 min |
+| hello-agents 起点案例·SFT | 57.0% | 500 | 37 s |
+| hello-agents 起点案例·GRPO（默认超参） | 2.4% | 500 | 20 min |
 | DeepSpeed GRPO（ZeRO-2） | 46.8% | 500 | 102 min |
 | Megatron-LM GRPO（统一奖励） | 52.6% | 500 | 19 min |
 | **Verl GRPO（FSDP+vLLM）** | **68.8%** | 500 | 27 min |

@@ -1,7 +1,8 @@
-# Chapter 11 Agentic-RL 实验结果汇总
+# MathQwen — Qwen3-0.6B 小参数模型数学推理强化训练（GSM8K GRPO）实验结果汇总
 
 统一评估：GSM8K 测试集，greedy 解码，数值精确匹配（容差 1e-4）。
-所有实验使用 Qwen3-0.6B，双卡 RTX 5090（sm_120，无 NVLink），除注明外均为 500 训练样本、3 epoch、G=8。
+所有实验使用 Qwen3-0.6B 小参数模型，双卡 RTX 5090（sm_120，无 NVLink），
+除注明外均为 500 训练样本、3 epoch、G=8；hello-agents 仅作为起点案例。
 
 ## 原始案例（HelloAgents 0.2.5，Qwen3-0.6B）
 
@@ -92,11 +93,11 @@ FSDP 分片 checkpoint 需按 Shard(dim=0) 合并导出 HF 权重。
 
 ## 跨框架最终对比（GSM8K test，greedy）
 
-| 框架/配置 | 准确率 | 评估样本数 | 训练墙钟 | GPU 利用率均值 |
+| 训练栈/配置 | 准确率 | 评估样本数 | 训练墙钟 | GPU 利用率均值 |
 |---|---|---|---|---|
 | 基线 Qwen3-0.6B | 42.2% | 500 | -- | -- |
-| HelloAgents SFT | 57.0% | 500 | 37 s | -- |
-| HelloAgents GRPO（默认） | 2.4% | 500 | 20 min | -- |
+| hello-agents 起点案例·SFT | 57.0% | 500 | 37 s | -- |
+| hello-agents 起点案例·GRPO（默认） | 2.4% | 500 | 20 min | -- |
 | DeepSpeed GRPO（ZeRO-2） | 46.8% | 500 | 102 min | 21.6% |
 | Megatron-LM GRPO（统一奖励） | 52.6% | 500 | 19 min | 17.9% |
 | **Verl GRPO（FSDP+vLLM）** | **68.8%** | 500 | 27 min | 70.2% |

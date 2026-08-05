@@ -1,28 +1,33 @@
-# Chapter 11 — Agentic-RL 四框架实验包（GSM8K GRPO）
+# MathQwen — Qwen3-0.6B 小参数模型数学推理强化训练（GSM8K GRPO）
 
-> 完整端到端实验：**HelloAgents / DeepSpeed / Megatron-LM / Verl** 在单台双卡
-> NVIDIA RTX 5090（Blackwell sm_120，无 NVLink）上，用统一的 GSM8K GRPO 协议训练、
-> 评估并完成消融。所有脚本、结果 JSON、日志与论文随本包发布。
+> 完整端到端实验：以 **Qwen3-0.6B 小参数模型**为载体，聚焦**数学推理能力提升**，
+> 用统一的 GSM8K GRPO 强化学习协议，
+> 在单台双卡 NVIDIA RTX 5090（Blackwell sm_120，无 NVLink）上，比较 **DeepSpeed /
+> Megatron-LM / Verl** 三套工业级训练栈（并以 Datawhale 第 11 章的 **hello-agents**
+> 案例——其主题为 Agentic-RL，本章以数学推理为具体载体——作为快速上手起点），
+> 完成训练、评估与完整消融。所有脚本、结果 JSON、日志与论文随本包发布。
 
 ## 1. 核心结果（GSM8K test，greedy，500 题）
 
-| 框架 / 配置 | 准确率 | 训练墙钟 | GPU 利用率均值 | 备注 |
+| 训练栈 / 配置 | 准确率 | 训练墙钟 | GPU 利用率均值 | 备注 |
 |---|---|---|---|---|
 | 基线 Qwen3-0.6B（未训练） | 42.2% | – | – | – |
-| HelloAgents SFT（100 样本 2ep） | 57.0% | 37 s | – | 单卡 |
-| HelloAgents GRPO（默认超参） | 2.4% | 20 min | – | 策略坍塌（lr=5e-5） |
+| hello-agents 起点案例·SFT | 57.0% | 37 s | – | 单卡 |
+| hello-agents 起点案例·GRPO（默认超参） | 2.4% | 20 min | – | 策略坍塌（lr=5e-5） |
 | DeepSpeed GRPO（ZeRO-2，LoRA r16） | 46.8% | 102 min | 21.6% | lr=1e-6, β=0.001 |
 | Megatron-LM GRPO（全参，统一奖励） | 52.6% | 19 min | 17.9% | 24 步，MAX_SEQ=1024 |
 | **Verl GRPO（FSDP 全参 + vLLM）** | **68.8%** | 27 min | 70.2% | 45 步，吞吐 ~1800 tok/s |
 
 **三个最有价值的发现**（详见论文 `paper/paper.pdf`）：
-1. **跑通 ≠ 跑好**：HelloAgents 默认 lr=5e-5 导致 GRPO 策略坍塌（57.0% → 2.4%）；
+1. **0.6B 小参数模型也能通过 Agentic RL 显著提升**：Verl 训练栈把 Qwen3-0.6B 的
+   GSM8K 准确率从 42.2% 提到 68.8%（+26.6pp），且只花了 27 分钟；
+2. **跑通 ≠ 跑好**：起点案例默认 lr=5e-5 导致 GRPO 策略坍塌（57.0% → 2.4%）；
    正确超参（lr=1e-6, β=0.001）才稳定收敛。
-2. **框架示例的奖励可能不适用于你的模型**：Megatron 官方 GSM8KAgent 默认只认
+3. **训练栈示例的奖励可能不适用于你的模型**：Megatron 官方 GSM8KAgent 默认只认
    `\boxed{}` 干净收尾的答案，奖励几乎永远为 0，导致大部分迭代零梯度（canonical 24 步仅
    9 步更新；三个消融 16 步全零、导出模型字节相同=基座）。改为统一数值抽取奖励后
    Megatron 从 45.0%（≈基座）修正为 **52.6%**（真实训练）。
-3. **Verl 的工程抽象收益显著**：FSDP 全参 + vLLM 动态批处理把 GPU 利用率提到 70%
+4. **Verl 的工程抽象收益显著**：FSDP 全参 + vLLM 动态批处理把 GPU 利用率提到 70%
    （TRL 系 20–45%），27 分钟拿到四框架最高分 68.8%。
 
 ## 1.5 效果可视化（最优 checkpoint：Verl GRPO 68.8%）
@@ -54,8 +59,8 @@
 ## 3. 端到端流水线
 
 ```
-数据准备（GSM8K 子集）
-  ├─ original  ──→ SFT → GRPO → 统一评估
+数据准备（GSM8K 子集，Qwen3-0.6B）
+  ├─ hello-agents（起点）──→ SFT → GRPO → 统一评估
   ├─ deepspeed ──→ GRPO(canonical) → 消融×15 → 统一评估
   ├─ megatron  ──→ HF→Megatron 转换 → GRPO(canonical+消融×5) → Megatron→HF 导出 → 统一评估
   └─ verl      ──→ parquet 准备 → GRPO(canonical) → 消融×8 → FSDP 合并导出 → 统一评估
@@ -74,7 +79,7 @@ chap11/
 ├── EXPERIMENTS.md         # 统一实验协议
 ├── scripts/               # 端到端编排与关键可执行脚本（含 run_all.sh）
 ├── common/                # 统一评估 gsm8k_eval.py / gpu_stats.py / aggregate.py
-├── original/              # hello-agents 案例脚本 + 日志 + 结果
+├── original/              # 起点案例（hello-agents）脚本 + 日志 + 结果
 ├── deepspeed/             # TRL GRPO 训练脚本 + 配置 + 日志 + 结果
 ├── megatron/              # Megatron GRPO 脚本 + gsm8k.yaml + 日志 + 结果
 ├── verl/                  # verl FSDP+vLLM 脚本 + parquet 准备 + 日志 + 结果

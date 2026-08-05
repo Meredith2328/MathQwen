@@ -32,7 +32,11 @@ artifact.add_file("/tmp/paper.pdf", name="paper.pdf")
 artifact.add_file("/tmp/wandb_final/paper.pdf", name="paper_final.pdf")
 artifact.add_file("/tmp/wandb_final/README.md", name="README.md")
 artifact.add_file("/tmp/wandb_final/showcase/index.html", name="showcase/index.html")
-for f in ["fig_framework_compare.png", "fig_verl_curve.png", "fig_case_study.png"]:
+artifact.add_file("/tmp/wandb_final/showcase/showcase_data.json", name="showcase/showcase_data.json")
+artifact.add_file("/tmp/wandb_final/showcase/make_showcase_v2.py", name="showcase/make_showcase_v2.py")
+for f in ["fig_framework_compare.png", "fig_verl_curve.png", "fig_case_study.png",
+          "fig_transition.png", "fig_improvement.png",
+          "fig_cases_success.png", "fig_cases_other.png"]:
     artifact.add_file(f"/tmp/wandb_final/showcase/{f}", name=f"showcase/{f}")
 for p in sorted(glob.glob("/mnt/data/projects/chap11/results/*/*.json")):
     rel = os.path.relpath(p, "/mnt/data/projects/chap11")

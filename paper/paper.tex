@@ -11,9 +11,11 @@
 \usepackage{subcaption}
 \usepackage{listings}
 \lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, frame=single}
+\usepackage{url}
+\emergencystretch=2em
 \usepackage[table]{xcolor}
 \definecolor{green}{RGB}{34,139,34}
-\title{\textbf{Agentic-RL 数学推理智能体训练系统实验研究:\\ HelloAgents / DeepSpeed / Megatron-LM / Verl 四大框架在双卡 RTX 5090 上的对比与权衡}}
+\title{\textbf{小参数模型的数学推理强化训练：\\ Qwen3-0.6B 在双卡 RTX 5090 上的四训练栈对比与权衡（GSM8K GRPO）}}
 \author{Meredith2328}
 \date{2026 年 8 月}
 
@@ -22,16 +24,21 @@
 
 \begin{abstract}
 Agentic Reinforcement Learning（Agentic RL）通过将大语言模型（LLM）置于多步序贯决策循环中，以环境反馈为奖励信号优化推理、工具使用等能力。
-本工作以 Datawhale \texttt{hello-agents} 第 11 章（Agentic-RL）的原始案例为起点，在单台双卡 NVIDIA GeForce RTX 5090（Blackwell, sm\_120）服务器上，
-使用四种具有代表性的训练框架——HelloAgents（TRL 封装）、DeepSpeed（TRL + Accelerate + ZeRO）、Megatron-LM（NVIDIA 官方 GRPO）与 Verl（FSDP + vLLM）——
+本工作聚焦\emph{小参数模型}的数学推理能力提升（Agentic-RL 的重要任务形态之一）：
+以 Qwen3-0.6B 这类 0.6B 级模型为载体，在 GSM8K 数学推理任务上，
+在单台双卡 NVIDIA GeForce RTX 5090（Blackwell, sm\_120）服务器上，
+使用四种具有代表性的训练栈——DeepSpeed（TRL + Accelerate + ZeRO）、Megatron-LM（NVIDIA 官方 GRPO）、
+Verl（FSDP + vLLM）以及作为快速上手起点的 \texttt{hello-agents}（TRL 封装）——
 围绕统一的 GSM8K 数学推理 GRPO 协议完成了系统实验。
 我们设计了统一的实验协议（模型、数据、奖励、超参与评估口径完全一致），并分别开展了算法级消融（组大小、KL 系数、学习率、奖励函数、数据规模）、
 分布式消融（单卡/双卡、DDP/ZeRO-2/ZeRO-3、batch 与学习率缩放）与工程效率消融（混合精度、torch.compile、梯度检查点、vLLM 显存利用率、rollout 并行等）。
-在此基础上，我们系统比较了四个框架在相同任务上的准确率、吞吐、显存占用、扩展性与工程复杂度，量化了 5090（sm\_120）上的关键优化收益与权衡，
-并给出面向不同场景的框架选型建议。核心实测结果：同一 0.6B 模型与 GRPO 协议下，
+在此基础上，我们系统比较了四套训练栈在相同小参数模型任务上的准确率、吞吐、显存占用、
+扩展性与工程复杂度，量化了 5090（sm\_120）上的关键优化收益与权衡，
+并给出面向不同场景（尤其小参数量级）的训练栈选型建议。核心实测结果：同一 0.6B 模型与 GRPO 协议下，
 Verl（FSDP 全参 + vLLM 动态批处理）以 27 min 训练达到 GSM8K 测试集 68.8\%，
 明显优于 TRL 系 LoRA（DeepSpeed，46.8\%，102 min）与 Megatron-LM 全参（52.6\%，19 min），
-双卡数据并行加速比约 $1.98\times$。全部实验配置、日志与复现脚本随文附录公开。
+双卡数据并行加速比约 $1.98\times$，验证了 0.6B 小参数模型也能通过 Agentic RL
+获得显著能力提升。全部实验配置、日志与复现脚本随文附录公开。
 \end{abstract}
 
 \tableofcontents
@@ -48,21 +55,27 @@ Verl（FSDP 全参 + vLLM 动态批处理）以 27 min 训练达到 GSM8K 测试
 $\pi_\theta$，在感知--决策--执行的循环中通过环境奖励优化整条轨迹的累积回报，从而让模型学会
 何时深思考、何时调用工具、如何从错误中学习。
 
-第 11 章以 GSM8K 数学推理为例，给出了从数据集构造、奖励函数设计到 SFT/GRPO 训练、评估、分布式训练
-的完整流水线，并提供 \texttt{hello-agents} 框架的快速上手案例。本工作在此基础上，
-将同一任务分别迁移到工业界常用的三种训练框架（DeepSpeed、Megatron-LM、Verl），
-以回答一个实际问题：\emph{在消费级旗舰卡（双卡 RTX 5090）上，不同的 Agentic RL 训练框架
-在效果、吞吐、显存与工程代价上究竟有何差异，应如何选型？}
+随着推理成本与部署场景的多样化，\emph{小参数模型}（0.6B--7B 级）的强化学习训练日益重要：
+它们训练与推理成本低、可复现性强、适合边缘与高频场景。本工作以 GSM8K 数学推理为任务，
+以 Qwen3-0.6B 为基座，从 Datawhale \texttt{hello-agents} 第 11 章（Agentic-RL，
+以数学推理为具体载体）的原始案例出发（作为快速上手的起点），将同一 GRPO 任务分别迁移到工业界常用的三套训练栈
+（DeepSpeed、Megatron-LM、Verl），以回答一个实际问题：
+\emph{在消费级旗舰卡（双卡 RTX 5090）上，0.6B 级小参数模型的数学推理强化训练，
+不同训练栈在效果、吞吐、显存与工程代价上究竟有何差异，应如何选型？}
 
 \subsection{主要贡献}
 \begin{itemize}
-  \item 设计并落地了一套跨框架统一实验协议：同一模型、同一数据集、同一奖励函数、同一评估口径，保证四框架结果可比。
-  \item 在双卡 RTX 5090 上完整跑通 HelloAgents 原始案例（quick test 与完整 SFT$\to$GRPO 流水线），并量化了默认超参数下 GRPO 策略坍塌的典型现象。
+  \item 设计并落地了一套面向小参数模型（Qwen3-0.6B）的跨训练栈统一实验协议：
+  同一模型、同一数据集、同一奖励函数、同一评估口径，保证四套训练栈结果可比。
+  \item 以 \texttt{hello-agents} 第 11 章案例为起点（作为快速上手基线），在双卡 RTX 5090 上
+  完整跑通其 quick test 与 SFT$\to$GRPO 流水线，并量化了默认超参数下 GRPO 策略坍塌的典型现象。
   \item 完成 DeepSpeed（TRL + Accelerate + ZeRO-2/3）的完整 GRPO 实验与消融：组大小、KL、学习率、奖励、LoRA 秩、分布式后端等。
   \item 打通 NVIDIA Megatron-LM 官方 GRPO 全链路（Megatron-Bridge 权重转换 + 原生 GRPO 训练），记录并修复了 sm\_120 上的多处工程障碍。
-  \item 搭建 Verl（FSDP + vLLM）环境并执行 GSM8K GRPO 实验与消融，取得四框架最佳结果（68.8\%），
+  \item 搭建 Verl（FSDP + vLLM）环境并执行 GSM8K GRPO 实验与消融，取得四训练栈最佳结果（68.8\%），
   并给出 FSDP 分片 checkpoint 的 HF 导出方案。
-  \item 系统总结双卡 5090（Blackwell）环境下的 GPU 优化经验：bf16、NCCL 无 NVLink 通信、vLLM 显存利用率、CUDA graph/enforce\_eager 取舍、扩展比等。
+  \item 系统总结 0.6B 小参数模型在双卡 5090（Blackwell）环境下的 GPU 优化经验：
+  bf16、NCCL 无 NVLink 通信、vLLM 显存利用率、CUDA graph/enforce\_eager 取舍、扩展比等，
+  验证小模型 Agentic 训练的显存规划与性价比。
 \end{itemize}
 
 \section{相关工作}
@@ -146,12 +159,13 @@ LoRA & r=16, $\alpha$=32, target=\{q\_proj,v\_proj\}（TRL 系框架）\\
 \centering
 \caption{硬件与软件环境}
 \label{tab:env}
+\small
 \begin{tabular}{ll}
 \toprule
 项目 & 取值 \\
 \midrule
 CPU / 内存 & 28 核 / 235 GB \\
-GPU & 2 $\times$ NVIDIA RTX 5090（32 GB, sm\_120, 无 NVLink, PCIe 互联）\\
+GPU & 2$\times$RTX 5090（32 GB, sm\_120, 无 NVLink）\\
 驱动 / CUDA & 595.58.03 / 13.2（兼容 cu128/cu130 运行时）\\
 系统 & Ubuntu 22.04.5 LTS（glibc 2.35）\\
 数据盘 & 500 GB 云盘（格式化后挂载 /mnt/data）\\
@@ -181,10 +195,12 @@ Verl & verl main（2026-08-04）+ torch 2.9.0+cu128 + vLLM 0.26.0 \\
   \item 无 NVLink 的双卡 NCCL 需按 PCIe 拓扑配置（详见 \ref{sec:gpu}）。
 \end{enumerate}
 
-\section{原始案例（HelloAgents）}
+\section{起点案例（hello-agents / TRL）}
 \label{sec:original}
 
-本节原样复现第 11 章的 HelloAgents 案例，验证基线效果，并记录默认配置的行为特点。
+本节以 Datawhale 第 11 章提供的 \texttt{hello-agents} 案例作为整个实验的快速上手起点，
+原样复现其 quick test 与完整 SFT$\to$GRPO 流水线，验证小参数模型上的基线效果，
+并记录默认配置的行为特点。
 
 \subsection{快速实验（quick test）}
 
@@ -312,9 +328,10 @@ LoRA 秩 & 8 / 16 / 32 & 0.410 / 0.420 / 0.440 & 659 / 695 / 657 \\
 \centering
 \caption{DeepSpeed 分布式策略消融（200 样本协议，评估 200 题）}
 \label{tab:ds_dist}
+\small
 \begin{tabular}{lccccc}
 \toprule
-策略 & 准确率 & 训练墙钟(s) & GPU 利用率均值 & 显存均值(GB) & 显存峰值(GB) \\
+策略 & 准确率 & 训练墙钟(s) & GPU 利用率 & 显存均值(GB) & 显存峰值(GB) \\
 \midrule
 单卡（无 DP） & 0.370 & 1373 & 18.8\% & 12.7 & 26.0 \\
 DDP（2 卡） & 0.405 & 809 & 27.5\% & 17.8 & 29.9 \\
@@ -394,11 +411,12 @@ $G\times$\texttt{prompts-per-step}/\texttt{global-batch} 整除（G=4/8/16 对�
 \centering
 \caption{Megatron-LM 消融（统一奖励修复版，16 步协议、其余与 canonical 一致；canonical 24 步为参考）}
 \label{tab:meg_abl}
+\small
 \begin{tabular}{lcccc}
 \toprule
 实验 & 变量 & 准确率(200) & 训练墙钟(min) & 备注 \\
 \midrule
-meg2\_canonical（24 步） & G=8, $\beta$=0.001, lr=1e-6 & 0.526$^\dagger$ & 55 & 500 题评估 \\
+canonical（24 步） & G=8, $\beta$=0.001, lr=1e-6 & 0.526$^\dagger$ & 19 & 500 题评估 \\
 meg2\_g4 & G=4 & 0.480 & 16.7 & 200 题评估 \\
 meg2\_g16 & G=16 & 0.465 & 16.0 & rollout 成本高 \\
 meg2\_beta0 & $\beta$=0 & 0.400 & 16.3 & -- \\
@@ -425,7 +443,8 @@ meg2\_lr5e6 & lr=5e-6 & 0.435 & 13.8 & -- \\
 
 在核对上述结果时我们发现一个严重的奖励设计问题：NVIDIA 官方示例 \texttt{GSM8KAgent}
 默认要求回答以 ``\texttt{\textbackslash boxed\{...\}}'' 格式\emph{干净收尾}且数值正确才给 1.0，
-而 \texttt{format\_reward}/\texttt{negative\_reward}/\texttt{partial\_end\_reward} 全部为 0——
+而格式、负例与部分结束三类奖励项（\texttt{format\_reward}、\texttt{negative\_reward}、
+\texttt{partial\_end\_reward}）全部为 0——
 即只要回答没有以正确的 boxed 答案结尾（例如后面还有解释文字、未用 boxed、或答案错误），
 奖励都是 0。对 Qwen3-0.6B 而言，大部分响应不满足该格式，导致每个 prompt 组内奖励全 0、
 归一化优势全 0、梯度为 0。
@@ -452,7 +471,7 @@ meg2\_lr5e6 & lr=5e-6 & 0.435 & 13.8 & -- \\
 \label{sec:verl}
 
 Verl 线使用 FSDP 训练 + vLLM rollout。环境已就绪（verl 0.9.0.dev0、torch 2.9.0+cu128、vLLM 0.26.0），
-数据已按 verl 格式生成（train500/test500 parquet），训练脚本 \texttt{run\_qwen3\_0\_6b\_fsdp.sh} 就位。
+数据已按 verl 格式生成（train500/test500 parquet），训练脚本 \path{run_qwen3_0_6b_fsdp.sh} 就位。
 canonical 配置与 DeepSpeed 基线对齐：G=8、lr=$10^{-6}$、$\beta=0.001$、FSDP 全参 + 梯度检查点、
 双卡（每卡 16 prompts/步）、vLLM rollout（TP=1、\texttt{gpu\_memory\_utilization}=0.45）、
 max\_response 512、45 步（500 样本 $\times$ 3 epoch / 32 全局 batch）。
@@ -460,8 +479,9 @@ max\_response 512、45 步（500 样本 $\times$ 3 epoch / 32 全局 batch）。
 Verl 适配中记录的工程问题：
 \begin{itemize}
   \item verl 的 requirements.txt 依赖（TransferQueue 等）不会随 \texttt{pip install -e} 自动安装，需手工补齐；
-  \item verl 多处硬编码 \texttt{attn\_implementation="flash\_attention\_2"}（\texttt{utils/model.py}、
-  \texttt{workers/config/model.py} 等），无 flash-attn 或 ABI 不匹配时直接失败；统一改为 \texttt{sdpa}。
+  \item verl 多处硬编码 \texttt{attn\_implementation} 为 ``\texttt{flash\_attention\_2}''
+  （\texttt{utils/model.py}、\texttt{workers/config/model.py} 等），无 flash-attn 或 ABI 不匹配时
+  直接失败；统一改为 \texttt{sdpa}。
   \item 显存规划：FSDP 全参训练 + vLLM 引擎并存时，\texttt{ppo\_max\_token\_len\_per\_gpu} 默认 24576
   在 vocab=151936 的模型上 logits 过大导致 OOM，调至 8192 后稳定；
   \item checkpoint 导出：verl 以 FSDP 分片保存（每 rank 一个 \texttt{model\_world\_size\_*\_rank\_*.pt}，
@@ -507,20 +527,21 @@ Verl 在四个框架中取得最高测试准确率（68.8\%），且训练效率
 \centering
 \caption{Verl 消融（快速协议：2 epoch、batch 64、评估 200 题；括号内为参考值）}
 \label{tab:verl_abl}
+\footnotesize
 \begin{tabular}{lcccc}
 \toprule
-变量 & 取值 & 准确率(200) & 训练墙钟(min) & GPU 利用率均值 \\
+变量 & 取值 & 准确率 & 墙钟 & GPU 利用 \\
 \midrule
-快速协议参考 & G=8, $\beta$=0.001, lr=1e-6, batch64 & 0.535 & 21.8 & 69.7\% \\
-canonical-200 参考 & 3ep / batch32 / G=8 & 0.650 & 31.4 & -- \\
+快速参考 & G8, $\beta$=0.001, b64 & 0.535 & 21.8 & 69.7\% \\
+C200 参考 & 3ep, b32, G8 & 0.650 & 31.4 & -- \\
 组大小 G & 4 / 8 / 16 & 0.465 / 0.535$^\dagger$ / 0.545 & 12.9 / 21.8 / 39.8 & 62.8\% / 69.7\% / -- \\
 KL $\beta$ & 0.0 / 0.001 / 0.01 & 0.515 / 0.535$^\dagger$ / 0.530 & 22.0 / 21.8 / 22.0 & -- \\
 学习率 & 5e-7 / 1e-6 & 0.440 / 0.535$^\dagger$ & 22.0 / 21.8 & -- \\
 batch & 64 / 128 & 0.535$^\dagger$ / 0.430 & 21.8 / 19.0 & -- \\
-vLLM 显存利用率 & 0.3 / 0.45 / 0.9 & 0.510 / 0.535$^\dagger$ / OOM & 21.5 / 21.8 / 2.4 & 69.2\% / 69.7\% / -- \\
+vLLM 显存 & 0.3 / 0.45 / 0.9 & 0.510 / 0.535$^\dagger$ / OOM & 21.5 / 21.8 / 2.4 & 69.2 / 69.7 / -- \\
 \bottomrule
 \end{tabular}
-\raggedright\footnotesize $^\dagger$：快速协议参考（verl\_fastref，2 epoch、batch 64、G=8，
+\raggedright\footnotesize $^\dagger$：快速协议参考（2 epoch、batch 64、G=8，
 $\beta$=0.001、lr=$10^{-6}$、gmem=0.45）；另有 500 题口径的 canonical 68.8\% 与 3ep/batch32
 的 canonical-200（0.650）作为全局参考。gmem=0.9 在 vLLM 引擎初始化阶段即 OOM
 （vLLM 占用 28.5 GB，FSDP 侧无余量），属于有效负结果。
@@ -550,21 +571,22 @@ $\beta$=0.001、lr=$10^{-6}$、gmem=0.45）；另有 500 题口径的 canonical 
 \centering
 \caption{跨框架最终对比（GSM8K test，greedy）}
 \label{tab:compare}
+\small
 \begin{tabular}{lccccc}
 \toprule
-框架 / 配置 & 准确率 & 评估样本数 & 训练墙钟 & GPU 利用率均值 & 备注 \\
+训练栈 / 配置 & 准确率 & 样本数 & 训练墙钟 & GPU 利用率 & 备注 \\
 \midrule
 基线 Qwen3-0.6B & 0.422 & 500 & -- & -- & 无训练 \\
-HelloAgents SFT（100 样本 2ep） & 0.570 & 500 & 37 s & -- & 单卡 \\
-HelloAgents GRPO（默认超参） & 0.024 & 500 & 20 min & -- & 策略坍塌 \\
-DeepSpeed GRPO 基线（ZeRO-2，2 卡） & 0.468 & 500 & 102 min & 21.6\%$^\dagger$ & lr=1e-6, $\beta$=0.001, LoRA \\
-Megatron-LM GRPO（24 步，全参） & 0.526 & 500 & 19 min & 17.9\% & 统一奖励修复版 \\
-Verl GRPO（FSDP + vLLM，45 步） & \textbf{0.688} & 500 & 27 min & 70.2\% & 全参 + 动态批处理 \\
+hello-agents·SFT & 0.570 & 500 & 37 s & -- & 起点案例，单卡 \\
+hello-agents·GRPO & 0.024 & 500 & 20 min & -- & 默认超参坍塌 \\
+DeepSpeed GRPO（ZeRO-2） & 0.468 & 500 & 102 min & 21.6\%$^\dagger$ & lr=1e-6, LoRA \\
+Megatron-LM GRPO（全参） & 0.526 & 500 & 19 min & 17.9\% & 统一奖励修复版 \\
+Verl GRPO（FSDP+vLLM） & \textbf{0.688} & 500 & 27 min & 70.2\% & 全参+动态批处理 \\
 \bottomrule
 \end{tabular}
 \raggedright\footnotesize $^\dagger$：DeepSpeed 基线本身未采样，取同协议 canonical-200 的实测值。
-Megatron 行对应修复奖励后的 meg2\_canonical（默认 \texttt{\textbackslash boxed} 奖励的旧结果 45.0\%
-因奖励稀疏几乎未训练，见 \ref{sec:meg_sparse}）。
+Megatron 行对应修复奖励后的结果（默认 \texttt{boxed} 奖励的旧结果 45.0\% 因奖励稀疏
+几乎未训练，见 \ref{sec:meg_sparse}）。
 \end{table}
 
 总体排名：\textbf{Verl（68.8\%）$\gg$ Megatron（52.6\%）$>$ DeepSpeed（46.8\%）$>$ HelloAgents GRPO 默认
@@ -581,14 +603,14 @@ Megatron 行对应修复奖励后的 meg2\_canonical（默认 \texttt{\textbacks
 
 \subsection{最优 checkpoint 效果可视化}
 
-为了让``训练到底带来了什么''更直观，我们以四框架中表现最好的 Verl GRPO checkpoint
-（68.8\%）为例做逐题对比。图~\ref{fig:compare} 汇总四框架准确率，图~\ref{fig:curve}
+为了让``训练到底带来了什么''更直观，我们以四训练栈中表现最好的 Verl GRPO checkpoint
+（68.8\%）为例做逐题对比。图~\ref{fig:compare} 汇总四训练栈准确率，图~\ref{fig:curve}
 给出该 checkpoint 的训练曲线（验证集从 18.6\% 单调升至 68.6\%）。
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig_framework_compare.png}
-\caption{四框架 GSM8K GRPO 准确率对比（Qwen3-0.6B，500 题 greedy）}
+\caption{四训练栈 GSM8K GRPO 准确率对比（Qwen3-0.6B，500 题 greedy）}
 \label{fig:compare}
 \end{figure}
 
@@ -601,26 +623,46 @@ Megatron 行对应修复奖励后的 meg2\_canonical（默认 \texttt{\textbacks
 
 逐题对比（500 题）：基座模型答错、训练后答对的题数为 \textbf{147}，训练后退化的仅
 \textbf{14}，净增正确题数 133。平均响应长度从 304.6 token 缩短到 199.6 token，
-说明 GRPO 不仅提高准确率，还让推理链更聚焦。表~\ref{tab:showcase} 给出典型样例。
+说明 GRPO 不仅提高准确率，还让推理链更聚焦。图~\ref{fig:transition} 给出正确性迁移矩阵，
+图~\ref{fig:improve} 给出逐题累计正确曲线（训练带来的差距持续扩大）。
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig_transition.png}
+\caption{500 题正确性迁移矩阵与四类别分布：学习收益 147 题、保持正确 197 题、退化仅 14 题}
+\label{fig:transition}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_improvement.png}
+\caption{逐题累计正确曲线：基座（211 题）vs 最优 checkpoint（344 题），差距随题目推进持续扩大}
+\label{fig:improve}
+\end{figure}
+
+表~\ref{tab:showcase} 给出 6 个典型``学习收益''样例（基座答错、训练后答对）；
+完整样例图（12 例，含保持正确/仍然错误/退化多角度）见
+仓库 \texttt{showcase/} 下的 \texttt{fig\_cases\_success.png} 与
+\texttt{fig\_cases\_other.png}。
 
 \begin{table}[ht]
 \centering
 \caption{典型样例：基座模型 vs Verl GRPO 最优 checkpoint}
 \label{tab:showcase}
-\begin{tabular}{p{0.34\textwidth}p{0.12\textwidth}p{0.24\textwidth}p{0.24\textwidth}}
+\footnotesize
+\begin{tabular}{p{0.30\textwidth}p{0.08\textwidth}p{0.20\textwidth}p{0.20\textwidth}}
 \toprule
 题目（截断） & 正确答案 & 基座模型回答 & Verl GRPO 回答 \\
 \midrule
-一个程序第一月 60 次下载，第二月是第一月的 3 倍，第三月减少 30\%…… & 366 & 1（错） & 366（对） \\
-Toula 买了 3 打甜甜圈、2 打纸杯蛋糕、6 打芝士蛋糕…… & 694 & 160（错） & 694（对） \\
-Melanie 上门推销吸尘器，绿色房子卖出三分之一，红色房子 2 台…… & 18 & 2（错） & 18（对） \\
-Brandon 的手机是 Ben 的 4 倍，Ben 的比 Suzy 的旧 2 倍…… & 8 & 1（错） & 8（对） \\
+程序下载量（60→3 倍→减 30\%）…… & 366 & 1（错） & 366（对） \\
+足球队 22 场、赢比输多 8 场…… & 15 & 无答案（错） & 15（对） \\
+月薪 6000 各项开支与捐款…… & 350 & 无答案（错） & 350（对） \\
+3 袋 M\&M 数量求和…… & 762 & 150（错） & 762（对） \\
+40\% 设备故障退货…… & 240000 & 00（错） & 240000（对） \\
+两场地费用相等求人数…… & 10 & 25（错） & 10（对） \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-完整逐题样例图（含题目原文与回答对比）见仓库 \texttt{showcase/fig\_case\_study.png} 与
-\texttt{showcase/index.html}（在线版）。
 
 \subsection{工程复杂度权衡}
 
@@ -629,23 +671,24 @@ Brandon 的手机是 Ben 的 4 倍，Ben 的比 Suzy 的旧 2 倍…… & 8 & 1�
 
 \begin{table}[ht]
 \centering
-\caption{四框架工程复杂度对比（双卡 5090 / sm\_120 实测）}
+\caption{四训练栈工程复杂度对比（hello-agents 为起点案例；双卡 5090 / sm\_120 实测）}
 \label{tab:complexity}
+\small
 \begin{tabular}{lcccc}
 \toprule
-维度 & HelloAgents & DeepSpeed(TRL) & Megatron-LM & Verl \\
+维度 & hello-agents & DeepSpeed(TRL) & Megatron-LM & Verl \\
 \midrule
 环境安装 & 1 条 pip & 1 条 pip & 源码+依赖适配多 & pip+源码 \\
 sm\_120 兼容性 & 需改 bf16 & 需 torch$\ge$2.9 & 需 flash-attn 编译 & 需 vLLM 新版 \\
 分布式配置 & accelerate 配置 & accelerate/DS 配置 & torchrun+RL 参数 & Ray+FSDP+vLLM \\
 超参可控性 & 低（工具封装） & 高 & 高 & 高 \\
-权重格式转换 & 无 & 无 & HF$\to$Megatron（Bridge） & 无（HF 直接） \\
+权重格式转换 & 无 & 无 & Bridge 转换 & 无（HF 直接） \\
 调试成本（本次实测） & 低 & 中 & 高（多处源码补丁） & 中 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-总体而言：HelloAgents 上手最快但可控性差；DeepSpeed/TRL 是``可控性与成本''的最佳平衡点；
+总体而言：hello-agents 上手最快（作为起点案例）但可控性差；DeepSpeed/TRL 是``可控性与成本''的最佳平衡点；
 Megatron-LM 功能最底层、扩展性最强，但在非 NVIDIA 容器（尤其消费级新架构）上工程成本最高；
 Verl 的工程抽象最先进（训练/rollout 解耦），适合追求吞吐的场景。
 
@@ -754,10 +797,11 @@ CUDA graph 与动态形状的兼容问题；Verl/vLLM 侧则受益于 PagedAtten
 \section{结论与展望}
 \label{sec:conclusion}
 
-本工作在双卡 RTX 5090 上以统一的 GSM8K GRPO 协议系统比较了 HelloAgents、DeepSpeed、Megatron-LM 与 Verl
-四个框架，主要结论包括：
+本工作以 0.6B 小参数模型（Qwen3-0.6B）为载体，在双卡 RTX 5090 上以统一的 GSM8K GRPO 协议，
+从 \texttt{hello-agents} 起点案例出发，系统比较了 DeepSpeed、Megatron-LM 与 Verl
+三套工业级训练栈（连同起点案例共四套实现），主要结论包括：
 \begin{enumerate}
-  \item Agentic RL 的``跑通''与``跑好''之间存在巨大鸿沟：HelloAgents 默认超参导致策略坍塌，
+  \item Agentic RL 的``跑通''与``跑好''之间存在巨大鸿沟：起点案例（hello-agents）默认超参导致策略坍塌，
   而正确的学习率与 KL 设置（DeepSpeed 基线）带来稳定提升。
   \item 组大小、KL 系数与学习率在 0.6B 模型上均有明确的敏感区间；更大的 G 不必然更好，且线性增加 rollout 成本。
   \item Blackwell 消费级双卡（sm\_120、无 NVLink）对软件栈要求苛刻：torch 版本（NCCL 半精度 bug）、
@@ -800,12 +844,13 @@ CUDA graph 与动态形状的兼容问题；Verl/vLLM 侧则受益于 PagedAtten
   统一降至 8192（脚本 \texttt{remote/step105\_verl\_model\_patch.sh}、\texttt{remote/step104\_verl\_sdpa.sh}）。
   \item Verl FSDP checkpoint 导出：\texttt{remote/step112\_consolidate\_fsdp.py} 按
   \texttt{Shard(dim=0)} 拼接两 rank 的 DTensor 分片导出 HF 权重；
-  评估入口 \texttt{remote/step95\_verl\_eval.sh} 自动完成分片合并 + 统一评估。
-  \item 实验调度：\texttt{remote/step94\_verl\_ablations.sh}（8 组 Verl 消融）、
-  \texttt{remote/step129\_verl\_canonical200.sh}（协议对齐参考）、
-  \texttt{remote/step108\_megatron\_ablations.sh}（5 组 Megatron 消融），
-  均通过 \texttt{remote/step118/122\_launch\_*.sh} 以 \texttt{setsid nohup} 方式保活串行执行。
-  \item 国内网络：阿里云 wheel 镜像 + 分块断点续传下载器 \texttt{remote/download\_chunked.py}。
+  评估入口 \path{remote/step95_verl_eval.sh} 自动完成分片合并 + 统一评估。
+  \item 实验调度：\path{remote/step94_verl_ablations.sh}（8 组 Verl 消融）、
+  \path{remote/step129_verl_canonical200.sh}（协议对齐参考）、
+  \path{remote/step108_megatron_ablations.sh}（5 组 Megatron 消融），
+  均通过 \path{remote/} 下的 \texttt{step118}、\texttt{step122} 启动脚本
+  以 \texttt{setsid nohup} 方式保活串行执行。
+  \item 国内网络：阿里云 wheel 镜像 + 分块断点续传下载器 \path{remote/download_chunked.py}。
 \end{enumerate}
 
 \subsection{数据与模型}
