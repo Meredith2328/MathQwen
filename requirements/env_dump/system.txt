@@ -1,0 +1,15 @@
+hostname: ml-ubuntu22-04-desktop-v3-4-240gb-25m
+Linux ml-ubuntu22-04-desktop-v3-4-240gb-25m 5.15.0-140-generic #150-Ubuntu SMP Sat Apr 12 06:00:09 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+ldd (Ubuntu GLIBC 2.35-0ubuntu3.10) 2.35
+index, name, driver_version, memory.total [MiB]
+0, NVIDIA GeForce RTX 5090, 595.58.03, 32607 MiB
+1, NVIDIA GeForce RTX 5090, 595.58.03, 32607 MiB
+cpu: 28 cores
+               total        used        free      shared  buff/cache   available
+Mem:             235          28          10           0         197         205
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1       485G  106G  380G  22% /
+/dev/vdb        492G  454G   13G  98% /mnt/data
+python default: Python 3.10.12
