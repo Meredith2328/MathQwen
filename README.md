@@ -126,6 +126,22 @@ python common/gsm8k_eval.py --model <hf_dir> [--adapter <peft>] --n 500 --max-ne
 | Megatron | G / KL / lr（修复奖励后 5 组） | G=8 最优；β=0.001 最优；lr=1e-6 最优 |
 | Verl | G / KL / lr / batch / vLLM gmem（8 组 + 2 参考） | G=8 最优；β=0.001 最优；gmem=0.9 直接 OOM；协议（步数）比 batch 更关键 |
 
+## 7.5 扩展实验
+
+### 实验一：参数量摸高（QLoRA 挑战 72B）
+
+目标：在双卡 RTX 5090（2×32 GB，合计 64 GB）上跑通尽可能大参数量的微调训练。
+方案：Qwen2.5-72B-Instruct 以 bitsandbytes NF4 4-bit 量化（约 36 GB 基座权重）+ LoRA 适配器，
+DeepSpeed ZeRO-3 + CPU offload，2 卡并行。脚本见 `scripts/step208-213_*`；
+结果（峰值显存、吞吐、loss 收敛、GSM8K 评估）记录于 `results/qlora/`。
+
+### 实验二：Agent 能力摸高（Qwen 0.6B + Agentic benchmark + RL）
+
+目标：在 Agentic RL benchmark 上，用 RL 技巧（工具调用奖励、格式奖励、GRPO）显著提升
+Qwen3-0.6B 的智能体能力。基于 verl 的多轮工具调用框架
+（`examples/data_preprocess/gsm8k_tool_agent_loop.py` / `agent_loop_get_started`），
+结果记录于 `results/agent/`。
+
 ## 8. 监控与发布
 
 - wandb：所有训练同步至 `10pi-fudan-university-school-of-management/agenticrl`

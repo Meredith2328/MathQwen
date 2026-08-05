@@ -1,0 +1,42 @@
+{
+  "track": "qlora",
+  "experiment": "qlora_70b_sft",
+  "status": "success",
+  "exit_code": 0,
+  "notes": "QLoRA 70B SFT 2gpu",
+  "log": "/mnt/data/projects/chap11/qlora/logs/qlora_70b_sft.log",
+  "config": {
+    "exp": "qlora_70b_sft",
+    "model": "Qwen2.5-72B-Instruct-bnb-4bit",
+    "lora_r": 16,
+    "max_steps": 40,
+    "global_batch": 8
+  },
+  "train": {
+    "train": {
+      "exp": "qlora_70b_sft",
+      "model": "Qwen2.5-72B-Instruct (bnb-4bit QLoRA)",
+      "lora_r": 16,
+      "max_steps": 40,
+      "global_batch": 8,
+      "max_memory_allocated_gb": 17.44,
+      "train_loss_first": 2.247623920440674,
+      "train_loss_last": -1.0
+    }
+  },
+  "gpu": {
+    "gpu0_util_avg": 37.3,
+    "gpu0_util_max": 100.0,
+    "gpu0_mem_avg_mb": 21603,
+    "gpu0_mem_peak_mb": 27176.0,
+    "samples": 144
+  },
+  "metrics": {
+    "eval_accuracy": null,
+    "eval_avg_reward": null,
+    "eval_avg_response_length": null,
+    "eval_num_samples": null
+  },
+  "eval_json": "{}",
+  "wall_time_s": 356
+}

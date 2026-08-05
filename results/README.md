@@ -103,3 +103,26 @@ FSDP 分片 checkpoint 需按 Shard(dim=0) 合并导出 HF 权重。
 | **Verl GRPO（FSDP+vLLM）** | **68.8%** | 500 | 27 min | 70.2% |
 
 完整实验脚本、日志与结果 JSON 位于远程 /mnt/data/projects/chap11，本地镜像位于 chap11/。
+
+## 扩展实验一：参数量摸高（QLoRA 挑战 72B）
+
+目标：在双卡 RTX 5090（2×32 GB）上跑通尽可能大参数量的微调训练。
+方案：Qwen2.5-72B-Instruct，bitsandbytes NF4 4-bit 量化 + LoRA(r=16) + `device_map="auto"`
+双卡分片（无 DeepSpeed），TRL SFTTrainer，GSM8K 300 样本 chat 格式。
+
+| 指标 | 值 |
+|---|---|
+| 参数量 | 72B（4-bit 基座约 36 GB + LoRA） |
+| 双卡显存 | GPU0 16.1 GB / GPU1 27.2 GB（峰值） |
+| 训练 | 40 步，5.5 min，global batch 8，lr=2e-4 |
+| loss | 2.248 → 0.405（末步 0.082） |
+| token 准确率 | 98.5% |
+| 基座 GSM8K（100 题） | **95.0%**（平均响应 172 token，正常推理） |
+| QLoRA-SFT 后（100 题） | 50.0%（平均响应 7.5 token——SFT 数据只有答案，模型学得过度简洁，实证记录） |
+
+工程修复（sm_120 / TRL 1.9.2）：
+- `dtype=`（非 `torch_dtype`）避免加载路径差异；
+- TRL 1.9.2 chunked CE 与 device_map 分卡冲突 → `loss_type="nll"`；
+- TRL `_patch_chunked_ce_lm_head` 与 bnb 的 partial forward 不兼容 → 补丁兼容 partial（`sft_trainer.py`）。
+
+wandb run：`qlora_70b_sft`（agenticrl 项目）。
