@@ -983,6 +983,45 @@ def gen_test_instances(rng, n_per_template=20):
     return out
 
 
+def gen_web_train_instances(rng, n_per_template=20):
+    """Leak-ablation training instances that USE the held-out `web` app.
+    These are the H1/H2 templates re-purposed as training data."""
+    out = []
+
+    def add(q, steps, verify, tag, i):
+        out.append({"id": f"{tag}_{i}", "query": q, "steps": steps, "verify": verify, "tag": tag})
+
+    for i in range(n_per_template):
+        topic = rng.choice(list(WEB_TEXT))
+        txt, first = WEB_TEXT[topic]
+        q = (f"Search the web for '{topic}'. Then open the page https://docs.example/{topic.replace(' ', '-')}. "
+             f"Extract the numbers from the page text. Create a note web_{i} with the first number, "
+             "and send a message to research@example.com with subject web and body containing the first number.")
+        steps = [
+            _s("web", "web_search", {"query": topic}),
+            _s("web", "get_webpage", {"url": f"https://docs.example/{topic.replace(' ', '-')}"}),
+            _s("text", "extract_numbers", {"text": txt}),
+            _s("notes", "create_note", {"title": f"web_{i}", "content": f"number {first}"}),
+            _s("messages", "send_message", {"to": "research@example.com", "subject": "web", "body": f"number {first}"}),
+        ]
+        out.append(_inst("web_research", i, q, steps, {"topic": topic, "first": first, "idx": i}))
+
+    for i in range(n_per_template):
+        topic = rng.choice(["ai agents", "energy storage"])
+        q = (f"Search the web for '{topic}'. Create a data table findings with columns item,value. "
+             f"Insert rows (toolcount,604),(apps,32). Sum the value column. "
+             "Create a note webdb_{i} with the sum 636.")
+        steps = [
+            _s("web", "web_search", {"query": topic}),
+            _s("data", "create_table", {"name": "findings", "columns": ["item", "value"]}),
+            _s("data", "insert_rows", {"table": "findings", "rows": [["toolcount", 604], ["apps", 32]]}),
+            _s("data", "sum_column", {"table": "findings", "column": "value"}),
+            _s("notes", "create_note", {"title": f"webdb_{i}", "content": "sum 636"}),
+        ]
+        out.append(_inst("web_db", i, q, steps, {"topic": topic, "idx": i}))
+    return out
+
+
 # ----------------------------------------------------------------------------
 # Execution-based verifiers (dispatch on tag; rely only on State + params)
 # ----------------------------------------------------------------------------
@@ -1160,6 +1199,8 @@ def main():
     ap.add_argument("--out", default="/mnt/data/projects/chap11/ma_bench/data")
     ap.add_argument("--n-train", type=int, default=26)
     ap.add_argument("--n-test", type=int, default=20)
+    ap.add_argument("--web-train", action="store_true",
+                    help="Leak-ablation: also generate web-in-training data (train_web.jsonl + tools with web)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--selfcheck-only", action="store_true")
     args = ap.parse_args()
@@ -1221,6 +1262,15 @@ def main():
     with open(os.path.join(args.out, "meta.json"), "w") as f:
         json.dump(meta, f, ensure_ascii=False, indent=2)
     print("wrote", args.out)
+
+    if args.web_train:
+        web_tr = gen_web_train_instances(rng, args.n_train)
+        with open(os.path.join(args.out, "train_web.jsonl"), "w", encoding="utf-8") as f:
+            for r in web_tr:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        with open(os.path.join(args.out, "tools_train_web.json"), "w") as f:
+            json.dump(schema_for(TEST_APPS), f, ensure_ascii=False, indent=1)
+        print("wrote web-train ablation data:", len(web_tr), "instances")
     return 0
 
 

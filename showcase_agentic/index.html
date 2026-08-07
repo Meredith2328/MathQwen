@@ -60,7 +60,8 @@
   <div class="card">
   <table>
     <tr><th>模型</th><th>Easy</th><th>Multi-step</th><th>Hard</th><th>Long-chain</th><th>Multi-tool</th><th>Planning</th><th>12-工具迁移</th></tr>
-    <tr><td>基座 Qwen3-0.6B</td><td>59.0%</td><td>5.8%</td><td>0.0%</td><td>0.0%</td><td>2.0%</td><td>4.2%</td><td>36.7%</td></tr><tr><td>GRPO v1（冷启动·稀疏奖励）</td><td>55.0%</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Easy+Multi）</td><td>100.0%</td><td>100.0%</td><td>65.8%</td><td>–</td><td>–</td><td>–</td><td>38.0%</td></tr><tr><td>SFT→GRPO（过程奖励·Multi）</td><td>100.0%</td><td>100.0%</td><td>65.8%</td><td>–</td><td>–</td><td>–</td><td>38.0%</td></tr><tr><td>SFT 预热（Hard）</td><td>–</td><td>–</td><td>98.3%</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT→GRPO（过程奖励·Hard）</td><td>–</td><td>–</td><td>98.3%</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Multi-tool）</td><td>–</td><td>–</td><td>–</td><td>–</td><td>99.0%</td><td>–</td><td>–</td></tr><tr><td>SFT→GRPO（过程奖励·Multi-tool）</td><td>–</td><td>–</td><td>–</td><td>–</td><td>99.0%</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Long-chain）</td><td>–</td><td>–</td><td>–</td><td>98.3%</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT→GRPO（过程奖励·Long-chain）</td><td>–</td><td>–</td><td>–</td><td>98.3%</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Planning）</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>97.5%</td><td>–</td></tr><tr><td>SFT→GRPO（过程奖励·Planning）</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>97.5%</td><td>–</td></tr>
+<tr><td>基座 Qwen3-0.6B</td><td>59.0%</td><td>5.8%</td><td>0.0%</td><td>0.0%</td><td>2.0%</td><td>4.2%</td><td>36.7%</td></tr><tr><td>GRPO v1（冷启动·稀疏奖励）</td><td>55.0%</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Easy+Multi）</td><td>100.0%</td><td>100.0%</td><td>65.8%</td><td>–</td><td>–</td><td>–</td><td>38.0%</td></tr><tr><td>SFT 预热（Hard）</td><td>–</td><td>–</td><td>98.3%</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Multi-tool）</td><td>–</td><td>–</td><td>–</td><td>–</td><td>99.0%</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Long-chain）</td><td>–</td><td>–</td><td>–</td><td>98.3%</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Planning）</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>97.5%</td><td>–</td></tr>
+<tr><td colspan="8" style="background:#fdf3e7;font-size:12px;"><b>审计修正（2026-08-07）</b>：早期 “SFT→GRPO” 行经 md5 审计为 TRL 1.9 “ref adapter” 保存 bug 的产物（GRPO 权重与 SFT 逐字节相同），已删除；修复后复跑 Hard：过程奖励 GRPO 3.3%（单调用）/20%（多调用）、仅结果奖励 0.8%——真实 GRPO 在 SFT 已饱和任务上显著退化。MultiApp 基准（SFT 未饱和 2.5%）修复后 GRPO 提升到 12.5%。</td></tr>
   </table>
   <div class="note">注：全部指标为最终答案正确率（greedy 解码）；
   12-工具迁移为“工具名+参数全对”率。所有测试集数字与训练不重叠。</div>
@@ -74,7 +75,7 @@
     2. <b>难度递进有效</b>：链长 2–3 步（100%）→ 4–5 步（98.3%）→ 6–8 步（98.3%），
     模型在训练分布内持续保持高水位；基座在 6–8 步链上为 0%（步骤正确率仅 18.7%）。<br>
     3. <b>目标导向规划需要专门教学</b>：基座在规划类任务上连工具都不会选（调用率 16.7%、
-    正确率 4.2%）；SFT/GRPO 后达到 97.5%，模型学会“先税后汇再分摊”等顺序与跨工具串接。<br>
+正确率 4.2%）；SFT 后达到 97.5%，模型学会“先税后汇再分摊”等顺序与跨工具串接。<br>
     4. <b>能力专化而非泛化</b>：工具智能体训练没有显著提升 12 工具选择的参数全对率
     （36.7% → 38.0%），说明小模型的能力提升是任务内专化，通用工具选择需要专门分布。<br>
     5. <b>奖励必须“看得见”工具调用</b>：TRL 工具循环把调用存入结构化 <code>tool_calls</code> 字段，
@@ -769,12 +770,12 @@ The final result is 937047077830944.&lt;|im_end|&gt;</pre></div></div></div>
   <div class="card">
   <table>
     <tr><th>变体</th><th>初始化</th><th>最终答案正确率</th><th>步骤正确率</th></tr>
-    <tr><td>SFT 预热（Hard）</td><td>–</td><td>98.3%</td><td>0.998</td></tr><tr><td>SFT→GRPO · 过程奖励（Hard）</td><td>SFT_hard</td><td>98.3%</td><td>0.998</td></tr><tr><td>SFT→GRPO · 仅结果奖励（Hard）</td><td>SFT_hard</td><td>98.3%</td><td>0.998</td></tr><tr><td>GRPO 冷启动 · 过程奖励（Hard，30 步）</td><td>基座</td><td>0.0%</td><td>0.309</td></tr>
+<tr><td>SFT 预热（Hard）</td><td>SFT_hard</td><td>98.3%</td><td>0.998</td></tr><tr><td>修复前 GRPO（no-op bug）</td><td>SFT_hard</td><td>98.3%</td><td>0.998</td></tr><tr><td>SFT→GRPO · 过程奖励（修复后）</td><td>SFT_hard</td><td>3.3% / 20%</td><td>0.28</td></tr><tr><td>SFT→GRPO · 仅结果奖励（修复后）</td><td>SFT_hard</td><td>0.8%</td><td>–</td></tr><tr><td>GRPO 冷启动 · 过程奖励（Hard，30 步）</td><td>基座</td><td>0.0%</td><td>0.309</td></tr>
   </table>
   <div class="note">冷启动 GRPO（从基座直接 RL，30 步）在 Hard 上仍无法完成任务（0%），
-  而 SFT 预热后 GRPO 无论过程/结果奖励均达 98.3%——说明<b>对 0.6B 小模型，格式与循环的
-  监督预热是 Agentic RL 生效的前提</b>；在 SFT 已饱和时奖励设计差异不显著，
-  但在训练早期过程奖励提供了更细粒度的信号（见训练曲线）。</div>
+而修复后的真实 GRPO 在 SFT 已饱和任务上显著退化（3.3%/0.8%）——说明<b>对 0.6B 小模型，
+在 SFT 已饱和的分布上继续 RL 是破坏性的</b>；RL 的正确用法是在 SFT 未饱和的分布上
+（MultiApp 基准：SFT 2.5% → GRPO 12.5%）。</div>
   </div>
 
   <h2>五、链长上限探索：训练分布决定稳定天花板</h2>

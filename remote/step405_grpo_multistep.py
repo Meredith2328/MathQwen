@@ -202,16 +202,18 @@ model = AutoModelForCausalLM.from_pretrained(
     args.model, trust_remote_code=True, dtype=torch.bfloat16,
     attn_implementation="sdpa", use_cache=False,
 )
-peft_config = None
+peft_config = LoraConfig(
+    r=16, lora_alpha=32,
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
+)
 if args.init_adapter and args.init_adapter != "__none__":
-    model = PeftModel.from_pretrained(model, args.init_adapter)
-    model.enable_adapter_layers()
-else:
-    peft_config = LoraConfig(
-        r=16, lora_alpha=32,
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
-        lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
-    )
+    # TRL 1.9 "ref adapter" continuation bug: loading an existing adapter and
+    # training GRPO can leave the saved weights identical to the init.  Merge
+    # the warmup adapter into the base and train a fresh LoRA instead.
+    warm = PeftModel.from_pretrained(model, args.init_adapter)
+    model = warm.merge_and_unload()
+    print("MERGED_INIT_ADAPTER", args.init_adapter, flush=True)
 cfg = GRPOConfig(
     output_dir=args.out,
     per_device_train_batch_size=args.per_device_batch,
@@ -245,5 +247,30 @@ trainer = GRPOTrainer(
     tools=[calculator],
 )
 trainer.train()
-trainer.save_model(args.out)
+try:
+    trainer.model.set_adapter("default")
+    trainer.model.delete_adapter("ref")
+except Exception as e:
+    print("adapter switch warning:", e, flush=True)
+trainer.model.save_pretrained(args.out)
+import shutil
+for fn in ("tokenizer.json", "tokenizer_config.json", "chat_template.jinja", "special_tokens_map.json"):
+    src = os.path.join(os.path.dirname(os.path.abspath(args.out)), fn)
+    if os.path.exists(src):
+        shutil.copy(src, os.path.join(args.out, fn))
+    elif args.init_adapter != "__none__":
+        src2 = os.path.join(args.init_adapter, fn)
+        if os.path.exists(src2):
+            shutil.copy(src2, os.path.join(args.out, fn))
+import hashlib
+h_init = None
+if args.init_adapter != "__none__" and os.path.isdir(args.init_adapter):
+    p = os.path.join(args.init_adapter, "adapter_model.safetensors")
+    if os.path.exists(p):
+        h_init = hashlib.md5(open(p, "rb").read()).hexdigest()
+p_out = os.path.join(args.out, "adapter_model.safetensors")
+h_out = hashlib.md5(open(p_out, "rb").read()).hexdigest() if os.path.exists(p_out) else None
+print("ADAPTER_HASH_INIT", h_init, "ADAPTER_HASH_OUT", h_out, flush=True)
+if h_init and h_out and h_init == h_out:
+    print("WARNING: saved adapter identical to init adapter (save may have failed)", flush=True)
 print("AGENT_GRPO_MULTISTEP_OK")

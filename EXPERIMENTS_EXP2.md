@@ -180,3 +180,49 @@ bash /mnt/data/scripts/step531_ma_eval_ckpt.sh <grpo> grpo_final        # GRPO �
 ```
 产物：`/mnt/data/projects/chap11/ma_bench/{data,models,results,analysis}`；
 备份：`/mnt/data/backups/ma_bench_*.tar.gz`；wandb run：`ma_benchmark_final`（项目 agenticrl）。
+
+## 8. 全量审计与结论修正（2026-08-07）
+
+### 8.1 审计方法
+对远端 `agent_math/models/` 全部 adapter 做 md5 比对（GRPO 产物 vs 其 SFT 初始化）。
+
+### 8.2 审计结果：早期 “SFT→GRPO” 全部为 no-op
+
+| GRPO 产物 | SFT 初始化 | md5 |
+|---|---|---|
+| agent_grpo_hard / longchain / multitool / planning / multistep / 28 / balanced / hard_outcome / multitool_v1_buggy / long_mixed / mixed | 对应 SFT | **全部逐字节相同** |
+
+根因：TRL 1.9.2 `PeftModel.from_pretrained` 续训 GRPO（β≠0）时新增 ``ref'' adapter，
+训练日志正常但保存权重不更新（见 §7.4）。仅冷启动（fresh LoRA）路径真正训练过。
+
+### 8.3 修复后复跑（Hard，4–5 步链，测试 120 条）
+
+| 模型 | 单调用评测器 | 多调用评测器 | 备注 |
+|---|---|---|---|
+| SFT（agent_sft_hard） | **98.3%** | 66.7%（max-new 384）/ 55%（max-new 512） | 单调用格式与其训练一致 |
+| SFT→GRPO 过程奖励（修复后，60 步 β=0.01） | 3.3% | 2.5%（384） | 平均调用 1.4，退化为“一次调用+叙述” |
+| SFT→GRPO 过程奖励（修复后，20/60 步 β=0.05） | 2.5%/4.2% | – | 更强 KL 无法挽救 |
+| SFT→GRPO 仅结果奖励（修复后，30 步 β=0.05） | – | 0.8% | 更差 |
+
+**修正结论**：旧论文/README 中“SFT→GRPO 达 98.3%/99%/97.5%”是保存 bug 的产物（实际为 SFT）；
+修复后的真实 GRPO 在 SFT 已饱和的任务上**显著退化**（Hard ≤3.3%）。MultiApp 基准上
+（SFT 仅 2.5%、远未饱和）修复后 GRPO 反而从 2.5% 提升到 12.5%——RL 增益依赖
+“SFT 未饱和”的分布，对已饱和分布是破坏性的。
+
+### 8.4 评测器格式对齐
+TRL 原生工具 rollout 支持一条回复多个 `<tool_call>`；旧评测器（step400）每轮只执行
+第一个调用，会低估批量调用模型。多调用评测器见 `remote/step482_eval_multicall.py`。
+
+### 8.5 MultiApp web 可学习性（正对照）
+- SFT（web 入训练，64 条 web 样本 + 576 条常规）：测试 web 保留应用仍 0%，
+  平均调用 17.6、错误 176——SFT 风格模型在交互循环中即使见过 web 也学不会；
+- GRPO + web 入训练（修复版，正对照）运行中；若通过率显著 >0，则证明基准可学习，
+  0% 是零样本迁移极限而非任务缺陷。
+
+### 8.6 状态
+| 编号 | 问题 | 状态 |
+|---|---|---|
+| P0-1 | GRPO no-op | 已定位+修复；Hard 复跑完成（破坏性结论）；Multi-step 复跑待跑 |
+| P1-1 | MultiApp web 可学习性 | SFT 负结果完成；GRPO 正对照运行中 |
+| P1-3 | GSM8K pass@k | 待 Verl checkpoint（当前远端无缓存） |
+| P1-4 | seed 方差 | 视额度 |
