@@ -1,0 +1,1286 @@
+{
+ "grpo_28": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.133333333333334
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 0.6666666666666666,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.733333333333333
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 11.0
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 13.266666666666667
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 17.0
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 21.0
+  },
+  {
+   "kind": "chain",
+   "length": 22,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9878787878787879,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 22.733333333333334
+  },
+  {
+   "kind": "chain",
+   "length": 24,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9944444444444444,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 25.133333333333333
+  },
+  {
+   "kind": "chain",
+   "length": 26,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9641025641025641,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 26.466666666666665
+  },
+  {
+   "kind": "chain",
+   "length": 28,
+   "n": 15,
+   "final": 0.8,
+   "step": 0.9285714285714286,
+   "allsteps": 0.8,
+   "tool": 1.0,
+   "avg_rounds": 27.266666666666666
+  },
+  {
+   "kind": "sum",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 8.0
+  },
+  {
+   "kind": "sum",
+   "length": 8,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.9925925925925926,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 10.0
+  },
+  {
+   "kind": "sum",
+   "length": 10,
+   "n": 15,
+   "final": 0.8,
+   "step": 0.9818181818181818,
+   "allsteps": 0.8,
+   "tool": 1.0,
+   "avg_rounds": 11.8
+  },
+  {
+   "kind": "sum",
+   "length": 12,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.9948717948717949,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 13.933333333333334
+  }
+ ],
+ "grpo_balanced": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.0
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.0
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9866666666666667,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 10.866666666666667
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 13.0
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 16.866666666666667
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 21.133333333333333
+  },
+  {
+   "kind": "chain",
+   "length": 22,
+   "n": 15,
+   "final": 0.7333333333333333,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 23.666666666666668
+  },
+  {
+   "kind": "chain",
+   "length": 24,
+   "n": 15,
+   "final": 0.6,
+   "step": 0.9944444444444444,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 25.4
+  },
+  {
+   "kind": "chain",
+   "length": 26,
+   "n": 15,
+   "final": 0.8,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 27.333333333333332
+  },
+  {
+   "kind": "chain",
+   "length": 28,
+   "n": 15,
+   "final": 0.7333333333333333,
+   "step": 0.9857142857142857,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 29.0
+  },
+  {
+   "kind": "sum",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 8.0
+  },
+  {
+   "kind": "sum",
+   "length": 8,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9851851851851853,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 10.0
+  },
+  {
+   "kind": "sum",
+   "length": 10,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 12.0
+  },
+  {
+   "kind": "sum",
+   "length": 12,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.9948717948717949,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 13.933333333333334
+  }
+ ],
+ "grpo_lc": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.0
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.0
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 0.8,
+   "step": 0.9733333333333334,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 11.0
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 0.26666666666666666,
+   "step": 0.9777777777777779,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 15.466666666666667
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 0.2,
+   "step": 0.8875,
+   "allsteps": 0.6666666666666666,
+   "tool": 1.0,
+   "avg_rounds": 19.066666666666666
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 9,
+   "final": 0.0,
+   "step": 0.8055555555555557,
+   "allsteps": 0.2222222222222222,
+   "tool": 1.0,
+   "avg_rounds": 20.0
+  }
+ ],
+ "grpo_lc_full": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.0
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.0
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 0.8,
+   "step": 0.9733333333333334,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 11.0
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 0.26666666666666666,
+   "step": 0.9777777777777779,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 16.333333333333332
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 0.2,
+   "step": 0.8875,
+   "allsteps": 0.6666666666666666,
+   "tool": 1.0,
+   "avg_rounds": 24.0
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 15,
+   "final": 0.0,
+   "step": 0.7899999999999999,
+   "allsteps": 0.2,
+   "tool": 1.0,
+   "avg_rounds": 30.0
+  },
+  {
+   "kind": "chain",
+   "length": 24,
+   "n": 15,
+   "final": 0.0,
+   "step": 0.5722222222222222,
+   "allsteps": 0.0,
+   "tool": 1.0,
+   "avg_rounds": 30.0
+  },
+  {
+   "kind": "sum",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 8.0
+  },
+  {
+   "kind": "sum",
+   "length": 8,
+   "n": 15,
+   "final": 0.6666666666666666,
+   "step": 0.9629629629629631,
+   "allsteps": 0.6666666666666666,
+   "tool": 1.0,
+   "avg_rounds": 10.066666666666666
+  },
+  {
+   "kind": "sum",
+   "length": 10,
+   "n": 15,
+   "final": 0.06666666666666667,
+   "step": 0.9151515151515148,
+   "allsteps": 0.06666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 13.133333333333333
+  }
+ ],
+ "grpo_lm": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.066666666666666
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.0
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 11.0
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 13.0
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.9833333333333333,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 16.8
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.98,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 20.733333333333334
+  },
+  {
+   "kind": "chain",
+   "length": 24,
+   "n": 15,
+   "final": 0.0,
+   "step": 0.8166666666666668,
+   "allsteps": 0.13333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 21.866666666666667
+  },
+  {
+   "kind": "sum",
+   "length": 6,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9904761904761905,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 8.0
+  },
+  {
+   "kind": "sum",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 10.0
+  },
+  {
+   "kind": "sum",
+   "length": 10,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 12.0
+  }
+ ],
+ "grpo_mixed": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.0
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.0
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 11.0
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 13.0
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 0.26666666666666666,
+   "step": 0.8666666666666667,
+   "allsteps": 0.26666666666666666,
+   "tool": 1.0,
+   "avg_rounds": 15.533333333333333
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 15,
+   "final": 0.06666666666666667,
+   "step": 0.7766666666666666,
+   "allsteps": 0.13333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 19.666666666666668
+  },
+  {
+   "kind": "chain",
+   "length": 24,
+   "n": 15,
+   "final": 0.0,
+   "step": 0.6166666666666667,
+   "allsteps": 0.06666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 26.4
+  },
+  {
+   "kind": "sum",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 8.0
+  },
+  {
+   "kind": "sum",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 10.0
+  },
+  {
+   "kind": "sum",
+   "length": 10,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.9939393939393939,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 11.933333333333334
+  }
+ ],
+ "sft_28": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.133333333333334
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 0.6666666666666666,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.733333333333333
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 11.0
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 13.266666666666667
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 17.0
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 21.0
+  },
+  {
+   "kind": "chain",
+   "length": 22,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9878787878787879,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 22.733333333333334
+  },
+  {
+   "kind": "chain",
+   "length": 24,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9944444444444444,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 25.133333333333333
+  },
+  {
+   "kind": "chain",
+   "length": 26,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9641025641025641,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 26.466666666666665
+  },
+  {
+   "kind": "chain",
+   "length": 28,
+   "n": 15,
+   "final": 0.8,
+   "step": 0.9285714285714286,
+   "allsteps": 0.8,
+   "tool": 1.0,
+   "avg_rounds": 27.266666666666666
+  },
+  {
+   "kind": "sum",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 8.0
+  },
+  {
+   "kind": "sum",
+   "length": 8,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.9925925925925926,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 10.0
+  },
+  {
+   "kind": "sum",
+   "length": 10,
+   "n": 15,
+   "final": 0.8,
+   "step": 0.9818181818181818,
+   "allsteps": 0.8,
+   "tool": 1.0,
+   "avg_rounds": 11.8
+  },
+  {
+   "kind": "sum",
+   "length": 12,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.9948717948717949,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 13.933333333333334
+  }
+ ],
+ "sft_balanced": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.0
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.0
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9866666666666667,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 10.866666666666667
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 13.0
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 16.866666666666667
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 21.133333333333333
+  },
+  {
+   "kind": "chain",
+   "length": 22,
+   "n": 15,
+   "final": 0.7333333333333333,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 23.666666666666668
+  },
+  {
+   "kind": "chain",
+   "length": 24,
+   "n": 15,
+   "final": 0.6,
+   "step": 0.9944444444444444,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 25.4
+  },
+  {
+   "kind": "chain",
+   "length": 26,
+   "n": 15,
+   "final": 0.8,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 27.333333333333332
+  },
+  {
+   "kind": "chain",
+   "length": 28,
+   "n": 15,
+   "final": 0.7333333333333333,
+   "step": 0.9857142857142857,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 29.0
+  },
+  {
+   "kind": "sum",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 8.0
+  },
+  {
+   "kind": "sum",
+   "length": 8,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9851851851851853,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 10.0
+  },
+  {
+   "kind": "sum",
+   "length": 10,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 12.0
+  },
+  {
+   "kind": "sum",
+   "length": 12,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.9948717948717949,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 13.933333333333334
+  }
+ ],
+ "sft_hard": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9777777777777779,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 7.0
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 0.7333333333333333,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.533333333333333
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 0.8,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 12.066666666666666
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 3,
+   "final": 0.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 16.0
+  }
+ ],
+ "sft_lc": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.0
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.0
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 0.8,
+   "step": 0.9733333333333334,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 11.0
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 0.26666666666666666,
+   "step": 0.9777777777777779,
+   "allsteps": 0.8666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 16.2
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 0.2,
+   "step": 0.8875,
+   "allsteps": 0.6666666666666666,
+   "tool": 1.0,
+   "avg_rounds": 23.066666666666666
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 15,
+   "final": 0.0,
+   "step": 0.7899999999999999,
+   "allsteps": 0.2,
+   "tool": 1.0,
+   "avg_rounds": 28.0
+  },
+  {
+   "kind": "chain",
+   "length": 24,
+   "n": 15,
+   "final": 0.0,
+   "step": 0.5722222222222222,
+   "allsteps": 0.0,
+   "tool": 1.0,
+   "avg_rounds": 28.0
+  },
+  {
+   "kind": "sum",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 8.0
+  },
+  {
+   "kind": "sum",
+   "length": 8,
+   "n": 15,
+   "final": 0.6666666666666666,
+   "step": 0.9629629629629631,
+   "allsteps": 0.6666666666666666,
+   "tool": 1.0,
+   "avg_rounds": 10.066666666666666
+  },
+  {
+   "kind": "sum",
+   "length": 10,
+   "n": 15,
+   "final": 0.06666666666666667,
+   "step": 0.9151515151515148,
+   "allsteps": 0.06666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 13.0
+  }
+ ],
+ "sft_lm": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.066666666666666
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.0
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 11.0
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 13.0
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.9833333333333333,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 16.8
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.98,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 20.733333333333334
+  },
+  {
+   "kind": "chain",
+   "length": 24,
+   "n": 15,
+   "final": 0.0,
+   "step": 0.8166666666666668,
+   "allsteps": 0.13333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 21.866666666666667
+  },
+  {
+   "kind": "sum",
+   "length": 6,
+   "n": 15,
+   "final": 0.8666666666666667,
+   "step": 0.9904761904761905,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 8.0
+  },
+  {
+   "kind": "sum",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 10.0
+  },
+  {
+   "kind": "sum",
+   "length": 10,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 12.0
+  }
+ ],
+ "sft_mixed": [
+  {
+   "kind": "chain",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 7.0
+  },
+  {
+   "kind": "chain",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 9.0
+  },
+  {
+   "kind": "chain",
+   "length": 10,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 11.0
+  },
+  {
+   "kind": "chain",
+   "length": 12,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 13.0
+  },
+  {
+   "kind": "chain",
+   "length": 16,
+   "n": 15,
+   "final": 0.26666666666666666,
+   "step": 0.8666666666666667,
+   "allsteps": 0.26666666666666666,
+   "tool": 1.0,
+   "avg_rounds": 15.533333333333333
+  },
+  {
+   "kind": "chain",
+   "length": 20,
+   "n": 15,
+   "final": 0.06666666666666667,
+   "step": 0.7766666666666666,
+   "allsteps": 0.13333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 19.666666666666668
+  },
+  {
+   "kind": "chain",
+   "length": 24,
+   "n": 15,
+   "final": 0.0,
+   "step": 0.6166666666666667,
+   "allsteps": 0.06666666666666667,
+   "tool": 1.0,
+   "avg_rounds": 26.4
+  },
+  {
+   "kind": "sum",
+   "length": 6,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 8.0
+  },
+  {
+   "kind": "sum",
+   "length": 8,
+   "n": 15,
+   "final": 1.0,
+   "step": 1.0,
+   "allsteps": 1.0,
+   "tool": 1.0,
+   "avg_rounds": 10.0
+  },
+  {
+   "kind": "sum",
+   "length": 10,
+   "n": 15,
+   "final": 0.9333333333333333,
+   "step": 0.9939393939393939,
+   "allsteps": 0.9333333333333333,
+   "tool": 1.0,
+   "avg_rounds": 11.933333333333334
+  }
+ ]
+}

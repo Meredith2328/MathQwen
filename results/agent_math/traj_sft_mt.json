@@ -1,0 +1,79 @@
+{
+  "tag": "sft_mt",
+  "trajectories": [
+    {
+      "kind": "multitool",
+      "query": "Work step by step: convert 28310 EUR to CNY using the currency_converter tool, then use the calculator to divide the result by 6 (split among 6 people). Report each share in CNY.",
+      "expected": "37180.47",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 1: use the currency_converter tool.\n</think>\n\n<tool_call>\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"28310\", \"from_currency\": \"EUR\", \"to_currency\": \"CNY\"}}\n</tool_call>",
+          "tool": "currency_converter",
+          "args": {
+            "amount": "28310",
+            "from_currency": "EUR",
+            "to_currency": "CNY"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "223082.80 CNY"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 2: use the calculator tool.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"223082.8 / 6\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "223082.8 / 6"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "37180.46666666667"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\n\n</think>\n\nThe final result is 37180.47.<|im_end|>"
+        }
+      ]
+    },
+    {
+      "kind": "multitool",
+      "query": "Work step by step: convert 10375 EUR to CNY using the currency_converter tool, then use the calculator to divide the result by 7 (split among 7 people). Report each share in CNY.",
+      "expected": "11679.29",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 1: use the currency_converter tool.\n</think>\n\n<tool_call>\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"10375\", \"from_currency\": \"EUR\", \"to_currency\": \"CNY\"}}\n</tool_call>",
+          "tool": "currency_converter",
+          "args": {
+            "amount": "10375",
+            "from_currency": "EUR",
+            "to_currency": "CNY"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "81755.00 CNY"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 2: use the calculator tool.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"81755 / 7\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "81755 / 7"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "11679.285714285714"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\n\n</think>\n\nThe final result is 11679.29.<|im_end|>"
+        }
+      ]
+    }
+  ]
+}

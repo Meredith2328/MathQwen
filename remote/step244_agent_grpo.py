@@ -28,23 +28,35 @@ PROMPT_TMPL = (
 )
 
 
-def reward_fn(prompts, completions, **kwargs):
+def reward_fn(prompts, completions, tool=None, args=None, **kwargs):
     rewards = []
-    for c in completions:
+    tools = tool if tool is not None else [None] * len(completions)
+    argss = args if args is not None else [None] * len(completions)
+    for c, exp_tool, exp_args in zip(completions, tools, argss):
         text = c if isinstance(c, str) else c[0] if isinstance(c, list) else str(c)
-        m = re.search(r"\{.*\}", text, re.DOTALL)
         r = 0.0
-        if m:
+        name_ok = arg_ok = False
+        decoder = json.JSONDecoder()
+        for m in re.finditer(r"\{", text):
             try:
-                d = json.loads(m.group(0))
+                d, _ = decoder.raw_decode(text[m.start():])
+                if not isinstance(d, dict):
+                    continue
                 if "name" in d:
-                    r += 0.4
-                if isinstance(d.get("arguments"), dict) and d["arguments"]:
-                    r += 0.4
-                if "name" in d and isinstance(d.get("arguments"), dict):
-                    r += 0.2
+                    r = max(r, 0.2)  # format: valid JSON with name field
+                got_args = d.get("arguments")
+                if exp_tool is not None:
+                    name_ok = str(d.get("name", "")).strip().lower() == str(exp_tool).strip().lower()
+                    r = max(r, 0.4 if name_ok else 0.0)
+                if exp_args is not None and isinstance(got_args, dict):
+                    arg_ok = all(str(got_args.get(k, "")).strip().lower() == str(v).strip().lower()
+                                 for k, v in exp_args.items())
+                    r = max(r, 0.4 if arg_ok else 0.0)
+                if name_ok and arg_ok:
+                    r = max(r, 1.0)
+                break
             except Exception:
-                r = 0.0
+                continue
         rewards.append(r)
     return rewards
 
@@ -56,7 +68,7 @@ def fmt(row):
     return {"prompt": PROMPT_TMPL.format(tools=row["tools"], query=row["query"])}
 
 
-ds = ds.map(fmt).remove_columns([c for c in ds.column_names if c != "prompt"])
+ds = ds.map(fmt).remove_columns([c for c in ds.column_names if c not in ("prompt", "tool", "args")])
 
 tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
 if tok.pad_token is None:

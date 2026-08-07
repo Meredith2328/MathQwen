@@ -1,0 +1,1774 @@
+{
+  "task": "toolcall",
+  "num_samples": 150,
+  "format_accuracy": 0.88,
+  "tool_name_accuracy": 0.88,
+  "args_accuracy": 0.36666666666666664,
+  "full_accuracy": 0.36666666666666664,
+  "per_sample": [
+    {
+      "query": "Convert 69 meters to feet.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "69",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 69 meters to feet. Let me think about which tool to use here. The available functions include unit_converter, which is designed for converting between units. The parameters required are value, from_unit, and to_unit. The value is 69 meters, the from_unit is meters, and the to_unit should be feet. I need to make sure the units are correctly specified. Let me ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to call mom at 6 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "call mom",
+        "time": "6 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to call mom at 6 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Call mom at 6 PM\" and the time is 6 PM. I need to make sure the parameters are correctly formatted. The function needs \"text\" and \"time\", both as strings. So I'll structure the tool call with those arguments. No other function",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Shanghai. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time. The parameters require a timezone, but the description mentions IANA timezone string. Since the user didn't specify a timezone, I assume the default or the system's default is used. I'll call the date",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to pay bills at 6 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "pay bills",
+        "time": "6 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to pay bills at 6 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Remind me to pay bills at 6 PM.\" and the time is 6 PM. I need to make sure the parameters are correctly formatted. The function needs \"text\" and \"time\", so I'll structure the arguments accordingly. No other functions seem rel",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Emma with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Emma",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Emma with the subject 'Project update' and the message that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters needed are the recipient's address, the subject, and the body text. The user provided all these details: to is Emma, subject is 'Project update', and the b",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 61 celsius to fahrenheit.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "61",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 61 degrees Celsius to Fahrenheit. Let me think about the formula. I remember that to convert Celsius to Fahrenheit, you multiply by 9/5 and then add 32. So the calculation would be 61 * 1.8 + 32. Let me do that math. 61 times 1.8 is... let's see, 60*1.8 is 108, plus 1*1.8 is 1.8, so total 109.8. Then add 32, which gives 141.8. So the answer should be 141.8 F",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Meeting notes' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Meeting notes",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Carol with the subject 'Meeting notes' and the message that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters needed are the recipient's address, the subject, and the body text. The user provided all these details: to is Carol, subject is 'Meeting notes', and the b",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Carol with the subject 'Project update' and the message that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters needed are the recipient's address, the subject, and the body text. The user provided all these details: to is Carol, subject is 'Project update', and the",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in Sydney tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "Sydney"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Sydney tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned Sydney, so I need to call the weather function with the city set to Sydney. I don't need any other parameters since the query is about the weather and not speci",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about quantum computing.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "quantum computing"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about quantum computing. Let me check the available tools. There's a web_search function that takes a query parameter. The required parameter is \"query\". So I need to call that function with the query set to \"latest news about quantum computing\". That should retrieve the latest updates. I don't need any other functions here since t",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 3485 CNY to USD.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "3485",
+        "from_currency": "CNY",
+        "to_currency": "USD"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 3485 CNY to USD. Let me check which tool to use. The available functions include currency_converter, which is designed for converting between currencies. The parameters needed are amount, from_currency, and to_currency. The user provided the amount as 3485, the currency is CNY, and they want USD. So I need to call the currency_converter function with these v",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Carol with the subject 'Project update' and the message that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters needed are the recipient's address, the subject, and the body text. The user provided all these details: to is Carol, subject is 'Project update', and the",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Ada Lovelace from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which is the article title or topic. Since the user is asking for Ada Lovelace, I should use the wikipedia function with her name as the query. I need to make sure the arguments are correctly formatted in",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in London tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned London, so I need to call the weather function with \"city\" set to \"London\". Since they specified \"tomorrow\", does that affect the function call? Wait, the funct",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Galileo Galilei from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which should be the article title or topic. Since the user mentioned \"Galileo Galilei,\" I need to use that as the query. I'll call the wikipedia function with the query set to \"Galileo Galilei.\" That s",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about quantum computing.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "quantum computing"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about quantum computing. Let me check the available tools. There's a web_search function that takes a query parameter. The required parameter is \"query\". So I need to call that function with the query set to \"latest news about quantum computing\". That should retrieve the latest updates. I don't need any other functions here since t",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 2428 USD to CNY.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "2428",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 2428 USD to CNY. Let me check which tool to use. The available functions include currency_converter, which is designed for converting between currencies. The parameters needed are amount, from_currency, and to_currency. The user provided the amount as 2428, from_currency is USD, and to_currency is CNY. I should call the currency_converter function with these",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Schedule a sprint planning for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "sprint planning",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a sprint planning for Friday at 3 PM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time. The user mentioned the date and time, so I need to use that. The title would be \"Sprint Planning\" and the time is \"3 PM\". I should call the calendar function with these parameter",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What is 591 + 897? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "591 + 897"
+      },
+      "gen": "<think>\nOkay, the user is asking to calculate 591 plus 897. Let me check which tool I can use here. The available functions include a calculator, which is exactly what's needed. The parameters for the calculator require an expression, so I need to format the input as \"591+897\". I should make sure there are no typos in the expression. Once I input that, the function should evaluate it and return th",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to pay bills at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "pay bills",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to pay bills at 7 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Remind me to pay bills at 7 PM.\" and the time is 7 PM. I need to call the reminder function with these parameters. Let me make sure the arguments are correctly formatted in JSON. Yep, that should do it.\n</think>\n\n<tool_call>\n",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 79 celsius to fahrenheit.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "79",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 79 degrees Celsius to Fahrenheit. Let me think about the tools available. There's a function called unit_converter that can handle unit conversions. The parameters needed are value, from_unit, and to_unit. The value here is 79, the from_unit is Celsius, and the to_unit should be Fahrenheit. I need to make sure the function is called correctly with these para",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 83 kilograms to pounds.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "83",
+        "from_unit": "kilograms",
+        "to_unit": "pounds"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 83 kilograms to pounds. Let me check which tool I can use for that. Oh, there's the unit_converter function. It requires a value, from_unit, and to_unit. The value here is 83, the from_unit is kilograms, and the to_unit should be pounds. I need to make sure the parameters are correctly specified. Let me structure the tool call with those details.\n</think>\n\n<",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to water plants at 6 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "water plants",
+        "time": "6 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to water plants at 6 PM. Let me check which tool can handle this. The available tools include reminders, which requires text and time parameters. The text is \"Remind me to water plants at 6 PM\" and the time is 6 PM. I need to call the reminder function with these details. Let me make sure the parameters are correctly formatted as JSON. Yep, that should d",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a team standup for next Monday 2 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for next Monday at 2 PM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time. The user mentioned the time as 2 PM, but the parameters for the calendar function need a time string. I should convert 2 PM to a time format like \"2:00 PM\" or \"14:00\". The user",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for Friday at 3 PM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time. The user mentioned a team standup, so the title would be \"Team Standup\" and the time is Friday 3 PM. The parameters needed are title and time. I should call the calendar function wi",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to Alice with subject 'Hello' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Alice",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Alice with the subject 'Hello' and the body that they are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters are all required. So I need to call email_sender with to set to Alice, subject as 'Hello', and body as \"we are on track\". Let me make sure the parameters are correc",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'thank you' into French.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "thank you",
+        "target_language": "French"
+      },
+      "gen": "<think>\nOkay, the user wants to translate \"thank you\" into French. Let me check which tool I can use here. Oh, there's the translate function available. It requires the text and target language. The text is \"thank you\" and the target is French. I need to make sure the parameters are correctly formatted. The function's parameters are text and target_language, both required. So I'll call the transla",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 2686 JPY to USD.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "2686",
+        "from_currency": "JPY",
+        "to_currency": "USD"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 2686 JPY to USD. Let me check which tool to use. The available functions include unit_converter and currency_converter. The currency_converter function seems right here because it's for converting between currencies. The parameters needed are amount, from_currency, and to_currency. The user provided 2686 JPY, so the amount is 2686, from_currency is JPY, and ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Tokyo. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time. The parameters require a timezone, so I need to make sure to specify the timezone correctly. Tokyo is in Japan, and the IANA timezone string for Japan is JST. So I should call the datetime function with ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Sydney. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time. The parameters require a timezone, but the description mentions IANA timezone string. Since the user is asking about Sydney, I need to make sure the timezone is set correctly. Wait, but the function's p",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about quantum computing.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "quantum computing"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about quantum computing. Let me check the available tools. There's a web_search function that takes a query parameter. The required parameter is \"query\". So I need to call that function with the query set to \"latest news about quantum computing\". That should retrieve the latest updates. I don't need any other functions here since t",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 8:15 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "8:15 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 8:15 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 8:15 AM. I need to make sure the function expects a string format. The parameters for the alarm function are just the time, so I should call the alarm function with \"time\": \"8:15\". No other parameters are needed. Let me structu",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 3957 CNY to USD.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "3957",
+        "from_currency": "CNY",
+        "to_currency": "USD"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 3957 CNY to USD. Let me check which tool to use. The available functions include currency_converter, which is designed for converting between currencies. The parameters needed are amount, from_currency, and to_currency. The user provided the amount as 3957, the currency is CNY, and they want USD. So I need to call the currency_converter function with these v",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into French.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "good morning",
+        "target_language": "French"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into French. Let me check which tool to use. The available tools include translate, which requires text and target_language. The parameters are text and target_language. The user provided the text as 'good morning' and wants it in French. So I need to call the translate function with those arguments. Let me make sure the parameters are corre",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Alice with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Alice",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Alice with the subject 'Project update' and the message that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters needed are the recipient's address, the subject, and the body text. The user provided all these details: to is Alice, subject is 'Project update', and the",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 88 meters to feet.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "88",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 88 meters to feet. Let me check which tool to use. The available functions include unit_converter, which is for converting between units. The parameters needed are value, from_unit, and to_unit. The value here is 88 meters, from_unit is meters, and to_unit should be feet. I need to make sure the units are correctly specified. So I'll call the unit_converter ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Set an alarm for 8:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "8:00 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 8:00 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 8:00 AM, so I need to convert that into a string format. The function expects a string, so I'll use \"8:00\" as the time. No other parameters are needed. I should call the alarm function with the time set to \"8:00\".\n</think>\n\n<to",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Isaac Newton from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which should be the article title or topic. Since the user mentioned Isaac Newton, I need to use the query parameter with \"Isaac Newton\" as the title. I'll call the wikipedia function with that query to g",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 4405 USD to CNY.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "4405",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 4405 USD to CNY. Let me check which tool to use. The available functions include currency_converter, which is designed for converting between currencies. The parameters needed are amount, from_currency, and to_currency. The user provided the amount as 4405, from_currency is USD, and to_currency is CNY. I should call the currency_converter function with these",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to Carol with subject 'Hello' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Carol with the subject 'Hello' and the body that they are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters are all required. So I need to call email_sender with to set to Carol, subject as 'Hello', and body as \"we are on track\". Let me make sure all the parameters are in",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to pay bills at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "pay bills",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to pay bills at 7 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Remind me to pay bills at 7 PM.\" and the time is 7 PM. I need to call the reminder function with these parameters. Let me make sure the arguments are correctly formatted in JSON. Yep, that should do it.\n</think>\n\n<tool_call>\n",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in London tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned London, so I need to call the weather function with \"city\" set to \"London\". Since they specified \"tomorrow\", does that affect the function call? Wait, the funct",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Alice with subject 'Hello' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Alice",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Alice with the subject 'Hello' and the body that they are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters are all required. So I need to call email_sender with to set to Alice, subject as 'Hello', and body as \"we are on track\". Let me make sure the parameters are correc",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to call mom at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "call mom",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to call mom at 5 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Call mom at 5 PM\" and the time is 5 PM. I need to make sure the parameters are correctly formatted. The function needs \"text\" and \"time\", both as strings. So I'll structure the tool call with those arguments. Let me double-che",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a sprint planning for next Monday 2 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "sprint planning",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a sprint planning for next Monday at 2 PM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time. The user mentioned the time as 2 PM, but the parameters for the calendar function need a time string. I should convert 2 PM to a time format like \"14:00\" or \"2:00 PM\". Since",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 3354 USD to CNY.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "3354",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 3354 USD to CNY. Let me check which tool to use. The available functions include currency_converter, which is designed for converting between currencies. The parameters needed are amount, from_currency, and to_currency. The user provided the amount as 3354, from_currency as USD, and to_currency as CNY. I should call the currency_converter function with these",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Shanghai. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time. The parameters require a timezone, but the description mentions IANA timezone string. Since the user didn't specify a timezone, I assume the default or the system's default is used. I'll call the date",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What is 323 + 516? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "323 + 516"
+      },
+      "gen": "<think>\nOkay, the user is asking for the sum of 323 and 516. Let me check which tool to use. The available functions include a calculator, which is exactly what's needed here. The parameters require an expression string. So I need to construct the expression as \"323+516\" and call the calculator function with that. There's no need for other tools since this is a straightforward arithmetic problem. ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in London tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned London, so I need to call the weather function with \"city\" set to \"London\". Since they specified \"tomorrow\", does that affect the function call? Wait, the funct",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 7:45 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "7:45 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 7:45 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 7:45 AM. I need to make sure the function expects a string format. The parameters for the alarm function are just the time, so I should call the alarm function with \"time\": \"7:45\". No other parameters are needed. Let me structu",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Invoice' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Invoice",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Carol with the subject 'Invoice' and the body that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters are all required. So I need to call email_sender with to set to Carol, subject as 'Invoice', and the body text. The user mentioned the body as \"saying we are on tra",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to call mom at 8 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "call mom",
+        "time": "8 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to call mom at 8 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Call mom at 8 PM\" and the time is 8 PM. I need to make sure the parameters are correctly formatted. The function needs \"text\" and \"time\", both as strings. So I'll structure the tool call with those arguments. No other function",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for Friday at 3 PM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time. The user mentioned a team standup, so the title would be \"Team Standup\" and the time is Friday 3 PM. The parameters needed are title and time. I should call the calendar function wi",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to pay bills at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "pay bills",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to pay bills at 7 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Remind me to pay bills at 7 PM.\" and the time is 7 PM. I need to call the reminder function with these parameters. Let me make sure the arguments are correctly formatted in JSON. Yep, that should do it.\n</think>\n\n<tool_call>\n",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What is 718 - 391? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "718 - 391"
+      },
+      "gen": "<think>\nOkay, the user is asking for the result of 718 minus 391. Let me check which tool to use. The available functions include a calculator, which is exactly what's needed here. The parameters require an expression string. So I should format the expression as \"718-391\" and call the calculator function with that. No other functions seem relevant here. Just need to make sure the JSON is correctly",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to David with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "David",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to David with the subject 'Project update' and the message that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters needed are the recipient's address, the subject, and the body text. The user provided all these details: to is David, subject is 'Project update', and the",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about AI.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "AI"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about AI. Let me check the available tools. There's a web_search function that takes a query parameter. The required parameter is \"query\". So I need to call that function with the query set to \"latest news about AI\". I should make sure the query is correctly formatted as a string. No other parameters are needed. Alright, that shoul",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a design review for next Monday 2 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "design review",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a design review for next Monday at 2 PM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time, but the user mentioned a design review. The reminder function needs text and time. The user didn't specify the title, but maybe I can use \"Design Review\" as the title. Time is",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a design review for tomorrow 10 AM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "design review",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a design review for tomorrow at 10 AM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time, but the user hasn't mentioned a title yet. They just mentioned a design review. The reminder function needs text and time, which the user has. So, I should use the reminder func",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Alan Turing from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Alan Turing"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Alan Turing from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which should be the article title or topic. Since the user is asking for a summary, I need to make sure the query is \"Alan Turing\" to get the relevant information. I'll call the wikipedia function with tha",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 17 meters to feet.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "17",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 17 meters to feet. Let me check which tool to use. The available functions include unit_converter, which is for converting between units. The parameters needed are value, from_unit, and to_unit. The value here is 17 meters, from_unit is meters, and to_unit should be feet. I need to make sure the units are correctly specified. So I'll call the unit_converter ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in London tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned London, so I need to call the weather function with \"city\" set to \"London\". Since they specified \"tomorrow\", does that affect the function call? Wait, the funct",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a team standup for tomorrow 10 AM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for tomorrow at 10 AM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time, but the user hasn't provided a title yet. They just mentioned the event and time. The reminder function needs text and time, but the user hasn't specified the text. The alarm fun",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about climate change. Let me check the available tools. There's a web_search function that takes a query parameter. The required parameter is the query. So I need to call that function with \"climate change\" as the query. I should make sure the query is correctly formatted. Let me structure the tool call accordingly.\n</think>\n\n<tool",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Sydney. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time. The parameters require a timezone, but the description mentions IANA timezone string. Since the user is asking about Sydney, I need to make sure the timezone is set correctly. Wait, but the function's p",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 10 kilograms to pounds.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "10",
+        "from_unit": "kilograms",
+        "to_unit": "pounds"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 10 kilograms to pounds. Let me check which tool I can use for that. Oh, there's the unit_converter function. It requires a value, from_unit, and to_unit. The value here is 10, the from_unit is kilograms, and the to_unit is pounds. I need to make sure the parameters are correctly specified. Let me structure the tool call with those details.\n</think>\n\n<tool_ca",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to call mom at 6 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "call mom",
+        "time": "6 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to call mom at 6 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Call mom at 6 PM\" and the time is 6 PM. I need to make sure the parameters are correctly formatted. The function needs \"text\" and \"time\", both as strings. So I'll structure the tool call with those arguments. No other function",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about climate change. Let me check the available tools. There's a web_search function that takes a query parameter. The required parameter is the query. So I need to call that function with \"climate change\" as the query. I should make sure the query is correctly formatted. Let me structure the tool call accordingly.\n</think>\n\n<tool",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to buy milk at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "buy milk",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to buy milk at 7 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Remind me to buy milk at 7 PM.\" and the time is 7 PM. I need to call the reminder function with these parameters. Let me make sure the arguments are correctly formatted in JSON. Yep, that should do it.\n</think>\n\n<tool_call>\n{\"",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Tokyo. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time. The parameters require a timezone, so I need to make sure to specify the timezone correctly. Tokyo is in Japan, and the IANA timezone string for Japan is JST. So I should call the datetime function with ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 8:15 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "8:15 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 8:15 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 8:15 AM. I need to make sure the function expects a string format. The parameters for the alarm function are just the time, so I should call the alarm function with \"time\": \"8:15\". No other parameters are needed. Let me structu",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in Shanghai tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "Shanghai"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Shanghai tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned Shanghai, so I need to call the weather function with \"Shanghai\" as the city parameter. Since they specified \"tomorrow,\" maybe the function can handle that, b",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Shanghai. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time. The parameters require a timezone, but the description mentions IANA timezone string. Since the user didn't specify a timezone, I assume the default or the system's default is used. I'll call the date",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about climate change. Let me check the available tools. There's a web_search function that takes a query parameter. The required parameter is the query. So I need to call that function with \"climate change\" as the query. I should make sure the query is correctly formatted. Let me structure the tool call accordingly.\n</think>\n\n<tool",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to water plants at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "water plants",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to water plants at 5 PM. Let me check which tool can handle this. The available tools include reminders, which requires text and time parameters. The text is \"Remind me to water plants at 5 PM\" and the time is 5 PM. I need to call the reminder function with these details. Let me make sure the parameters are correctly formatted as JSON. Yep, that should d",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in London?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in London. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time with a timezone parameter. The parameters require a timezone string. London is in the UTC+1 timezone, so I should set the timezone to \"Europe/London\". The function's description mentions using IANA timez",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What is 141 / 771? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "141 / 771"
+      },
+      "gen": "<think>\nOkay, the user is asking for the division of 141 by 771. Let me check which tool I can use here. The available functions include a calculator, which is exactly what's needed. The calculator function requires an expression parameter. The user provided the numbers 141 and 771, so I should format the expression as \"141/771\". I need to make sure the parameters are correctly passed. Since the r",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Set an alarm for 6:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "6:00 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 6:00 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 6:00 AM, so I need to convert that into a string format. The function expects a string, so \"6:00 AM\" should work. I don't see any other parameters needed. Just call the alarm function with the time set to \"6:00 AM\".\n</think>\n\n<",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to David with subject 'Hello' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "David",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to David with the subject 'Hello' and the message that they are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters needed are the recipient's address, the subject, and the body text. The user provided all these details: to is David, subject is 'Hello', and the body is \"we are",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 6:45 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "6:45 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 6:45 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 6:45 AM. I need to make sure the function expects a string format. The parameters for the alarm function are just the time, so I should call the alarm function with \"time\": \"6:45\". No other parameters are needed. Let me structu",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 7:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "7:00 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 7:00 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 7:00 AM, so I need to convert that into a string format. The function expects a string, so \"7:00 AM\" should work. I don't see any other parameters needed. Just call the alarm function with the time set to \"7:00 AM\".\n</think>\n\n<",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into Japanese.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "good morning",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into Japanese. Let me check which tool to use. The available functions include translate, which requires text and target_language. The parameters are text and target_language. So I need to call the translate function with the text as \"good morning\" and the target_language as \"Japanese\". That should do it. Let me make sure there are no other ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Schedule a team standup for tomorrow 10 AM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for tomorrow at 10 AM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time, but the user hasn't provided a title yet. They just mentioned the event and time. The reminder function needs text and time, but the user hasn't specified the text. The alarm fun",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to David with subject 'Invoice' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "David",
+        "subject": "Invoice",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to David with the subject 'Invoice' and the body that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters are all required. So I need to call email_sender with to set to David's address, subject as 'Invoice', and the body text. Wait, the user mentioned \"saying we are on",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for Friday at 3 PM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time. The user mentioned a team standup, so the title would be \"Team Standup\" and the time is Friday 3 PM. The parameters needed are title and time. I should call the calendar function wi",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Translate 'see you later' into French.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "see you later",
+        "target_language": "French"
+      },
+      "gen": "<think>\nOkay, the user wants to translate \"see you later\" into French. Let me check which tool I can use here. Oh, there's the translate function. It requires text and target_language. The text is \"see you later\" and the target is French. I need to make sure the parameters are correctly formatted. The function's parameters are text and target_language, both required. So I'll call the translate too",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in New York tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "New York"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in New York tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters required are the city name, and the function's description mentions getting current weather for a city. So I need to call the weather function with the city set to \"New York\". The user specified \"tomorrow\", but the function's",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to call mom at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "call mom",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to call mom at 5 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Call mom at 5 PM\" and the time is 5 PM. I need to make sure the parameters are correctly formatted. The function needs \"text\" and \"time\", both as strings. So I'll structure the tool call with those arguments. Let me double-che",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in London?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in London. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time with a timezone parameter. The parameters require a timezone string. London is in the UTC+1 timezone, so I should set the timezone to \"Europe/London\". The function's description mentions using IANA timez",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to water plants at 8 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "water plants",
+        "time": "8 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to water plants at 8 PM. Let me check which tool can handle this. The available tools include reminders, which requires text and time parameters. The text is \"Remind me to water plants at 8 PM\" and the time is 8 PM. I need to call the reminder function with these details. Let me make sure the parameters are correctly formatted as JSON. Yep, that should d",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to water plants at 8 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "water plants",
+        "time": "8 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to water plants at 8 PM. Let me check which tool can handle this. The available tools include reminders, which requires text and time parameters. The text is \"Remind me to water plants at 8 PM\" and the time is 8 PM. I need to call the reminder function with these details. Let me make sure the parameters are correctly formatted as JSON. Yep, that should d",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 9:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "9:00 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 9:00 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 9:00 AM, so I need to convert that into a string format. The function expects a string, so \"9:00 AM\" should work. I don't see any other parameters needed. Just call the alarm function with the time set to \"9:00 AM\".\n</think>\n\n<",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Translate 'hello' into Chinese.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "hello",
+        "target_language": "Chinese"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'hello' into Chinese. Let me check which tool I can use for that. Looking at the provided functions, there's a 'translate' function that takes 'text' and 'target_language'. The parameters are both required. The text here is 'hello', and the target language is Chinese. So I need to call the translate function with those arguments. Let me make sure the JSON ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'thank you' into Japanese.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "thank you",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\nOkay, the user wants to translate \"thank you\" into Japanese. Let me check which tool I can use here. Oh, there's the translate function available. It requires the text and target language. The text is \"thank you\" and the target is Japanese. I need to make sure the parameters are correctly formatted. The function needs \"text\" and \"target_language\". So I'll call the translate tool with those",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to Bob with subject 'Invoice' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Bob",
+        "subject": "Invoice",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Bob with the subject 'Invoice' and the message that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters needed are the recipient's address, the subject, and the body text. The user provided all these details: to is Bob, subject is 'Invoice', and the body is \"we are o",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about Mars mission.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "Mars mission"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about Mars missions. Let me check the available tools. There's a web_search function that takes a query. The parameters require a query string. Since the user mentioned \"latest news about Mars mission,\" I should use \"Mars mission\" as the query. I need to make sure the function is called correctly with the query parameter. No other ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Ada Lovelace from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which is the article title or topic. Since the user is asking for Ada Lovelace, I should use the wikipedia function with her name as the query. I need to make sure the arguments are correctly formatted in",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Translate 'hello' into German.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "hello",
+        "target_language": "German"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'hello' into German. Let me check which tool I can use for that. Looking at the provided functions, there's a 'translate' function that takes text and target_language. The parameters required are 'text' and 'target_language'. The user provided 'hello' as the text and wants it in German. So I need to call the translate function with those arguments. Let me ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Alan Turing from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Alan Turing"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Alan Turing from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which should be the article title or topic. Since the user is asking for a summary, I need to make sure the query is \"Alan Turing\" to get the relevant information. I'll call the wikipedia function with tha",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Schedule a design review for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "design review",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a design review for Friday at 3 PM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time. The user mentioned a design review, so the title would be \"Design Review\" and the time is Friday 3 PM. The parameters needed are title and time. I should call the calendar function",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in New York. Let me check which tool I can use for that. The available tools include the datetime function. The datetime function requires a timezone parameter. Since the user is asking about the current time, I need to specify the timezone as UTC. The function's parameters mention a timezone string, so I should set that to \"UTC\". Then, the fun",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in Beijing tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "Beijing"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Beijing tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned \"Beijing tomorrow,\" so I need to make sure to use \"Beijing\" as the city parameter. I don't see any other parameters needed for this query. So I should call the",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in Beijing tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "Beijing"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Beijing tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned \"Beijing tomorrow,\" so I need to make sure to use \"Beijing\" as the city parameter. I don't see any other parameters needed for this query. So I should call the",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Isaac Newton from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which should be the article title or topic. Since the user mentioned Isaac Newton, I need to use the query parameter with \"Isaac Newton\" as the title. I'll call the wikipedia function with that query to g",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into Spanish.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "good morning",
+        "target_language": "Spanish"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into Spanish. Let me check which tool to use. The available functions include translate, which requires text and target_language. The text here is 'good morning' and the target is Spanish. So I need to call the translate function with those parameters. Let me make sure the arguments are correctly formatted as JSON. Yep, that should do it.\n</",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 6:30 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "6:30 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 6:30 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 6:30 AM. I need to make sure the function expects a string format. The parameters for the alarm function are just the time, so I should call the alarm function with \"time\": \"6:30\". No other parameters are needed. Let me structu",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for Friday at 3 PM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time. The user mentioned a team standup, so the title would be \"Team Standup\" and the time is Friday 3 PM. The parameters needed are title and time. I should call the calendar function wi",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about Mars mission.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "Mars mission"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about Mars missions. Let me check the available tools. There's a web_search function that takes a query. The parameters require a query string. Since the user mentioned \"latest news about Mars mission,\" I should use \"Mars mission\" as the query. I need to make sure the function is called correctly with the query parameter. No other ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'hello' into German.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "hello",
+        "target_language": "German"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'hello' into German. Let me check which tool I can use for that. Looking at the provided functions, there's a 'translate' function that takes text and target_language. The parameters required are 'text' and 'target_language'. The user provided 'hello' as the text and wants it in German. So I need to call the translate function with those arguments. Let me ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to water plants at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "water plants",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to water plants at 7 PM. Let me check which tool can handle this. The available tools include reminders, which requires text and time parameters. The text is \"Remind me to water plants at 7 PM\" and the time is 7 PM. I need to call the reminder function with these details. Let me make sure the parameters are correctly formatted as JSON. Yep, that should d",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in London tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned London, so I need to call the weather function with \"city\" set to \"London\". Since they specified \"tomorrow\", does that affect the function call? Wait, the funct",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in New York. Let me check which tool I can use for that. The available tools include the datetime function. The datetime function requires a timezone parameter. Since the user is asking about the current time, I need to specify the timezone as UTC. The function's parameters mention a timezone string, so I should set that to \"UTC\". Then, the fun",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 15 celsius to fahrenheit.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "15",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 15 degrees Celsius to Fahrenheit. Let me think about the tools available. There's a function called unit_converter that can handle unit conversions. The parameters needed are value, from_unit, and to_unit. The value here is 15, the from_unit is Celsius, and the to_unit should be Fahrenheit. I need to make sure the function is called correctly with these para",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Set an alarm for 8:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "8:00 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 8:00 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 8:00 AM, so I need to convert that into a string format. The function expects a string, so I'll use \"8:00\" as the time. No other parameters are needed. I should call the alarm function with the time set to \"8:00\".\n</think>\n\n<to",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 4713 EUR to CNY.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "4713",
+        "from_currency": "EUR",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 4713 EUR to CNY. Let me check which tool to use. The available functions include currency_converter, which is designed for converting between currencies. The parameters needed are amount, from_currency, and to_currency. The user provided the amount as 4713, from_currency is EUR, and to_currency is CNY. I should call the currency_converter function with these",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Galileo Galilei from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which should be the article title or topic. Since the user mentioned \"Galileo Galilei,\" I need to use that as the query. I'll call the wikipedia function with the query set to \"Galileo Galilei.\" That s",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to buy milk at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "buy milk",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to buy milk at 7 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Remind me to buy milk at 7 PM.\" and the time is 7 PM. I need to call the reminder function with these parameters. Let me make sure the arguments are correctly formatted in JSON. Yep, that should do it.\n</think>\n\n<tool_call>\n{\"",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What is 196 * 291? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "196 * 291"
+      },
+      "gen": "<think>\nOkay, the user is asking for the product of 196 and 291. Let me check which tool I can use here. The available functions include a calculator, which is exactly what's needed. The calculator function requires an expression parameter. I need to format the expression as \"196*291\" to pass it to the calculator. Once I call the calculator with that expression, it should return the result. I don'",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about stock market.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "stock market"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about the stock market. Let me check the available tools. There's a web_search function that takes a query parameter. The required parameter is the query. So I need to create a search query for \"latest news about stock market\". I should make sure to use the exact parameters as specified. No other functions seem relevant here. Just ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What is 197 - 902? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "197 - 902"
+      },
+      "gen": "<think>\nOkay, the user is asking for the result of 197 minus 902. Let me check the tools available. There's a calculator function that can evaluate basic arithmetic expressions. The parameters require an expression string. The user provided the numbers directly, so I can use the calculator function with the expression \"197-902\". I need to make sure the arguments are correctly formatted as JSON. On",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to pay bills at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "pay bills",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to pay bills at 5 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Remind me to pay bills at 5 PM.\" and the time is 5 PM. I need to make sure the parameters are correctly formatted. The function needs \"text\" and \"time\", so I'll structure the arguments accordingly. No other functions seem rel",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Shanghai. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time. The parameters require a timezone, but the description mentions IANA timezone string. Since the user didn't specify a timezone, I assume the default or the system's default is used. I'll call the date",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in London tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned London, so I need to call the weather function with \"city\" set to \"London\". Since they specified \"tomorrow\", does that affect the function call? Wait, the funct",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Ada Lovelace from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which is the article title or topic. Since the user is asking for Ada Lovelace, I should use the wikipedia function with her name as the query. I need to make sure the arguments are correctly formatted in",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to Carol with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Carol with the subject 'Project update' and the message that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters needed are the recipient's address, the subject, and the body text. The user provided all these details: to is Carol, subject is 'Project update', and the",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about stock market.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "stock market"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about the stock market. Let me check the available tools. There's a web_search function that takes a query parameter. The required parameter is the query. So I need to create a search query for \"latest news about stock market\". I should make sure to use the exact parameters as specified. No other functions seem relevant here. Just ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into Chinese.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "good morning",
+        "target_language": "Chinese"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into Chinese. Let me check which tool I can use here. Oh, there's the translate function. It requires text and target_language. The text is 'good morning', and the target is Chinese. I need to make sure the parameters are correctly formatted. The function needs 'text' and 'target_language', both required. So I'll call the translate tool with",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to buy milk at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "buy milk",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to buy milk at 5 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Remind me to buy milk at 5 PM.\" and the time is 5 PM. I need to call the reminder function with these parameters. Let me make sure the parameters are correctly formatted as JSON. The required fields are text and time, so I'll ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Tokyo. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time. The parameters require a timezone, so I need to make sure to specify the timezone correctly. Tokyo is in Japan, and the IANA timezone string for Japan is JST. So I should call the datetime function with ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to buy milk at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "buy milk",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to buy milk at 5 PM. Let me check the available tools. There's a reminder function that requires text and time. The text here is \"Remind me to buy milk at 5 PM.\" and the time is 5 PM. I need to call the reminder function with these parameters. Let me make sure the parameters are correctly formatted as JSON. The required fields are text and time, so I'll ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 3639 JPY to USD.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "3639",
+        "from_currency": "JPY",
+        "to_currency": "USD"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 3639 JPY to USD. Let me check which tool to use. The available functions include unit_converter and currency_converter. The currency_converter function seems right here because it's for converting between currencies. The parameters needed are amount, from_currency, and to_currency. The amount is 3639, from_currency is JPY, and to_currency is USD. I should ma",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to Emma with subject 'Invoice' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Emma",
+        "subject": "Invoice",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Emma with the subject 'Invoice' and the message that we are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The user provided all three: to is Emma, subject is 'Invoice', and the body is \"we are on track\". So I need to call the email_sender with these parameters. Let me make sure all ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Alan Turing from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Alan Turing"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Alan Turing from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which should be the article title or topic. Since the user is asking for a summary, I need to make sure the query is \"Alan Turing\" to get the relevant information. I'll call the wikipedia function with tha",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 98 miles to kilometers.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "98",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 98 miles to kilometers. Let me check which tool to use. The available functions include unit_converter, which is designed for converting between units. The parameters required are value, from_unit, and to_unit. The value here is 98 miles, the from_unit is miles, and the to_unit should be kilometers. I need to make sure the units are correctly specified. So I",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about Mars mission.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "Mars mission"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about Mars missions. Let me check the available tools. There's a web_search function that takes a query. The parameters require a query string. Since the user mentioned \"latest news about Mars mission,\" I should use \"Mars mission\" as the query. I need to make sure the function is called correctly with the query parameter. No other ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in Paris tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "Paris"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Paris tomorrow. Let me see which tool I can use here. The available tools include the weather function. The parameters for the weather function require the city name. The user mentioned Paris, so I need to call the weather function with \"Paris\" as the city parameter. Since they specified \"tomorrow,\" maybe the function can handle that, but I shou",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a sprint planning for next Monday 2 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "sprint planning",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a sprint planning for next Monday at 2 PM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time. The user mentioned the time as 2 PM, but the parameters for the calendar function need a time string. I should convert 2 PM to a time format like \"14:00\" or \"2:00 PM\". Since",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a design review for tomorrow 10 AM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "design review",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a design review for tomorrow at 10 AM. Let me check the available tools. The functions provided include calendar, reminder, and alarm. The calendar function requires title and time, but the user hasn't mentioned a title yet. They just mentioned a design review. The reminder function needs text and time, which the user has. So, I should use the reminder func",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 52 miles to kilometers.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "52",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 52 miles to kilometers. Let me check which tool to use. The available functions include unit_converter, which is designed for converting between units. The parameters required are value, from_unit, and to_unit. The value here is 52 miles, the from_unit is miles, and the to_unit should be kilometers. I need to make sure the units are correctly specified. So I",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What is 221 - 320? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "221 - 320"
+      },
+      "gen": "<think>\nOkay, the user is asking for the result of 221 minus 320. Let me check the tools available. There's a calculator function that evaluates basic arithmetic expressions. The parameters require an expression string. The user provided the numbers directly, so I can use that. I need to format the expression as \"221-320\" and call the calculator with that. No other functions seem relevant here. Ju",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in London?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in London. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time with a timezone parameter. The parameters require a timezone string. London is in the UTC+1 timezone, so I should set the timezone to \"Europe/London\". The function's description mentions using IANA timez",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 2697 USD to CNY.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "2697",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 2697 USD to CNY. Let me check which tool to use. The available functions include currency_converter, which is designed for converting between currencies. The parameters needed are amount, from_currency, and to_currency. The user provided the amount as 2697, from_currency is USD, and to_currency is CNY. I should call the currency_converter function with these",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What is 521 / 776? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "521 / 776"
+      },
+      "gen": "<think>\nOkay, the user is asking for the division of 521 by 776. Let me check the tools available. There's a calculator function that can evaluate basic arithmetic expressions. The parameters require an expression string. The user provided the numbers directly, so I can use the calculator function with the expression \"521/776\". I need to make sure the expression is correctly formatted as a string.",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Tokyo. Let me check which tool I can use for that. The available tools include the datetime function, which gets the current date and time. The parameters require a timezone, so I need to make sure to specify the timezone correctly. Tokyo is in Japan, and the IANA timezone string for Japan is JST. So I should call the datetime function with ",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Galileo Galilei from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which should be the article title or topic. Since the user mentioned \"Galileo Galilei,\" I need to use that as the query. I'll call the wikipedia function with the query set to \"Galileo Galilei.\" That s",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Translate 'thank you' into Chinese.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "thank you",
+        "target_language": "Chinese"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'thank you' into Chinese. Let me check which tool I can use here. Oh, there's the translate function available. It requires the text and target language. The text is 'thank you', and the target is Chinese. I need to make sure both parameters are included. Let me structure the tool call with those details.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"argume",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 8:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "8:00 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 8:00 AM. Let me check the available tools. There's an alarm function that requires the time parameter. The time is given as 8:00 AM, so I need to convert that into a string format. The function expects a string, so I'll use \"8:00\" as the time. No other parameters are needed. I should call the alarm function with the time set to \"8:00\".\n</think>\n\n<to",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Isaac Newton from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which should be the article title or topic. Since the user mentioned Isaac Newton, I need to use the query parameter with \"Isaac Newton\" as the title. I'll call the wikipedia function with that query to g",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nOkay, the user wants a summary of Isaac Newton from Wikipedia. Let me check the available tools. There's a function called wikipedia that looks up a topic. The parameters require a query, which should be the article title or topic. Since the user mentioned Isaac Newton, I need to use the query parameter with \"Isaac Newton\" as the title. I'll call the wikipedia function with that query to g",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to Alice with subject 'Hello' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Alice",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Alice with the subject 'Hello' and the body that they are on track. Let me check the available tools. There's an email_sender function that requires to, subject, and body. The parameters are all required. So I need to call email_sender with to set to Alice, subject as 'Hello', and body as \"we are on track\". Let me make sure the parameters are correc",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    }
+  ]
+}

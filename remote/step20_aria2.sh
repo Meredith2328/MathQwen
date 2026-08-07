@@ -2,7 +2,7 @@
 set -e
 echo "=== step20 aria2 download $(date) ==="
 export DEBIAN_FRONTEND=noninteractive
-which aria2c >/dev/null 2>&1 || (echo '46hFD.WzVpEEQaEI' | sudo -S apt-get install -y aria2 > /tmp/apt_aria2.log 2>&1 && tail -2 /tmp/apt_aria2.log)
+which aria2c >/dev/null 2>&1 || (echo '${REMOTE_PASSWORD}' | sudo -S apt-get install -y aria2 > /tmp/apt_aria2.log 2>&1 && tail -2 /tmp/apt_aria2.log)
 which aria2c
 cd /mnt/data/wheels
 aria2c -x16 -s16 --max-tries=0 --retry-wait=5 --continue=true \

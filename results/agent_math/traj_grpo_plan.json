@@ -1,0 +1,103 @@
+{
+  "tag": "grpo_plan",
+  "trajectories": [
+    {
+      "kind": "planning",
+      "query": "Compute 25839 * 392, then add an 8% tax to the result (multiply by 1.08), then convert the taxed amount from EUR to CNY. Report the final amount in CNY. Work step by step with the tools.",
+      "expected": "86200888.44",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 1: use the calculator tool.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"25839 * 392\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "25839 * 392"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "10128888"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 2: use the calculator tool.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"10128888 * 1.08\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "10128888 * 1.08"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "10939199.040000001"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 3: use the currency_converter tool.\n</think>\n\n<tool_call>\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"10939199.04\", \"from_currency\": \"EUR\", \"to_currency\": \"CNY\"}}\n</tool_call>",
+          "tool": "currency_converter",
+          "args": {
+            "amount": "10939199.04",
+            "from_currency": "EUR",
+            "to_currency": "CNY"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "86200888.44 CNY"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\n\n</think>\n\nThe final result is 86200888.44.<|im_end|>"
+        }
+      ]
+    },
+    {
+      "kind": "planning",
+      "query": "A group of 3 people splits a bill of 1031 USD with a 5% service charge. Convert the total bill to EUR, then split it equally. How much does each person pay in EUR? Work step by step with the tools.",
+      "expected": "331.98",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 1: use the calculator tool.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"1031 * 1.05\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "1031 * 1.05"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "1082.55"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 2: use the currency_converter tool.\n</think>\n\n<tool_call>\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"1082.55\", \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+          "tool": "currency_converter",
+          "args": {
+            "amount": "1082.55",
+            "from_currency": "USD",
+            "to_currency": "EUR"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "995.95 EUR"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 3: use the calculator tool.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"995.95 / 3\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "995.95 / 3"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "331.98333333333335"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\n\n</think>\n\nThe final result is 331.98.<|im_end|>"
+        }
+      ]
+    }
+  ]
+}

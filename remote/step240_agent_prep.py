@@ -6,10 +6,13 @@
 import json
 import os
 import random
+import sys
 
 OUT = "/mnt/data/projects/chap11/agent/data"
 os.makedirs(OUT, exist_ok=True)
-rng = random.Random(42)
+SEED = int(os.environ.get("AGENT_SEED", "42"))
+OUT_NAME = os.environ.get("AGENT_OUT", "")
+rng = random.Random(SEED)
 
 TOOLS = {
     "calculator": ["expression"],
@@ -130,7 +133,8 @@ def write(rows, path):
 
 
 write(train, os.path.join(OUT, "train.jsonl"))
-write(test, os.path.join(OUT, "test.jsonl"))
+test_path = os.path.join(OUT, OUT_NAME if OUT_NAME else "test.jsonl")
+write(test, test_path)
 print("train:", len(train), "test:", len(test))
 for r in test[:3]:
     print("Q:", r["query"][:80], "->", r["answer"])

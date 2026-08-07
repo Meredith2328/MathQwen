@@ -1,0 +1,4709 @@
+{
+  "task": "calc",
+  "num_samples": 120,
+  "tool_call_rate": 1.0,
+  "final_answer_accuracy": 0.6583333333333333,
+  "solved_accuracy": 0.6583333333333333,
+  "step_accuracy": 0.9283333333333329,
+  "all_steps_rate": 0.6583333333333333,
+  "per_sample": [
+    {
+      "query": "Work step by step with the calculator: compute 401489 * 2852, 420247 * 6694, 778974 * 3735, 226228 * 1988 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "7317389200",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nStep 5: compute 1145046628 + 2813133418 + 2909467890 + 449741264.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "401489 * 2852"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "420247 * 6694"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "778974 * 3735"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "226228 * 1988"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 638736 * 5397, then add 98577, then multiply by 488, then add 628920, then multiply by 557. Use the calculator tool for each step and report the final answer.",
+      "expected": "937047077830944",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 937047077830944.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "638736 * 5397"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3447258192 + 98577"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3447356769 * 488"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1682310103272 + 628920"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1682310732192 * 557"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 561349 * 3030, 636485 * 3152, 407861 * 7660, 705390 * 5723 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "10868250420",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 12291578210.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "561349 * 3030"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "636485 * 3152"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "407861 * 7660"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "705390 * 5723"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3124215260 + 2006200720 + 3124215260 + 4036946970"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 871679 * 2439, then add 786369 to the result, then multiply by 570, then add 311116. Use the calculator tool for each step and report the final answer.",
+      "expected": "1212282837616",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1212282837616.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "871679 * 2439"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2126025081 + 786369"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2126811450 * 570"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1212282526500 + 311116"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 739581 * 4630, 781949 * 7334, 310964 * 9987, 844866 * 7009 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "18186337258",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 9027263262.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "739581 * 4630"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "781949 * 7334"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "310964 * 9987"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "844866 * 7009"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3105597468 + 5921665794"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 674650 * 5975, then add 652567, then multiply by 500, then add 501746, then multiply by 849. Use the calculator tool for each step and report the final answer.",
+      "expected": "1711451267548854",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1711451267548854.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "674650 * 5975"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4031033750 + 652567"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4031686317 * 500"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2015843158500 + 501746"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2015843660246 * 849"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 354022 * 6466, then add 242344, then multiply by 204, then add 547342, then multiply by 570. Use the calculator tool for each step and report the final answer.",
+      "expected": "266205766727820",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 467027660926.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "354022 * 6466"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2289106252 + 242344"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2289348596 * 204"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "467027113584 + 547342"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 714133 * 7495, then add 22455, then multiply by 957, then add 379783, then multiply by 177. Use the calculator tool for each step and report the final answer.",
+      "expected": "906646100005401",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 906646100005401.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "714133 * 7495"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5352426835 + 22455"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5352449290 * 957"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5122293970530 + 379783"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5122294350313 * 177"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 350128 * 6307, 683693 * 6332, 615277 * 5422, 398655 * 4541 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "11683725621",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 11683725621.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "350128 * 6307"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "683693 * 6332"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "615277 * 5422"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "398655 * 4541"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2208257296 + 4329144076 + 3336031894 + 1810292355"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 909635 * 1356, then add 176269 to the result, then multiply by 575, then add 80043. Use the calculator tool for each step and report the final answer.",
+      "expected": "709343844218",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 709343844218.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "909635 * 1356"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1233465060 + 176269"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1233641329 * 575"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "709343764175 + 80043"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 464899 * 8208, 789667 * 2016, 642109 * 7355 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "10130571359",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 10130571359.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endo",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "464899 * 8208"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "789667 * 2016"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "642109 * 7355"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3815890992 + 1591968672 + 4722711695"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 471314 * 2789, 646233 * 4689, 810577 * 3531, 536995 * 6521 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "10708573065",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 12256225706.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "471314 * 2789"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "646233 * 4689"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "810577 * 3531"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "536995 * 6521"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2862147387 + 3030186537 + 2862147387 + 3501744395"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: compute 247143 * 4317, 746233 * 5534, 961083 * 9483 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "14310519842",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 14310519842.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endo",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "247143 * 4317"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "746233 * 5534"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "961083 * 9483"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1066916331 + 4129653422 + 9113950089"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 997856 * 8786, then add 291734 to the result, then multiply by 814, then add 671303. Use the calculator tool for each step and report the final answer.",
+      "expected": "7136708675003",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 7136708675003.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "997856 * 8786"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "8767162816 + 291734"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "8767454550 * 814"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7136708003700 + 671303"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 837675 * 3085, 533097 * 2693, 104533 * 7724 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "4827270488",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 4827270488.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "837675 * 3085"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "533097 * 2693"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "104533 * 7724"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2584227375 + 1435630221 + 807412892"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 714292 * 2924, 622068 * 7512, 699742 * 3451 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "9176374266",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2414809642.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "714292 * 2924"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "622068 * 7512"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "699742 * 3451"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2414809642"
+          }
+        ]
+      ],
+      "step_accuracy": 0.75,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 921754 * 5576, then add 925156, then multiply by 647, then add 646835, then multiply by 124. Use the calculator tool for each step and report the final answer.",
+      "expected": "412422179612420",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 412422179612420.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "921754 * 5576"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5139700304 + 925156"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5140625460 * 647"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3325984672620 + 646835"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3325985319455 * 124"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 574253 * 8502, then add 312055, then multiply by 751, then add 379747, then multiply by 310. Use the calculator tool for each step and report the final answer.",
+      "expected": "1136720798832980",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1136720798832980.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "574253 * 8502"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4882299006 + 312055"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4882611061 * 751"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3666840906811 + 379747"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3666841286558 * 310"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 651678 * 7299, then add 689688, then multiply by 340, then add 17090, then multiply by 816. Use the calculator tool for each step and report the final answer.",
+      "expected": "1319861832975840",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1319861832975840.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "651678 * 7299"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4756597722 + 689688"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4757287410 * 340"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1617477719400 + 17090"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1617477736490 * 816"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 623815 * 7236, 565600 * 5915, 293159 * 9796 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "10731234904",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 10731234904.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endo",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "623815 * 7236"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "565600 * 5915"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "293159 * 9796"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4513925340 + 3345524000 + 2871785564"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 252033 * 8137, then add 613385, then multiply by 397, then add 619833, then multiply by 248. Use the calculator tool for each step and report the final answer.",
+      "expected": "201973373599720",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 814408764515.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "252033 * 8137"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2050792521 + 613385"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2051405906 * 397"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "814408144682 + 619833"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 446115 * 6306, then add 894358 to the result, then multiply by 633, then add 888867. Use the calculator tool for each step and report the final answer.",
+      "expected": "1781323370751",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1781323370751.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "446115 * 6306"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2813201190 + 894358"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2814095548 * 633"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1781322481884 + 888867"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 441645 * 4347, then add 457162 to the result, then multiply by 923, then add 964805. Use the calculator tool for each step and report the final answer.",
+      "expected": "1772426767576",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1772426767576.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "441645 * 4347"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1919830815 + 457162"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1920287977 * 923"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1772425802771 + 964805"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 126817 * 1777, 369010 * 9148, 414382 * 9789, 911054 * 6118 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "13231271059",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 9630213770.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "126817 * 1777"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "369010 * 9148"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "414382 * 9789"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "911054 * 6118"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4056385398 + 5573828372"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 558395 * 9477, then add 875784, then multiply by 540, then add 772435, then multiply by 712. Use the calculator tool for each step and report the final answer.",
+      "expected": "2034970603285240",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2858104779895.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "558395 * 9477"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5291909415 + 875784"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5292785199 * 540"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2858104007460 + 772435"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 586799 * 6860, then add 52689, then multiply by 619, then add 719074, then multiply by 370. Use the calculator tool for each step and report the final answer.",
+      "expected": "921959117713250",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 921959117713250.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "586799 * 6860"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4025441140 + 52689"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4025493829 * 619"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2491780680151 + 719074"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2491781399225 * 370"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 110883 * 2118, then add 560762, then multiply by 245, then add 113773, then multiply by 430. Use the calculator tool for each step and report the final answer.",
+      "expected": "24800593136990",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 57675797993.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endo",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "110883 * 2118"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "234850194 + 560762"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "235410956 * 245"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "57675684220 + 113773"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 520367 * 3526, then add 932573, then multiply by 203, then add 451686, then multiply by 509. Use the calculator tool for each step and report the final answer.",
+      "expected": "189682420396279",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 189682420396279.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "520367 * 3526"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1834814042 + 932573"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1835746615 * 203"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "372656562845 + 451686"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "372657014531 * 509"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 904601 * 6624, then add 735172, then multiply by 553, then add 792727, then multiply by 846. Use the calculator tool for each step and report the final answer.",
+      "expected": "2803665942799290",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 3314025937115.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "904601 * 6624"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5992077024 + 735172"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5992812196 * 553"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3314025144388 + 792727"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 480336 * 6211, then add 394468 to the result, then multiply by 87, then add 876154. Use the calculator tool for each step and report the final answer.",
+      "expected": "259588114822",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 259588114822.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "480336 * 6211"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2983366896 + 394468"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2983761364 * 87"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "259587238668 + 876154"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 284115 * 2810, then add 697788, then multiply by 926, then add 319246, then multiply by 717. Use the calculator tool for each step and report the final answer.",
+      "expected": "530530346196978",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 739930747834.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "284115 * 2810"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "798363150 + 697788"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "799060938 * 926"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "739930428588 + 319246"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 633599 * 7895, then add 671757, then multiply by 171, then add 559513, then multiply by 307. Use the calculator tool for each step and report the final answer.",
+      "expected": "262639295717905",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 262639295717905.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "633599 * 7895"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5002264105 + 671757"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5002935862 * 171"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "855502032402 + 559513"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "855502591915 * 307"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 317888 * 9272, 297245 * 7754, 291270 * 1985, 760705 * 2746 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "7919362146",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2667066880.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "317888 * 9272"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "297245 * 7754"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "291270 * 1985"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "760705 * 2746"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "578170950 + 2088895930"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 761985 * 1693, then add 735341, then multiply by 432, then add 21255, then multiply by 817. Use the calculator tool for each step and report the final answer.",
+      "expected": "455571642850359",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 557615229927.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "761985 * 1693"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1290040605 + 735341"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1290775946 * 432"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "557615208672 + 21255"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 845157 * 1064, then add 971577 to the result, then multiply by 322, then add 426878. Use the calculator tool for each step and report the final answer.",
+      "expected": "289870824128",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 289870824128.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "845157 * 1064"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "899247048 + 971577"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "900218625 * 322"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "289870397250 + 426878"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 714675 * 1252, 800560 * 1483, 306202 * 3870, 622045 * 5358 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "6599922430",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 6599922430.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "714675 * 1252"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "800560 * 1483"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "306202 * 3870"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "622045 * 5358"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "894773100 + 1187230480 + 1185001740 + 3332917110"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 657306 * 9426, 250698 * 4252, 531070 * 2990, 252414 * 3568 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "9750246704",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2488512452.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "657306 * 9426"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "250698 * 4252"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "531070 * 2990"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "252414 * 3568"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1587899300 + 900613152"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 634236 * 2747, then add 40444, then multiply by 113, then add 89828, then multiply by 185. Use the calculator tool for each step and report the final answer.",
+      "expected": "36422520834260",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 36422520834260.<|im_end|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "634236 * 2747"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1742246292 + 40444"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1742286736 * 113"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "196878401168 + 89828"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "196878490996 * 185"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 614249 * 8659, 742781 * 8055, 945781 * 2017, 781679 * 1204 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "14150664839",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 14150664839.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "614249 * 8659"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "742781 * 8055"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "945781 * 2017"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "781679 * 1204"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5318782091 + 5983100955 + 1907640277 + 941141516"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 706960 * 6289, 250918 * 4903, 471033 * 5512 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "8272656290",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2596333896.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "706960 * 6289"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "250918 * 4903"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "471033 * 5512"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2596333896"
+          }
+        ]
+      ],
+      "step_accuracy": 0.75,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 379560 * 2629, then add 911070 to the result, then multiply by 936, then add 620542. Use the calculator tool for each step and report the final answer.",
+      "expected": "934853374702",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 934853374702.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "379560 * 2629"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "997863240 + 911070"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "998774310 * 936"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "934852754160 + 620542"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 300962 * 8370, then add 664314 to the result, then multiply by 405, then add 30497. Use the calculator tool for each step and report the final answer.",
+      "expected": "1020485113367",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1020485113367.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "300962 * 8370"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2519051940 + 664314"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2519716254 * 405"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1020485082870 + 30497"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 515228 * 1719, then add 470997 to the result, then multiply by 66, then add 660303. Use the calculator tool for each step and report the final answer.",
+      "expected": "58486423617",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 58486423617.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endo",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "515228 * 1719"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "885676932 + 470997"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "886147929 * 66"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "58485763314 + 660303"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 333727 * 1720, then add 177145 to the result, then multiply by 964, then add 625511. Use the calculator tool for each step and report the final answer.",
+      "expected": "553517457451",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 553517457451.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "333727 * 1720"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "574010440 + 177145"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "574187585 * 964"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "553516831940 + 625511"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 430084 * 1100, 955531 * 8461, 418427 * 7854, 731822 * 5128 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "15596949065",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 18410182323.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "430084 * 1100"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "955531 * 8461"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "418427 * 7854"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "731822 * 5128"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3286325658 + 8084747791 + 3286325658 + 3752783216"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: compute 619623 * 2106, 354728 * 7386, 807694 * 4627, 533580 * 6065 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "10898309884",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nNow compute the total of the four products: 1304926038 + 2620021008 + 3737200138 + 3236162700.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "619623 * 2106"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "354728 * 7386"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "807694 * 4627"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "533580 * 6065"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 846349 * 8936, then add 33515, then multiply by 822, then add 920386, then multiply by 260. Use the calculator tool for each step and report the final answer.",
+      "expected": "1616366347316240",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1616366347316240.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "846349 * 8936"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7562974664 + 33515"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7563008179 * 822"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "6216792723138 + 920386"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "6216793643524 * 260"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 278178 * 6871, then add 407420 to the result, then multiply by 202, then add 18002. Use the calculator tool for each step and report the final answer.",
+      "expected": "386177246518",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 386177246518.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "278178 * 6871"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1911361038 + 407420"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1911768458 * 202"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "386177228516 + 18002"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 404821 * 7488, 688811 * 6946, 220467 * 6488, 659677 * 7317 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "14073027359",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 14073027359.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "404821 * 7488"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "688811 * 6946"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "220467 * 6488"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "659677 * 7317"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3031299648 + 4784481206 + 1430389896 + 4826856609"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 782918 * 2072, then add 139278, then multiply by 443, then add 875940, then multiply by 945. Use the calculator tool for each step and report the final answer.",
+      "expected": "679171383407790",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 679171383407790.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "782918 * 2072"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1622206096 + 139278"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1622345374 * 443"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "718699000682 + 875940"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "718699876622 * 945"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 356834 * 7346, then add 210483, then multiply by 489, then add 307362, then multiply by 363. Use the calculator tool for each step and report the final answer.",
+      "expected": "465337028006235",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 465337028006235.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "356834 * 7346"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2621302564 + 210483"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2621513047 * 489"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1281919879983 + 307362"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1281920187345 * 363"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 136611 * 5573, then add 706542 to the result, then multiply by 36, then add 368005. Use the calculator tool for each step and report the final answer.",
+      "expected": "27433795225",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 27433795225.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endo",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "136611 * 5573"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "761333103 + 706542"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "762039645 * 36"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "27433427220 + 368005"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 353545 * 3127, 197130 * 4216, 382767 * 9927, 975569 * 3093 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "8753798221",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 6817162926.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "353545 * 3127"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "197130 * 4216"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "382767 * 9927"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "975569 * 3093"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3799728009 + 3017434917"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 589740 * 4935, then add 176956, then multiply by 387, then add 380062, then multiply by 232. Use the calculator tool for each step and report the final answer.",
+      "expected": "261320357741488",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 261320357741488.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "589740 * 4935"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2910366900 + 176956"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2910543856 * 387"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1126380472272 + 380062"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1126380852334 * 232"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 495201 * 4408, 411693 * 8798, 629352 * 4349 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "8541972870",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 8541972870.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "495201 * 4408"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "411693 * 8798"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "629352 * 4349"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2182846008 + 3622075014 + 2737051848"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 574682 * 3145, then add 997850 to the result, then multiply by 734, then add 283426. Use the calculator tool for each step and report the final answer.",
+      "expected": "1327345874586",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1327345874586.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "574682 * 3145"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1807374890 + 997850"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1808372740 * 734"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1327345591160 + 283426"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 561737 * 7029, then add 570632, then multiply by 263, then add 433782, then multiply by 633. Use the calculator tool for each step and report the final answer.",
+      "expected": "657429175996401",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 657429175996401.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "561737 * 7029"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3948449373 + 570632"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3949020005 * 263"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1038592261315 + 433782"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1038592695097 * 633"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 231613 * 3011, then add 720782, then multiply by 536, then add 105912, then multiply by 566. Use the calculator tool for each step and report the final answer.",
+      "expected": "211789128450592",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 211789128450592.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "231613 * 3011"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "697386743 + 720782"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "698107525 * 536"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "374185633400 + 105912"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "374185739312 * 566"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 871687 * 7304, 130111 * 3376, 425885 * 1245, 508876 * 2409 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "8562165693",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final total is 1225882284.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "871687 * 7304"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "130111 * 3376"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "425885 * 1245"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "508876 * 2409"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: compute 913839 * 4793, 436631 * 4085, 794942 * 2785 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "8377581432",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2213913470.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "913839 * 4793"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "436631 * 4085"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "794942 * 2785"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2213913470"
+          }
+        ]
+      ],
+      "step_accuracy": 0.75,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 479041 * 9197, then add 805296 to the result, then multiply by 315, then add 212190. Use the calculator tool for each step and report the final answer.",
+      "expected": "1388062004685",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1388062004685.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "479041 * 9197"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4405740077 + 805296"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4406545373 * 315"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1388061792495 + 212190"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 426392 * 2440, then add 247423 to the result, then multiply by 306, then add 142259. Use the calculator tool for each step and report the final answer.",
+      "expected": "318437176577",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 318437176577.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "426392 * 2440"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1040396480 + 247423"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1040643903 * 306"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "318437034318 + 142259"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 518353 * 5626, 473186 * 7608, 985379 * 8609, 912643 * 3165 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "17887895972",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nStep 5: compute 2888515095 + 3599999088 + 8483127811 + 2888515095.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "518353 * 5626"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "473186 * 7608"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "985379 * 8609"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "912643 * 3165"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: compute 284961 * 1484, 484388 * 6757, 532611 * 1413, 791078 * 8578 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "11234338267",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 11234338267.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "284961 * 1484"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "484388 * 6757"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "532611 * 1413"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "791078 * 8578"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "422882124 + 3273009716 + 752579343 + 6785867084"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 987844 * 7562, then add 379217 to the result, then multiply by 938, then add 669373. Use the calculator tool for each step and report the final answer.",
+      "expected": "7007287970583",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 7007287970583.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "987844 * 7562"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7470076328 + 379217"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7470455545 * 938"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7007287301210 + 669373"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 405635 * 2887, then add 294046 to the result, then multiply by 945, then add 648495. Use the calculator tool for each step and report the final answer.",
+      "expected": "1106938013490",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1106938013490.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "405635 * 2887"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1171068245 + 294046"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1171362291 * 945"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1106937364995 + 648495"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 847201 * 1662, 524319 * 1655, 738089 * 3654 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "4972773213",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2696977206.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "847201 * 1662"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "524319 * 1655"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "738089 * 3654"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2696977206"
+          }
+        ]
+      ],
+      "step_accuracy": 0.75,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 893729 * 5965, then add 173776, then multiply by 400, then add 784188, then multiply by 51. Use the calculator tool for each step and report the final answer.",
+      "expected": "108757892117988",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 108757892117988.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "893729 * 5965"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5331093485 + 173776"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5331267261 * 400"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2132506904400 + 784188"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2132507688588 * 51"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 760032 * 3943, then add 601973, then multiply by 870, then add 248713, then multiply by 594. Use the calculator tool for each step and report the final answer.",
+      "expected": "1549000730975742",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2607745338343.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "760032 * 3943"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2996806176 + 601973"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2997408149 * 870"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2607745089630 + 248713"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 646076 * 5173, then add 980659, then multiply by 456, then add 712686, then multiply by 711. Use the calculator tool for each step and report the final answer.",
+      "expected": "1083897328658058",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1083897328658058.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "646076 * 5173"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3342151148 + 980659"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3343131807 * 456"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1524468103992 + 712686"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1524468816678 * 711"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 101018 * 2832, then add 884800, then multiply by 793, then add 824191, then multiply by 682. Use the calculator tool for each step and report the final answer.",
+      "expected": "155200196521238",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 155200196521238.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "101018 * 2832"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "286082976 + 884800"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "286967776 * 793"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "227565446368 + 824191"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "227566270559 * 682"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 145046 * 1775, then add 266331 to the result, then multiply by 708, then add 126588. Use the calculator tool for each step and report the final answer.",
+      "expected": "182467997136",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 182467997136.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "145046 * 1775"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "257456650 + 266331"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "257722981 * 708"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "182467870548 + 126588"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 434025 * 4442, then add 824869 to the result, then multiply by 947, then add 372454. Use the calculator tool for each step and report the final answer.",
+      "expected": "1826539803747",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1826539803747.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "434025 * 4442"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1927939050 + 824869"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1928763919 * 947"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1826539431293 + 372454"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 190321 * 7835, 828421 * 7449, 883875 * 4617 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "11742923939",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 4080850875.<|im_end|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "190321 * 7835"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "828421 * 7449"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "883875 * 4617"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4080850875"
+          }
+        ]
+      ],
+      "step_accuracy": 0.75,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 194302 * 6718, then add 454570 to the result, then multiply by 464, then add 985394. Use the calculator tool for each step and report the final answer.",
+      "expected": "605880773778",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 605880773778.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "194302 * 6718"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1305320836 + 454570"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1305775406 * 464"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "605879788384 + 985394"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 627512 * 8418, then add 543366, then multiply by 66, then add 719453, then multiply by 726. Use the calculator tool for each step and report the final answer.",
+      "expected": "253137845750790",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 348674718665.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "627512 * 8418"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5282396016 + 543366"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5282939382 * 66"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "348673999212 + 719453"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 805818 * 9386, then add 897686 to the result, then multiply by 961, then add 826055. Use the calculator tool for each step and report the final answer.",
+      "expected": "7269298348129",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 7269298348129.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "805818 * 9386"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7563407748 + 897686"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7564305434 * 961"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7269297522074 + 826055"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 898933 * 4101, then add 55813 to the result, then multiply by 986, then add 746876. Use the calculator tool for each step and report the final answer.",
+      "expected": "3634968672232",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 3634968672232.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "898933 * 4101"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3686524233 + 55813"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3686580046 * 986"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3634967925356 + 746876"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 686286 * 5279, 283008 * 9952, 271647 * 4866, 670353 * 5264 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "11289971904",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nStep 5: compute 3528738192.<|im_end|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "686286 * 5279"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "283008 * 9952"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "271647 * 4866"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "670353 * 5264"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 162267 * 3753, then add 385207 to the result, then multiply by 366, then add 441633. Use the calculator tool for each step and report the final answer.",
+      "expected": "223031054061",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 223031054061.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "162267 * 3753"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "608988051 + 385207"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "609373258 * 366"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "223030612428 + 441633"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 767424 * 6088, then add 153854 to the result, then multiply by 150, then add 729566. Use the calculator tool for each step and report the final answer.",
+      "expected": "700835404466",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 700835404466.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "767424 * 6088"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4672077312 + 153854"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4672231166 * 150"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "700834674900 + 729566"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 802896 * 8909, 349427 * 4960, 106165 * 9444 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "9888780644",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 9888780644.<|im_end|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "802896 * 8909"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "349427 * 4960"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "106165 * 9444"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7153000464 + 1733157920 + 1002622260"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 239567 * 6758, 831958 * 5904, 239879 * 3324 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "7328231614",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 797357796.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "239567 * 6758"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "831958 * 5904"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "239879 * 3324"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "797357796"
+          }
+        ]
+      ],
+      "step_accuracy": 0.75,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 352466 * 6465, then add 669975, then multiply by 845, then add 133701, then multiply by 572. Use the calculator tool for each step and report the final answer.",
+      "expected": "1101707226978072",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1926061585626.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "352466 * 6465"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2278692690 + 669975"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2279362665 * 845"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1926061451925 + 133701"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 277430 * 3536, then add 637764, then multiply by 483, then add 890264, then multiply by 795. Use the calculator tool for each step and report the final answer.",
+      "expected": "376931997002220",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 474128298116.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "277430 * 3536"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "980992480 + 637764"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "981630244 * 483"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "474127407852 + 890264"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 316347 * 2875, then add 733654, then multiply by 307, then add 22972, then multiply by 380. Use the calculator tool for each step and report the final answer.",
+      "expected": "106187589737500",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 279441025625.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "316347 * 2875"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "909497625 + 733654"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "910231279 * 307"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "279441002653 + 22972"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 145504 * 1988, then add 949326, then multiply by 298, then add 328666, then multiply by 212. Use the calculator tool for each step and report the final answer.",
+      "expected": "18334457376120",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 18334457376120.<|im_end|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "145504 * 1988"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "289261952 + 949326"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "290211278 * 298"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "86482960844 + 328666"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "86483289510 * 212"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 423922 * 8340, then add 128476 to the result, then multiply by 176, then add 350232. Use the calculator tool for each step and report the final answer.",
+      "expected": "622272630488",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 622272630488.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "423922 * 8340"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3535509480 + 128476"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3535637956 * 176"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "622272280256 + 350232"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 696834 * 6946, then add 313568, then multiply by 183, then add 594614, then multiply by 84. Use the calculator tool for each step and report the final answer.",
+      "expected": "74408562309480",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 74408562309480.<|im_end|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "696834 * 6946"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4840208964 + 313568"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4840522532 * 183"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "885815623356 + 594614"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "885816217970 * 84"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 591270 * 8954, then add 98050 to the result, then multiply by 776, then add 761977. Use the calculator tool for each step and report the final answer.",
+      "expected": "4108400554857",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 4108400554857.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "591270 * 8954"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5294231580 + 98050"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "5294329630 * 776"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4108399792880 + 761977"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 874895 * 5332, then add 124087, then multiply by 671, then add 522623, then multiply by 990. Use the calculator tool for each step and report the final answer.",
+      "expected": "3098956032750600",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 3130258618940.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "874895 * 5332"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4664940140 + 124087"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4665064227 * 671"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3130258096317 + 522623"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 299028 * 9897, then add 347445, then multiply by 19, then add 386748, then multiply by 952. Use the calculator tool for each step and report the final answer.",
+      "expected": "53537729107464",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 53537729107464.<|im_end|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "299028 * 9897"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2959480116 + 347445"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2959827561 * 19"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "56236723659 + 386748"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "56237110407 * 952"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 399864 * 5119, then add 694796 to the result, then multiply by 262, then add 91940. Use the calculator tool for each step and report the final answer.",
+      "expected": "536470928284",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 536470928284.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "399864 * 5119"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2046903816 + 694796"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2047598612 * 262"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "536470836344 + 91940"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 129012 * 1414, then add 822057 to the result, then multiply by 415, then add 890362. Use the calculator tool for each step and report the final answer.",
+      "expected": "76047575737",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 76047575737.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "129012 * 1414"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "182422968 + 822057"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "183245025 * 415"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "76046685375 + 890362"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 485758 * 4043, then add 679097 to the result, then multiply by 549, then add 896806. Use the calculator tool for each step and report the final answer.",
+      "expected": "1078565578165",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1078565578165.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "485758 * 4043"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1963919594 + 679097"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1964598691 * 549"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1078564681359 + 896806"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 815213 * 3760, 207140 * 6084, 878382 * 6352, 497804 * 4023 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "11907588596",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nStep 5: compute 3065200880 + 1260239760 + 5579482464 + 2002665492.<|im_end|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "815213 * 3760"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "207140 * 6084"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "878382 * 6352"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "497804 * 4023"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: compute 473551 * 6245, 341409 * 7037, 242965 * 7050 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "7072724378",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 7072724378.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "473551 * 6245"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "341409 * 7037"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "242965 * 7050"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2957325995 + 2402495133 + 1712903250"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 365866 * 4921, 160525 * 1675, 212445 * 7606, 153002 * 4546 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "4380709723",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 4380709723.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "365866 * 4921"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "160525 * 1675"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "212445 * 7606"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "153002 * 4546"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1800426586 + 268879375 + 1615856670 + 695547092"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 623795 * 3580, then add 324124, then multiply by 628, then add 619344, then multiply by 652. Use the calculator tool for each step and report the final answer.",
+      "expected": "914524566090432",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 914524566090432.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "623795 * 3580"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2233186100 + 324124"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2233510224 * 628"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1402644420672 + 619344"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1402645040016 * 652"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 821403 * 4727, then add 181586 to the result, then multiply by 152, then add 474716. Use the calculator tool for each step and report the final answer.",
+      "expected": "590209416900",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 590209416900.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "821403 * 4727"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3882771981 + 181586"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3882953567 * 152"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "590208942184 + 474716"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 520883 * 2469, 141883 * 8200, 602688 * 4126 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "4936191415",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2486690688.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "520883 * 2469"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "141883 * 8200"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "602688 * 4126"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2486690688"
+          }
+        ]
+      ],
+      "step_accuracy": 0.75,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 490583 * 1045, then add 43576 to the result, then multiply by 872, then add 650407. Use the calculator tool for each step and report the final answer.",
+      "expected": "447077501599",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 447077501599.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "490583 * 1045"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "512659235 + 43576"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "512702811 * 872"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "447076851192 + 650407"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 925144 * 9376, 546110 * 3345, 397016 * 2179, 793764 * 1906 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "12878900142",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 12878900142.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "925144 * 9376"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "546110 * 3345"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "397016 * 2179"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "793764 * 1906"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "8674150144 + 1826737950 + 865097864 + 1512914184"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 541668 * 6548, then add 75764, then multiply by 460, then add 19225, then multiply by 693. Use the calculator tool for each step and report the final answer.",
+      "expected": "1130686478532765",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1130686478532765.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "541668 * 6548"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3546842064 + 75764"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3546917828 * 460"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1631582200880 + 19225"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1631582220105 * 693"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 284844 * 3694, 497224 * 5845, 104397 * 8260, 943226 * 6703 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "11143251114",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 6322443878.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "284844 * 3694"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "497224 * 5845"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "104397 * 8260"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "943226 * 6703"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "6322443878"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 591612 * 2393, then add 579084, then multiply by 342, then add 551883, then multiply by 482. Use the calculator tool for each step and report the final answer.",
+      "expected": "233469911178006",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 484377409083.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "591612 * 2393"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1415727516 + 579084"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1416306600 * 342"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "484376857200 + 551883"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 660668 * 3529, then add 430863, then multiply by 995, then add 648661, then multiply by 645. Use the calculator tool for each step and report the final answer.",
+      "expected": "1496573661403470",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2320269242486.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "660668 * 3529"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2331497372 + 430863"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2331928235 * 995"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2320268593825 + 648661"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 949026 * 1983, then add 767877 to the result, then multiply by 703, then add 357646. Use the calculator tool for each step and report the final answer.",
+      "expected": "1323528921451",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1323528921451.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "949026 * 1983"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1881918558 + 767877"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1882686435 * 703"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1323528563805 + 357646"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 411467 * 7899, 486545 * 8876, 788387 * 3242 separately with the calculator, then compute the total of the three products. Use the calculator tool for each step and report the final answer.",
+      "expected": "10124701907",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2555950654.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "411467 * 7899"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "486545 * 8876"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "788387 * 3242"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2555950654"
+          }
+        ]
+      ],
+      "step_accuracy": 0.75,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 460090 * 9690, then add 938098 to the result, then multiply by 659, then add 39194. Use the calculator tool for each step and report the final answer.",
+      "expected": "2938619559676",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 2938619559676.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "460090 * 9690"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4458272100 + 938098"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4459210198 * 659"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2938619520482 + 39194"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 333290 * 8329, 824942 * 2396, 254054 * 7095, 681830 * 7821 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "11887639002",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nStep 5: compute 5332592430.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "333290 * 8329"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "824942 * 2396"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "254054 * 7095"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "681830 * 7821"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 351908 * 8231, then add 425595, then multiply by 278, then add 129803, then multiply by 243. Use the calculator tool for each step and report the final answer.",
+      "expected": "195702641633151",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 195702641633151.<|im_end|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "351908 * 8231"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2896554748 + 425595"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2896980343 * 278"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "805360535354 + 129803"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "805360665157 * 243"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 312672 * 9980, then add 796270 to the result, then multiply by 125, then add 242007. Use the calculator tool for each step and report the final answer.",
+      "expected": "390158095757",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 390158095757.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "312672 * 9980"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3120466560 + 796270"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "3121262830 * 125"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "390157853750 + 242007"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: compute 365803 * 2555, 296650 * 9696, 802796 * 5121, 843543 * 9016 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "15527447069",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 18703938720.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "365803 * 2555"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "296650 * 9696"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "802796 * 5121"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "843543 * 9016"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "4111118316 + 2876318400 + 4111118316 + 7605383688"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 580410 * 4711, then add 577517 to the result, then multiply by 597, then add 740567. Use the calculator tool for each step and report the final answer.",
+      "expected": "1632729489686",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1632729489686.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "580410 * 4711"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2734311510 + 577517"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2734889027 * 597"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1632728749119 + 740567"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 638112 * 2314, then add 902901 to the result, then multiply by 428, then add 722500. Use the calculator tool for each step and report the final answer.",
+      "expected": "632368184032",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 632368184032.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "638112 * 2314"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1476591168 + 902901"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1477494069 * 428"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "632367461532 + 722500"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 560877 * 3200, then add 915421 to the result, then multiply by 526, then add 587306. Use the calculator tool for each step and report the final answer.",
+      "expected": "944550265152",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 944550265152.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "560877 * 3200"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1794806400 + 915421"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1795721821 * 526"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "944549677846 + 587306"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 979281 * 2877, then add 667032, then multiply by 994, then add 766651, then multiply by 538. Use the calculator tool for each step and report the final answer.",
+      "expected": "1507019176042306",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1507019176042306.<|im_end|>",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "979281 * 2877"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2817391437 + 667032"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2818058469 * 994"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2801150118186 + 766651"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2801150884837 * 538"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 970539 * 7421, then add 580739 to the result, then multiply by 186, then add 210954. Use the calculator tool for each step and report the final answer.",
+      "expected": "1339749033342",
+      "tool_called": true,
+      "expr_ok": true,
+      "final_ok": true,
+      "solved": true,
+      "gen": "<think>\n\n</think>\n\nThe final result is 1339749033342.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "970539 * 7421"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7202369919 + 580739"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "7202950658 * 186"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "1339748822388 + 210954"
+          }
+        ]
+      ],
+      "step_accuracy": 1.0,
+      "all_steps_ok": true
+    },
+    {
+      "query": "Work step by step with the calculator: first compute 912625 * 2525, then add 153447, then multiply by 393, then add 823866, then multiply by 644. Use the calculator tool for each step and report the final answer.",
+      "expected": "583259035190328",
+      "tool_called": true,
+      "expr_ok": false,
+      "final_ok": false,
+      "solved": false,
+      "gen": "<think>\n\n</think>\n\nThe final result is 905681731662.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|end",
+      "calls": [
+        [
+          "calculator",
+          {
+            "expression": "912625 * 2525"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2304378125 + 153447"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "2304531572 * 393"
+          }
+        ],
+        [
+          "calculator",
+          {
+            "expression": "905680907796 + 823866"
+          }
+        ]
+      ],
+      "step_accuracy": 0.8,
+      "all_steps_ok": false
+    }
+  ]
+}

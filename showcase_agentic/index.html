@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathQwen · Agent 能力摸高：多轮工具调用展示</title>
+<style>
+  :root { --green:#1a7f37; --green-bg:#eef6ef; --blue:#2e86de; --red:#b03a2e; --orange:#e67e22; --purple:#6c5ce7; }
+  * { box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; margin:0; background:#f2f5f9; color:#222; }
+  .wrap { max-width:1180px; margin:0 auto; padding:28px 22px 80px; }
+  h1 { font-size:26px; border-bottom:3px solid var(--green); padding-bottom:10px; margin-bottom:6px; }
+  .sub { color:#666; font-size:14px; margin-bottom:22px; }
+  h2 { font-size:20px; margin:48px 0 12px; color:#173f25; display:flex; align-items:center; gap:8px; }
+  h2::before { content:""; width:9px; height:21px; background:var(--green); border-radius:3px; display:inline-block; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.08); padding:18px; margin:12px 0; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin:22px 0; }
+  .kpi { background:var(--green-bg); border-radius:12px; padding:15px 10px; text-align:center; border:1px solid #d8ead9; }
+  .kpi .num { font-size:24px; font-weight:bold; color:var(--green); line-height:1.2; }
+  .kpi .lab { font-size:12px; color:#444; margin-top:6px; }
+  .kpi.alt { background:#eef3fb; border-color:#d4e2f5; } .kpi.alt .num { color:var(--blue); }
+  .kpi.warn { background:#fdf3e7; border-color:#f2ddc0; } .kpi.warn .num { color:var(--orange); }
+  table { border-collapse:collapse; width:100%; font-size:13px; margin-top:10px; }
+  img { max-width:100%; height:auto; border-radius:8px; display:block; margin:0 auto; }
+  th, td { border:1px solid #dde3e9; padding:8px 10px; text-align:left; }
+  th { background:var(--green-bg); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:900px) { .grid2 { grid-template-columns:1fr; } }
+  .traj-card { background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.08); padding:14px; }
+  .traj-head { display:flex; gap:10px; align-items:center; margin-bottom:10px; }
+  .traj-body { display:flex; flex-direction:column; gap:8px; }
+  .step { border-radius:8px; padding:8px 10px; font-size:12.5px; }
+  .step pre { margin:4px 0 0; white-space:pre-wrap; word-break:break-word; font-family:"Consolas","Microsoft YaHei",monospace; }
+  .step.user { background:#eef3fb; } .step.asst { background:#f6f3ee; }
+  .step.tool { background:#eef6ef; }
+  .slab { font-weight:bold; font-size:11.5px; color:#555; }
+  .tname { display:inline-block; background:var(--purple); color:#fff; border-radius:12px; padding:0 8px; font-size:11px; }
+  .tag { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:bold; background:var(--green-bg); color:var(--green); }
+  .note { color:#555; font-size:13.5px; margin:10px 2px; line-height:1.75; }
+  code { background:#f0f0f0; padding:1px 5px; border-radius:4px; }
+  .footer { margin-top:40px; color:#777; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MathQwen · Agent 能力摸高：多轮工具调用智能体</h1>
+  <div class="sub">任务：Easy → Multi-step → Hard → Multi-tool 工具调用 · 模型：Qwen3-0.6B（小参数）·
+  方法：SFT 预热 + 带过程奖励的 GRPO · 硬件：双卡 RTX 5090（sm_120）· 起点：hello-agents 第 11 章案例</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="num">0% → 98.3%</div><div class="lab">Hard 4–5 步任务（最终答案）</div></div>
+    <div class="kpi alt"><div class="num">5.8% → 100%</div><div class="lab">Multi-step 2–3 步任务</div></div>
+    <div class="kpi"><div class="num">59% → 100%</div><div class="lab">Easy 单步工具调用</div></div>
+    <div class="kpi warn"><div class="num">0% → 98.3%</div><div class="lab">Long-chain 6–8 步链</div></div>
+    <div class="kpi"><div class="num">2% → 99%</div><div class="lab">Multi-tool 跨工具两步</div></div>
+    <div class="kpi alt"><div class="num">4.2% → 97.5%</div><div class="lab">Planning 目标导向规划</div></div>
+  </div>
+
+  <h2>一、总体结果</h2>
+  <div class="card">
+  <table>
+    <tr><th>模型</th><th>Easy</th><th>Multi-step</th><th>Hard</th><th>Long-chain</th><th>Multi-tool</th><th>Planning</th><th>12-工具迁移</th></tr>
+    <tr><td>基座 Qwen3-0.6B</td><td>59.0%</td><td>5.8%</td><td>0.0%</td><td>0.0%</td><td>2.0%</td><td>4.2%</td><td>36.7%</td></tr><tr><td>GRPO v1（冷启动·稀疏奖励）</td><td>55.0%</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Easy+Multi）</td><td>100.0%</td><td>100.0%</td><td>65.8%</td><td>–</td><td>–</td><td>–</td><td>38.0%</td></tr><tr><td>SFT→GRPO（过程奖励·Multi）</td><td>100.0%</td><td>100.0%</td><td>65.8%</td><td>–</td><td>–</td><td>–</td><td>38.0%</td></tr><tr><td>SFT 预热（Hard）</td><td>–</td><td>–</td><td>98.3%</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT→GRPO（过程奖励·Hard）</td><td>–</td><td>–</td><td>98.3%</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Multi-tool）</td><td>–</td><td>–</td><td>–</td><td>–</td><td>99.0%</td><td>–</td><td>–</td></tr><tr><td>SFT→GRPO（过程奖励·Multi-tool）</td><td>–</td><td>–</td><td>–</td><td>–</td><td>99.0%</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Long-chain）</td><td>–</td><td>–</td><td>–</td><td>98.3%</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT→GRPO（过程奖励·Long-chain）</td><td>–</td><td>–</td><td>–</td><td>98.3%</td><td>–</td><td>–</td><td>–</td></tr><tr><td>SFT 预热（Planning）</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>97.5%</td><td>–</td></tr><tr><td>SFT→GRPO（过程奖励·Planning）</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>97.5%</td><td>–</td></tr>
+  </table>
+  <div class="note">注：全部指标为最终答案正确率（greedy 解码）；
+  12-工具迁移为“工具名+参数全对”率。所有测试集数字与训练不重叠。</div>
+  </div>
+
+  <h2>二、关键发现</h2>
+  <div class="card">
+    <div class="note">
+    1. <b>格式不是瓶颈，循环才是</b>：基座模型在 Easy 上已有 78% 的工具调用率，但在 Multi-step
+    上最终正确率仅 5.8%（步骤正确率 46.9%）；SFT 预热后 Multi-step 达到 100%。<br>
+    2. <b>难度递进有效</b>：链长 2–3 步（100%）→ 4–5 步（98.3%）→ 6–8 步（98.3%），
+    模型在训练分布内持续保持高水位；基座在 6–8 步链上为 0%（步骤正确率仅 18.7%）。<br>
+    3. <b>目标导向规划需要专门教学</b>：基座在规划类任务上连工具都不会选（调用率 16.7%、
+    正确率 4.2%）；SFT/GRPO 后达到 97.5%，模型学会“先税后汇再分摊”等顺序与跨工具串接。<br>
+    4. <b>能力专化而非泛化</b>：工具智能体训练没有显著提升 12 工具选择的参数全对率
+    （36.7% → 38.0%），说明小模型的能力提升是任务内专化，通用工具选择需要专门分布。<br>
+    5. <b>奖励必须“看得见”工具调用</b>：TRL 工具循环把调用存入结构化 <code>tool_calls</code> 字段，
+    只解析纯文本会让奖励永远看不到调用（首版 GRPO 奖励卡在 0.3）。
+    </div>
+  </div>
+
+  <h2>三、真实轨迹展示</h2>
+  <div class="grid2">
+    <div class='traj-card'><div class='traj-head'><span class='tag'>easy</span><b>base</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Okay, the user wants to compute 6183 multiplied by itself using the calculator. Let me check the available tools. There&#x27;s a calculator function that takes an expression as a string. The expression here is &quot;6183*6183&quot;. I need to make sure the parameters are correctly formatted. The required parameter is &quot;expression&quot;, so I&#x27;ll input that string. Once the tool is called, it should return the result. Let me confirm the calculation. 6183 squared is a large number, but the tool should handle it. Alright, I&#x27;ll proceed with the function call.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;6183*6183&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>38229489</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+Okay, the user asked for the result of 6183 multiplied by itself. I used the calculator tool to evaluate the expression. The tool returned 38229489. Let me double-check the calculation to be sure. 6183 squared is indeed 6183*6183. Let me compute that again: 6000*6000 is 36,000,000. Then 6000*183 is 1,098,000, and 183*6000 is another 1,098,000. Adding those gives 36,000,000 + 1,098,000 + 1,098,000 = 38,186,000. Wait, that&#x27;s different from the result I got. Hmm, maybe I made a mistake in the tool&#x27;s response. Let me check again. Oh, the tool&#x27;s result is 38229489. So perhaps my manual calculation was wrong. Let me verify once more. 6183*6183. Let&#x27;s break it down: (6000 + 183)^2 = 6000² + 2*6000*183 + 183². 6000² is 36</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>easy</span><b>base</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Okay, let&#x27;s see. The user wants me to compute 62767 multiplied by 9150 and then subtract 15090 using the calculator. Hmm, I need to make sure I use the calculator function correctly. The function requires an expression as a string. So the expression should be &quot;62767*9150 - 15090&quot;. Wait, is that right? Let me check the order of operations. Multiplication comes first, so 62767*9150 is calculated first, then subtract 15090. But the calculator tool might handle that directly. I should input the expression exactly as written. Let me confirm the parameters. The required parameter is &quot;expression&quot;, and the example uses &quot;123*456&quot;. So the correct JSON would be {&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;62767*9150 - 15090&quot;}}. That should do it.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;62767*9150 - 15090&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>574302960</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+Okay, the user asked to compute 62767 multiplied by 9150 and then subtract 15090 using the calculator. I used the calculator function with the correct expression. The result came back as 574302960. Let me double-check the calculation to be sure. Multiplying 62767 by 9150... Well, 62767*9000 is 564,903,000 and 62767*150 is 9,415,050. Adding those gives 574,318,050. Then subtracting 15,090 gives 574,302,960. Yep, that matches the result. So the answer is correct.
+&lt;|endoftext|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multi</span><b>base</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Okay, let&#x27;s tackle this problem step by step. The user wants me to compute two products separately and then add them together. The first part is 953025 multiplied by 3868, and the second is 970720 multiplied by 8612. Then, I need to add those two results.
+
+First, I should check if the calculator tool can handle these operations. The calculator function is designed for evaluating basic arithmetic expressions, so I can use it for each multiplication. But wait, the user mentioned using the calculator tool for each step. So I need to call the calculator function for each multiplication first.
+
+Let me start with the first product: 953025 * 3868. I&#x27;ll input that into the calculator. Then, the second product is 970720 * 8612. Again, I&#x27;ll use the calculator tool for that. Once both products are calculated, I&#x27;ll add them together to get the final answer.
+
+I need to make sure that each multiplication is done correctly. Maybe I should verify the numbers to avoid any mistakes. But since the calculator is supposed to handle the computation, I can proceed as instructed. Let me structure the tool calls accordingly.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;953025*3868&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3686300700</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;970720*8612&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>8359840640</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+Okay, so I need to compute the product of 953025 and 3868, then the product of 970720 and 8612, and add those two results together. 
+
+First, I used the calculator tool for 953025 * 3868. The result was 3686300700. Then, for 970720 * 8612, the calculator gave me 8359840640. Now, I need to add these two numbers. Let me add them together: 3686300700 + 8359840640. 
+
+Adding them step by step: 3,686,300,700 plus 8,359,840,640. Let me add the numbers. Starting from the right, 700 + 640 is 1340, then 007 + 00 is 007, so 1,340,007. Then adding 3,686,300,700 + 8,359,840,640 would be 12,046,141,340. 
+
+Wait, let me check that again. 3,686,30</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multi</span><b>base</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Okay, let&#x27;s tackle this problem step by step. The user wants me to first compute 601776 multiplied by 3986, then subtract 860916 from that result. They mentioned using the calculator tool for each step, so I need to make sure I do each calculation separately.
+
+First, I&#x27;ll check if the calculator function can handle multiplication. The function&#x27;s description says it evaluates a basic arithmetic expression, so multiplying two numbers should be okay. The parameters require an expression string, which I can input as &quot;601776*3986&quot;. 
+
+Once I get the result of that multiplication, I need to subtract 860916 from it. Again, using the calculator tool for that subtraction. But wait, the user said to use the calculator tool for each step. So I should call the calculator function twice: once for the multiplication and once for the subtraction. 
+
+Let me make sure I&#x27;m not making any mistakes here. Let me verify the order of operations. Multiplication comes before subtraction, so first calculate 601776 * 3986, then subtract 860916 from the result. 
+
+I think that&#x27;s correct. Now, I&#x27;ll structure the tool calls accordingly.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;601776*3986&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2398679136</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;2398679136 - 860916&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2397818220</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+Okay, let&#x27;s see. The user asked to compute 601776 multiplied by 3986 first, then subtract 860916 from the result. I used the calculator tool for both steps. 
+
+First, when I multiplied 601776 by 3986, the result was 2398679136. Then, I subtracted 860916 from that, which gave me 2397818220. The final answer should be 2397818220. I need to make sure there are no errors in the calculations. Let me double-check the multiplication part. 601,776 times 3,986... Hmm, that&#x27;s a big number, but the calculator confirmed it. Then subtracting 860,916 from 2,398,679,136... Yep, that gives 2,397,818,220. Looks correct. So the final answer is 2,397,818,220.
+&lt;|endoftext|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>hard</span><b>base</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Okay, let&#x27;s tackle this problem step by step. The user wants me to compute four products separately using the calculator and then add them up. Let me start by recalling the calculator function&#x27;s purpose. It takes an arithmetic expression and evaluates it. 
+
+First, I need to compute 401489 multiplied by 2852. The expression here is straightforward. I&#x27;ll input &quot;401489*2852&quot; into the calculator. Then, the result should be the first product. 
+
+Next, the second product is 420247 multiplied by 6694. Again, I&#x27;ll use the same tool with the expression &quot;420247*6694&quot;. Once I get that result, I&#x27;ll move on to the third product, 778974 multiplied by 3735. 
+
+After getting all four individual products, I need to add them together. The final answer will be the sum of these four products. I should make sure each step is done correctly using the calculator tool. Let me check if there&#x27;s any possibility of calculation errors, but since the user specified to use the calculator, I&#x27;ll proceed as instructed.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;401489*2852&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1145046628</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+Okay, let&#x27;s see. The first product was 401489 * 2852. The calculator gave me 1145046628. Now I need to compute the next two products: 420247 * 6694 and 778974 * 3735. 
+
+Starting with 420247 * 6694. I&#x27;ll input that into the calculator. Let me check if I can do this step by step. Maybe I can break it down or verify the result. But since the calculator is already handling it, I just need to trust the tool&#x27;s output. 
+
+Then the third product is 778974 * 3735. Again, using the calculator, I&#x27;ll get that. Once all four products are calculated, I&#x27;ll add them together. The final answer should be the sum of these four numbers. Let me make sure I don&#x27;t make any mistakes in the intermediate steps, but since the user specified to use the calculator, I&#x27;ll proceed with the tool&#x27;s results. 
+
+So, after getting each product, I&#x27;ll add them and present the total. Let me do that now.
+&lt;/think&gt;
+&lt;|endoftext|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>hard</span><b>base</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Okay, let&#x27;s tackle this problem step by step using the calculator tool. The user wants me to compute each step and then multiply the final result by 557. Let me break it down.
+
+First, I need to compute 638736 multiplied by 5397. The calculator tool can handle this. Let me input that expression. So, 638736 * 5397. Let me check if I can do that without a calculator, but since the user specified to use the tool, I&#x27;ll proceed.
+
+Next, after getting the first result, I add 98577. Then multiply that sum by 488. After that, add 628920, and finally multiply the entire result by 557. Each step must be done using the calculator tool. I need to make sure each operation is correctly applied in order. Let me verify the order of operations to avoid mistakes. Yes, multiplication and addition are left associative, so the steps are sequential.
+
+I should also consider if there&#x27;s any possibility of calculation errors, but since each step is done with the tool, I can rely on the tool&#x27;s accuracy. Let me proceed with each calculation using the tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;638736*5397&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3447258192</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+Okay, let&#x27;s see. The first step was multiplying 638,736 by 5,397. Using the calculator, that gave me 344,725,8192. Now, I need to add 98,577 to that result. So, 344,725,8192 + 98,577 equals... let me calculate that. Adding 98,577 to 344,725,8192 would give me 344,725,8192 + 98,577 = 344,824,3969. Wait, that seems a bit off. Let me check again. 344,725,8192 plus 98,577 is indeed 344,824,3969. 
+
+Next, I need to multiply this result by 488. So, 344,824,3969 * 488. That&#x27;s a big number. Let me do that step. 344,824,3969 * 488. Hmm, maybe I can break it down. 344,824,3969 * 400 is 137,930,558,760,</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multitool</span><b>base</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>currency_converter</span></span><pre>&lt;think&gt;
+Okay, let&#x27;s tackle this problem step by step. The user wants to convert 28,310 EUR to CNY first using the currency_converter tool, then divide the result by 6 to find each share in CNY. 
+
+First, I need to use the currency_converter function. The parameters required are amount, from_currency, and to_currency. The amount here is 28,310, from_currency is EUR, and to_currency is CNY. So I&#x27;ll call the currency_converter with those values.
+
+After getting the converted amount in CNY, the next step is to divide that result by 6. The calculator function can handle division. So once I have the CNY value from the first conversion, I&#x27;ll input that into the calculator with the divisor 6. The result of that division will be the shares each person should get in CNY.
+
+I need to make sure I use the correct function calls in order. First, convert EUR to CNY, then divide the result by 6. Each step uses the appropriate tool. Let me check if all parameters are correctly provided. Yes, the amount is 28310, from_currency is EUR, to_currency is CNY. Then, after getting the CNY value, use the calculator to divide by 6. That should cover the user&#x27;s request.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;currency_converter&quot;, &quot;arguments&quot;: {&quot;amount&quot;: &quot;28310&quot;, &quot;from_currency&quot;: &quot;EUR&quot;, &quot;to_currency&quot;: &quot;CNY&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>223082.80 CNY</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+Okay, so after converting 28,310 EUR to CNY, the result was 223,082.80 CNY. Now, the user wants to divide this amount by 6 to find each share. Let me use the calculator function here. The expression would be 223082.80 divided by 6. Let me calculate that. 223,082.80 divided by 6 equals approximately 37,180.47 CNY per share. I need to make sure the calculator function is called correctly with the right parameters. Yep, that looks right. So the final answer should be each share in CNY as 37,180.47.
+&lt;|endoftext|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multitool</span><b>base</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>currency_converter</span></span><pre>&lt;think&gt;
+Okay, let&#x27;s tackle this problem step by step. The user wants to convert 10,375 EUR to CNY first using the currency_converter tool, then divide the result by 7 to find each share in CNY. 
+
+First, I need to use the currency_converter function. The parameters required are amount, from_currency, and to_currency. The amount here is 10,375, from_currency is EUR, and to_currency is CNY. So I&#x27;ll call the currency_converter with those values.
+
+After getting the converted amount in CNY, the next step is to divide that result by 7. The calculator function can handle division. So once I have the CNY value from the first conversion, I&#x27;ll input that into the calculator with the divisor 7. The result of that division will be each share&#x27;s value in CNY.
+
+I need to make sure I use the correct function calls in order. First, convert EUR to CNY, then divide the result by 7. Each step uses the appropriate tool. Let me check if all parameters are correctly passed. The amount is a string, and the currencies are in the correct format. Once both conversions are done, the calculator should handle the division. Then, the final answer will be each share&#x27;s value in CNY.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;currency_converter&quot;, &quot;arguments&quot;: {&quot;amount&quot;: &quot;10375&quot;, &quot;from_currency&quot;: &quot;EUR&quot;, &quot;to_currency&quot;: &quot;CNY&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>81755.00 CNY</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+Okay, so after converting 10,375 EUR to CNY, the result was 81,755 CNY. Now, the user wants to divide this by 7 to find each share. Let me use the calculator function here. The expression would be 81755 divided by 7. Let me calculate that. 81755 divided by 7 equals... let me do the division. 7 times 11,700 is 81,900, which is a bit more than 81,755. So subtract 700, which gives 11,700 - 100 = 11,600. Then 7 times 11,600 is 81,200. Hmm, maybe I should use a calculator here. Let me check the exact value. 81755 divided by 7 equals 11,679.2857... So each share would be approximately 11,679.29 CNY. I need to present this as the final answer, making sure to round appropriately if needed. Let me confirm the calculation once more to avoid any mistakes. Yep, 81755 divided by 7 is indeed 11,679.29 CNY per share.
+&lt;|endoftext|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>hard</span><b>grpo_hard</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 401489 * 2852.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;401489 * 2852&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1145046628</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 420247 * 6694.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;420247 * 6694&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2813133418</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 778974 * 3735.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;778974 * 3735&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2909467890</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 4: compute 226228 * 1988.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;226228 * 1988&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>449741264</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 5: compute 1145046628 + 2813133418 + 2909467890 + 449741264.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1145046628 + 2813133418 + 2909467890 + 449741264&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>7317389200</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 7317389200.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>hard</span><b>grpo_hard</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 638736 * 5397.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;638736 * 5397&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3447258192</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 3447258192 + 98577.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;3447258192 + 98577&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3447356769</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 3447356769 * 488.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;3447356769 * 488&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1682310103272</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 4: compute 1682310103272 + 628920.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1682310103272 + 628920&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1682310732192</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 5: compute 1682310732192 * 557.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1682310732192 * 557&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>937047077830944</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 937047077830944.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>longchain</span><b>grpo_lc</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 949213 * 5644.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;949213 * 5644&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>5357358172</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 691221 * 1921.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;691221 * 1921&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1327835541</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 391236 * 7129.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;391236 * 7129&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2789121444</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 4: compute 248403 * 5017.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;248403 * 5017&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1246237851</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 5: compute 784625 * 2443.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;784625 * 2443&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1916838875</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 6: compute 923895 * 4091.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;923895 * 4091&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3779654445</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>(max rounds reached)</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>longchain</span><b>grpo_lc</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 702501 * 1498.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;702501 * 1498&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1052346498</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 1052346498 + 15255.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1052346498 + 15255&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1052361753</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 1052361753 * 717.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1052361753 * 717&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>754543376901</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 4: compute 754543376901 + 685914.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;754543376901 + 685914&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>754544062815</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 5: compute 754544062815 * 748.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;754544062815 * 748&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>564398958985620</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 6: compute 564398958985620 + 172623.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;564398958985620 + 172623&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>564398959158243</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>(max rounds reached)</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multitool</span><b>grpo_mt</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>currency_converter</span></span><pre>&lt;think&gt;
+Step 1: use the currency_converter tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;currency_converter&quot;, &quot;arguments&quot;: {&quot;amount&quot;: &quot;28310&quot;, &quot;from_currency&quot;: &quot;EUR&quot;, &quot;to_currency&quot;: &quot;CNY&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>223082.80 CNY</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: use the calculator tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;223082.8 / 6&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>37180.46666666667</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 37180.47.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multitool</span><b>grpo_mt</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>currency_converter</span></span><pre>&lt;think&gt;
+Step 1: use the currency_converter tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;currency_converter&quot;, &quot;arguments&quot;: {&quot;amount&quot;: &quot;10375&quot;, &quot;from_currency&quot;: &quot;EUR&quot;, &quot;to_currency&quot;: &quot;CNY&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>81755.00 CNY</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: use the calculator tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;81755 / 7&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>11679.285714285714</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 11679.29.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>easy</span><b>grpo_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 6183 * 6183.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;6183 * 6183&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>38229489</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 38229489.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>easy</span><b>grpo_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 62767 * 9150 - 15090.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;62767 * 9150 - 15090&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>574302960</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 574302960.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multi</span><b>grpo_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 953025 * 3868.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;953025 * 3868&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3686300700</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 970720 * 8612.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;970720 * 8612&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>8359840640</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 3686300700 + 8359840640.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;3686300700 + 8359840640&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>12046141340</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 12046141340.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multi</span><b>grpo_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 601776 * 3986.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;601776 * 3986&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2398679136</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 2398679136 - 860916.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;2398679136 - 860916&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2397818220</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 2397818220.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>hard</span><b>grpo_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 401489 * 2852.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;401489 * 2852&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1145046628</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 420247 * 6694.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;420247 * 6694&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2813133418</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 778974 * 3735.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;778974 * 3735&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2909467890</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 4: compute 226228 * 1988.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;226228 * 1988&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>449741264</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+Step 5: compute 1145046628 + 2813133418 + 2909467890 + 449741264.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>hard</span><b>grpo_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 638736 * 5397.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;638736 * 5397&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3447258192</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 3447258192 + 98577.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;3447258192 + 98577&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3447356769</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 3447356769 * 488.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;3447356769 * 488&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1682310103272</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 4: compute 1682310103272 + 628920.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1682310103272 + 628920&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1682310732192</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 5: compute 1682310732192 * 557.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1682310732192 * 557&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>937047077830944</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 937047077830944.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>planning</span><b>grpo_plan</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: use the calculator tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;25839 * 392&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>10128888</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: use the calculator tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;10128888 * 1.08&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>10939199.040000001</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>currency_converter</span></span><pre>&lt;think&gt;
+Step 3: use the currency_converter tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;currency_converter&quot;, &quot;arguments&quot;: {&quot;amount&quot;: &quot;10939199.04&quot;, &quot;from_currency&quot;: &quot;EUR&quot;, &quot;to_currency&quot;: &quot;CNY&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>86200888.44 CNY</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 86200888.44.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>planning</span><b>grpo_plan</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: use the calculator tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1031 * 1.05&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1082.55</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>currency_converter</span></span><pre>&lt;think&gt;
+Step 2: use the currency_converter tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;currency_converter&quot;, &quot;arguments&quot;: {&quot;amount&quot;: &quot;1082.55&quot;, &quot;from_currency&quot;: &quot;USD&quot;, &quot;to_currency&quot;: &quot;EUR&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>995.95 EUR</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: use the calculator tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;995.95 / 3&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>331.98333333333335</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 331.98.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>hard</span><b>sft_hard</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 401489 * 2852.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;401489 * 2852&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1145046628</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 420247 * 6694.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;420247 * 6694&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2813133418</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 778974 * 3735.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;778974 * 3735&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2909467890</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 4: compute 226228 * 1988.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;226228 * 1988&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>449741264</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 5: compute 1145046628 + 2813133418 + 2909467890 + 449741264.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1145046628 + 2813133418 + 2909467890 + 449741264&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>7317389200</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 7317389200.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>hard</span><b>sft_hard</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 638736 * 5397.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;638736 * 5397&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3447258192</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 3447258192 + 98577.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;3447258192 + 98577&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3447356769</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 3447356769 * 488.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;3447356769 * 488&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1682310103272</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 4: compute 1682310103272 + 628920.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1682310103272 + 628920&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1682310732192</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 5: compute 1682310732192 * 557.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1682310732192 * 557&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>937047077830944</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 937047077830944.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multitool</span><b>sft_mt</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>currency_converter</span></span><pre>&lt;think&gt;
+Step 1: use the currency_converter tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;currency_converter&quot;, &quot;arguments&quot;: {&quot;amount&quot;: &quot;28310&quot;, &quot;from_currency&quot;: &quot;EUR&quot;, &quot;to_currency&quot;: &quot;CNY&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>223082.80 CNY</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: use the calculator tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;223082.8 / 6&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>37180.46666666667</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 37180.47.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multitool</span><b>sft_mt</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>currency_converter</span></span><pre>&lt;think&gt;
+Step 1: use the currency_converter tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;currency_converter&quot;, &quot;arguments&quot;: {&quot;amount&quot;: &quot;10375&quot;, &quot;from_currency&quot;: &quot;EUR&quot;, &quot;to_currency&quot;: &quot;CNY&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>81755.00 CNY</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: use the calculator tool.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;81755 / 7&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>11679.285714285714</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 11679.29.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>easy</span><b>sft_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 6183 * 6183.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;6183 * 6183&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>38229489</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 38229489.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>easy</span><b>sft_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 62767 * 9150 - 15090.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;62767 * 9150 - 15090&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>574302960</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 574302960.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multi</span><b>sft_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 953025 * 3868.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;953025 * 3868&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3686300700</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 970720 * 8612.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;970720 * 8612&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>8359840640</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 3686300700 + 8359840640.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;3686300700 + 8359840640&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>12046141340</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 12046141340.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>multi</span><b>sft_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 601776 * 3986.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;601776 * 3986&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2398679136</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 2398679136 - 860916.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;2398679136 - 860916&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2397818220</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 2397818220.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>hard</span><b>sft_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 401489 * 2852.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;401489 * 2852&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1145046628</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 420247 * 6694.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;420247 * 6694&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2813133418</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 778974 * 3735.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;778974 * 3735&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>2909467890</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 4: compute 226228 * 1988.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;226228 * 1988&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>449741264</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+Step 5: compute 1145046628 + 2813133418 + 2909467890 + 449741264.&lt;|im_end|&gt;</pre></div></div></div><div class='traj-card'><div class='traj-head'><span class='tag'>hard</span><b>sft_multi</b></div><div class='traj-body'><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 1: compute 638736 * 5397.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;638736 * 5397&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3447258192</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 2: compute 3447258192 + 98577.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;3447258192 + 98577&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>3447356769</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 3: compute 3447356769 * 488.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;3447356769 * 488&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1682310103272</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 4: compute 1682310103272 + 628920.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1682310103272 + 628920&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>1682310732192</pre></div><div class='step asst'><span class='slab'>模型 <span class='tname'>calculator</span></span><pre>&lt;think&gt;
+Step 5: compute 1682310732192 * 557.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;1682310732192 * 557&quot;}}
+&lt;/tool_call&gt;</pre></div><div class='step tool'><span class='slab'>工具返回 </span><pre>937047077830944</pre></div><div class='step asst'><span class='slab'>模型 </span><pre>&lt;think&gt;
+
+&lt;/think&gt;
+
+The final result is 937047077830944.&lt;|im_end|&gt;</pre></div></div></div>
+  </div>
+
+  <h2>四、消融：初始化与奖励设计（Hard 基准）</h2>
+  <div class="card">
+  <table>
+    <tr><th>变体</th><th>初始化</th><th>最终答案正确率</th><th>步骤正确率</th></tr>
+    <tr><td>SFT 预热（Hard）</td><td>–</td><td>98.3%</td><td>0.998</td></tr><tr><td>SFT→GRPO · 过程奖励（Hard）</td><td>SFT_hard</td><td>98.3%</td><td>0.998</td></tr><tr><td>SFT→GRPO · 仅结果奖励（Hard）</td><td>SFT_hard</td><td>98.3%</td><td>0.998</td></tr><tr><td>GRPO 冷启动 · 过程奖励（Hard，30 步）</td><td>基座</td><td>0.0%</td><td>0.309</td></tr>
+  </table>
+  <div class="note">冷启动 GRPO（从基座直接 RL，30 步）在 Hard 上仍无法完成任务（0%），
+  而 SFT 预热后 GRPO 无论过程/结果奖励均达 98.3%——说明<b>对 0.6B 小模型，格式与循环的
+  监督预热是 Agentic RL 生效的前提</b>；在 SFT 已饱和时奖励设计差异不显著，
+  但在训练早期过程奖励提供了更细粒度的信号（见训练曲线）。</div>
+  </div>
+
+  <h2>五、链长上限探索：训练分布决定稳定天花板</h2>
+  <div class="card">
+  <img src="fig_ceiling.png" alt="ceiling curve" style="margin-bottom:14px;">
+  <table>
+    <tr><th>训练分布</th><th>8 步</th><th>12 步</th><th>16 步</th><th>20 步</th><th>24 步</th><th>28 步</th></tr>
+    <tr><td>SFT / GRPO · 训练 6–8 步</td><td>100%</td><td>26.7%</td><td>20.0%</td><td>0%</td><td>0%</td><td>–</td></tr><tr><td>SFT / GRPO · 训练 4–14 步</td><td>100%</td><td>100%</td><td>26.7%</td><td>6.7%</td><td>0%</td><td>–</td></tr><tr><td>SFT / GRPO · 训练 8–20 步</td><td>100%</td><td>100%</td><td>93.3%</td><td>93.3%</td><td>0%</td><td>–</td></tr><tr><td>SFT / GRPO · 训练 16–28 步</td><td>66.7%</td><td>86.7%</td><td>100%</td><td>100%</td><td>86.7%</td><td>80.0%</td></tr>
+  </table>
+  <div class="note"><b>结论：稳定链路上限 ≈ 训练分布的最长区间。</b>
+  训练 6–8 步 → 稳定 ~10 步；4–14 步 → 稳定 12 步；8–20 步 → 稳定 20 步（93.3%）；
+  16–28 步 → 26–28 步保持 80–87%，但短链（8 步）回退到 66.7%——训练分布右移会牺牲短链保真。
+  所有模型在“训练最大步数 + 2~4”处断崖，且 GRPO 与 SFT 曲线完全重合：
+  长度上限是<b>数据分布属性</b>，不是 RL 算法属性。长链失败模式是错误累积 + 冗余调用，
+  而非格式崩溃（工具调用率始终 100%）。</div>
+  </div>
+
+  <h2>六、兼顾长链与短链：覆盖式分布 + 长度提示</h2>
+  <div class="card">
+  <table>
+    <tr><th>方案</th><th>8 步</th><th>12 步</th><th>20 步</th><th>24 步</th><th>28 步</th><th>综合(210)</th></tr>
+    <tr><td>GRPO · 只练长链 16–28 步</td><td>66.7%</td><td>86.7%</td><td>100%</td><td>86.7%</td><td>80.0%</td><td>0.900</td></tr><tr><td>GRPO · 覆盖式平衡 4–28 步</td><td>100%</td><td>100%</td><td>93.3%</td><td>60.0%</td><td>73.3%</td><td>0.890</td></tr><tr><td>GRPO 16–28 步 + 长度提示</td><td>100%</td><td>100%</td><td>–</td><td>93.3%</td><td>93.3%</td><td>0.960*</td></tr><tr><td>GRPO 4–28 平衡 + 长度提示</td><td>100%</td><td>100%</td><td>100%</td><td>86.7%</td><td>86.7%</td><td>0.967</td></tr>
+  </table>
+  <div class="note"><b>答案：可以兼顾，两个互补手段。</b>
+  (1) <b>覆盖式平衡训练</b>（4–28 步按长度分层采样，每档 20 条）修好短链回退
+  （8/12 步 100%），长链保持高位，综合 0.890；
+  (2) <b>长度提示</b>（提示“本题恰好 N 步”，零训练成本）把只练长链模型的薄弱长度
+  从 0.800 提到 0.960，并把平衡模型的 22–24 步谷值抹平。
+  <b>两者组合：4–28 步全长度 96.7%</b>（6–22 步 100%）。*为 75 条子集。</div>
+  </div>
+
+  <h2>七、MultiApp-Agent：跨应用长程工具基准（Toolathlon 方法论，防泄露设计）</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="num">10.8% → 12.5%</div><div class="lab">120 条测试集最终通过率（base → GRPO）</div></div>
+    <div class="kpi alt"><div class="num">221 → 12</div><div class="lab">执行错误数（SFT → GRPO）</div></div>
+    <div class="kpi"><div class="num">16.3% → 18.8%</div><div class="lab">新组合模板通过率（H3–H6）</div></div>
+    <div class="kpi warn"><div class="num">0%</div><div class="lab">web 保留应用（训练完全不可见）</div></div>
+  </div>
+  <div class="card">
+    <div class="note">
+    为检验 Qwen3-0.6B 在<b>多应用、多工具、长程规划</b>上能否接近真实 Agent 基准（Toolathlon 70.3% 等），
+    我们按 Toolathlon 方法学构造了可控基准 <b>MultiApp-Agent</b>：9 个模拟应用（文件/数据表/笔记/日历/邮件/数学/文本/终端/网页）、
+    47 个工具、18 类训练模板×32 实例 + 6 类测试模板×20 实例（4–8 专家步骤，横跨 2–4 个应用），
+    验证器直接检查<b>最终沙箱状态</b>（文件名/笔记标题/邮件收件人/数据表行数与取值，全部精确核对）。
+    防泄露三层设计：<b>应用级保留</b>（web 只出现在测试集）、<b>模板级保留</b>（H3–H6 为训练应用的新组合）、
+    <b>数值级保留</b>（每个实例独立种子生成）。
+    </div>
+    <table>
+      <tr><th>模型</th><th>最终通过率</th><th>步骤准确率</th><th>参数准确率</th><th>精确计划</th><th>平均调用数</th><th>执行错误</th></tr>
+      <tr><td>基座 Qwen3-0.6B</td><td>10.8%</td><td>53.2%</td><td>31.0%</td><td>18.3%</td><td>4.8</td><td>20</td></tr>
+      <tr><td>SFT 预热（576 条）</td><td>2.5%</td><td>6.6%</td><td>6.0%</td><td>0.0%</td><td>7.3</td><td>221</td></tr>
+      <tr><td><b>SFT→GRPO（修复保存后）</b></td><td><b>12.5%</b></td><td>49.0%</td><td>29.2%</td><td>15.0%</td><td>5.2</td><td><b>12</b></td></tr>
+    </table>
+    <div class="note"><b>关键结论</b>：
+    (1) 工具<b>选择</b>对 0.6B 不是瓶颈（基座在从未见过的 web 任务上工具选择准确率 96.5%），
+    瓶颈在<b>参数构造与工具返回利用</b>（典型失败：把 URL 当正文传给 extract_numbers，没把工具返回的 604 串接进后续步骤）；
+    (2) SFT 会把 45 个工具的参数模式过拟合到训练分布（测试集步骤准确率降到 6.6%），
+    执行式 GRPO 奖励把通过率恢复到 12.5% 且执行错误从 221 降到 12；
+    (3) web 保留应用通过率始终为 0%，诚实反映 0.6B 与 Toolathlon 70.3% 的量级差距——本基准的价值在于把
+    “提升是否真实”做成可审计的测量。同一 GRPO 模型 pass@3（temperature=0.9 采样 3 次）把整体通过率
+    提到 16.7%、新组合 25.0%，但 web 保留应用仍为 0%——采样能放大已有能力，造不出从未见过的应用语义。
+    <b>工程要点</b>：TRL 1.9 从已训练 adapter 续训 GRPO 时，
+    “ref adapter”机制会导致保存的权重与初始完全一致（哈希相同），必须 <code>merge_and_unload()</code> 后新建 LoRA。
+    </div>
+    <img src="ma_overview.png" alt="overview" style="margin-bottom:14px;">
+    <img src="ma_by_tag.png" alt="by tag" style="margin-bottom:14px;">
+    <img src="ma_scatter.png" alt="scatter">
+  </div>
+
+  <div class="footer">MathQwen · Meredith2328 · 2026-08 · 完整论文见 paper/paper.pdf · 复现见 EXPERIMENTS_EXP2.md</div>
+</div>
+</body>
+</html>

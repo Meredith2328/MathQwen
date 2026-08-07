@@ -1,0 +1,147 @@
+{
+  "tag": "grpo_hard",
+  "trajectories": [
+    {
+      "kind": "hard",
+      "query": "Work step by step with the calculator: compute 401489 * 2852, 420247 * 6694, 778974 * 3735, 226228 * 1988 separately with the calculator, then compute the total of the four products. Use the calculator tool for each step and report the final answer.",
+      "expected": "7317389200",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 1: compute 401489 * 2852.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"401489 * 2852\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "401489 * 2852"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "1145046628"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 2: compute 420247 * 6694.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"420247 * 6694\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "420247 * 6694"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "2813133418"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 3: compute 778974 * 3735.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"778974 * 3735\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "778974 * 3735"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "2909467890"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 4: compute 226228 * 1988.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"226228 * 1988\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "226228 * 1988"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "449741264"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 5: compute 1145046628 + 2813133418 + 2909467890 + 449741264.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"1145046628 + 2813133418 + 2909467890 + 449741264\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "1145046628 + 2813133418 + 2909467890 + 449741264"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "7317389200"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\n\n</think>\n\nThe final result is 7317389200.<|im_end|>"
+        }
+      ]
+    },
+    {
+      "kind": "hard",
+      "query": "Work step by step with the calculator: first compute 638736 * 5397, then add 98577, then multiply by 488, then add 628920, then multiply by 557. Use the calculator tool for each step and report the final answer.",
+      "expected": "937047077830944",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 1: compute 638736 * 5397.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"638736 * 5397\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "638736 * 5397"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "3447258192"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 2: compute 3447258192 + 98577.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3447258192 + 98577\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "3447258192 + 98577"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "3447356769"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 3: compute 3447356769 * 488.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3447356769 * 488\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "3447356769 * 488"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "1682310103272"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 4: compute 1682310103272 + 628920.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"1682310103272 + 628920\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "1682310103272 + 628920"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "1682310732192"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 5: compute 1682310732192 * 557.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"1682310732192 * 557\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "1682310732192 * 557"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "937047077830944"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\n\n</think>\n\nThe final result is 937047077830944.<|im_end|>"
+        }
+      ]
+    }
+  ]
+}

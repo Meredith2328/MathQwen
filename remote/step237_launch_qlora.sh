@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-export WANDB_API_KEY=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
+export WANDB_API_KEY="${WANDB_API_KEY:-}"
 cd /mnt/data/scripts
 setsid bash -c 'nohup bash /mnt/data/scripts/step213_qlora_launch.sh > /mnt/data/logs/qlora_run.log 2>&1 < /dev/null & echo $! > /tmp/qlora_pid'
 sleep 8

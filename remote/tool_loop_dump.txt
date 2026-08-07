@@ -1,0 +1,190 @@
+1931:             raise ValueError("Unexpected tokenization: the EOS-trimmed prefix IDs are not a prefix of the full IDs.")
+1932:         return full_ids[len(prefix_ids) :]
+1933: 
+1934:     def _tool_call_loop(self, prompts, prompt_ids, completion_ids, completions, logprobs, images, multimodal_fields):
+1935:         # PATCH: plain-text tokenizers yield string completions; convert to message dicts for tool parsing.
+1936:         def _parse_tool_calls(_text):
+1937:             _calls = []
+1938:             for _m in re.finditer(r'<tool_call>\s*(\{.*?\})\s*</tool_call>', _text, re.DOTALL):
+1939:                 try:
+1940:                     _d = json.loads(_m.group(1))
+1941:                     _calls.append({"type": "function", "function": {"name": _d.get("name"),
+1942:                                                                      "arguments": _d.get("arguments", {})}})
+1943:                 except Exception:
+1944:                     pass
+1945:             return _calls
+1946:         if completions and isinstance(completions[0], str):
+1947:             _converted = []
+1948:             for _c in completions:
+1949:                 _msg = {"role": "assistant", "content": _c}
+1950:                 _calls = _parse_tool_calls(_c)
+1951:                 if _calls:
+1952:                     _msg["tool_calls"] = _calls
+1953:                 _converted.append([_msg])
+1954:             if os.environ.get("TRL_TOOL_DEBUG"):
+1955:                 print("TRL_TOOL_DEBUG first completion:", repr(completions[0][:300]), flush=True)
+1956:             completions = _converted
+1957:         elif completions and isinstance(completions[0], list) and completions[0] and isinstance(completions[0][0], dict):
+1958:             for _comp in completions:
+1959:                 _msg = _comp[0]
+1960:                 if "tool_calls" not in _msg and isinstance(_msg.get("content"), str):
+1961:                     _calls = _parse_tool_calls(_msg["content"])
+1962:                     if _calls:
+1963:                         _msg["tool_calls"] = _calls
+1964:         # Tool execution loop: execute tools, then regenerate completions with tool results appended to the prompt
+1965:         tool_calls = [completion[0].get("tool_calls") for completion in completions]
+1966:         idxs_with_tool = [idx for idx, tool_call in enumerate(tool_calls) if tool_call]
+1967:         tool_calls = [tool_calls[idx] for idx in idxs_with_tool]
+1968:         tool_mask = [[1] * len(ids) for ids in completion_ids]  # 0 for tool result tokens, 1 elsewhere
+1969:         # Collect images from multimodal tool responses for the forward pass
+1970:         tool_images = [[] for _ in completion_ids]
+1971:         tool_call_count = 0
+1972:         tool_failure_count = 0
+1973:         iteration_num = 0
+1974: 
+1975:         while idxs_with_tool and iteration_num < self.max_tool_calling_iterations:
+1976:             prompt_completion_tools = [prompts[i] for i in idxs_with_tool]  # select only prompts that need tool calls
+1977:             # Snapshot state so we can rollback tool results that would exceed max_completion_length
+1978:             completions_len_before = [len(completions[i]) for i in idxs_with_tool]
+1979:             tool_images_len_before = [len(tool_images[i]) for i in idxs_with_tool]
+1980:             prompts_len_before = [len(prompts[i]) for i in idxs_with_tool]
+1981: 
+1982:             # Call the tools, and build the new prompt for generation
+1983:             for idx in range(len(idxs_with_tool)):
+1984:                 idx_with_tool = idxs_with_tool[idx]
+1985:                 tool_call_list = tool_calls[idx]
+1986:                 prompt_completion_tool = prompt_completion_tools[idx]
+1987:                 sync_tool_dict = self._sync_tool_dicts[idx_with_tool]
+1988:                 async_tool_dict = self._async_tool_dicts[idx_with_tool]
+1989:                 # Append the last assistant message (which triggered tool_calls) to the prompt
+1990:                 prompt_completion_tool.append(completions[idx_with_tool][-1])
+1991:                 async_coros = []
+1992:                 tool_call_results = []
+1993:                 for tool_call in tool_call_list:
+1994:                     tool_call_count += 1
+1995:                     if tool_call["type"] == "function":
+1996:                         function = tool_call["function"]
+1997:                         name = function["name"]
+1998:                         try:
+1999:                             if name in sync_tool_dict:
+2000:                                 tool_call_results.append((name, sync_tool_dict[name](**function["arguments"])))
+2001:                             elif name in async_tool_dict:
+2002:                                 async_coros.append((name, async_tool_dict[name](**function["arguments"])))
+2003:                             else:
+2004:                                 raise ValueError(f"Tool {name} not found.")
+2005:                         except Exception as e:
+2006:                             tool_failure_count += 1
+2007:                             result = {"error": str(e)}
+2008:                             tool_call_results.append((name, result))
+2009:                     else:
+2010:                         tool_failure_count += 1
+2011:                         name = tool_call.get("name", "unknown")
+2012:                         tool_call_results.append((name, {"error": f"Unsupported tool call type: {tool_call['type']}"}))
+2013: 
+2014:                 if async_coros:
+2015: 
+2016:                     async def _run_async_tools(async_coros):
+2017:                         coros = [coro for _, coro in async_coros]
+2018:                         results = await asyncio.gather(*coros, return_exceptions=True)
+2019:                         return [(name, result) for (name, _), result in zip(async_coros, results, strict=False)]
+2020: 
+2021:                     async_results = asyncio.run_coroutine_threadsafe(
+2022:                         _run_async_tools(async_coros), self.async_loop
+2023:                     ).result()
+2024: 
+2025:                     for name, result in async_results:
+2026:                         if isinstance(result, Exception):
+2027:                             tool_failure_count += 1
+2028:                             tool_call_results.append((name, {"error": str(result)}))
+2029:                         else:
+2030:                             tool_call_results.append((name, result))
+2031: 
+2032:                 for name, result in tool_call_results:
+2033:                     # Support multimodal tool responses: if the tool returns a list of content blocks
+2034:                     # (e.g., [{"type": "image", "image": ...}, {"type": "text", "text": "..."}]),
+2035:                     # pass them through directly so _tokenize_prompts can extract images for VLMs.
+2036:                     content = result if isinstance(result, list) else str(result)
+2037:                     tool_message = {"role": "tool", "name": name, "content": content}
+2038:                     # Collect images from multimodal tool responses
+2039:                     if isinstance(content, list):
+2040:                         for part in content:
+2041:                             if isinstance(part, dict) and part.get("type") == "image":
+2042:                                 tool_images[idx_with_tool].append(part["image"])
+2043:                     prompt_completion_tool.append(tool_message)
+2044:                     completions[idx_with_tool].append(tool_message)
+2045: 
+2046:             # Build token IDs by concatenation: prompt + completion + tool_suffix.
+2047:             prompt_completion_tool_ids = []
+2048:             for idx in range(len(idxs_with_tool)):
+2049:                 idx_with_tool = idxs_with_tool[idx]
+2050:                 # Extract trailing tool messages from completions
+2051:                 tool_messages = []
+2052:                 for message in reversed(completions[idx_with_tool]):
+2053:                     if message["role"] == "tool":
+2054:                         tool_messages.insert(0, message)
+2055:                     else:
+2056:                         break
+2057:                 suffix_ids = self._get_tool_suffix_ids(tool_messages)
+2058:                 prompt_completion_tool_ids.append(
+2059:                     prompt_ids[idx_with_tool] + completion_ids[idx_with_tool] + suffix_ids
+2060:                 )
+2061: 
+2062:             # Drop tool results whose addition would push the sequence past max_completion_length (the completion
+2063:             # budget) or past the backend context ceiling (vLLM and transformers will error out on inputs longer than
+2064:             # the model's max length). The sample exits the loop with its completion as-is, and the tool
+2065:             # messages/images appended this iteration are rolled back so completions and tool_images stay consistent
+2066:             # with completion_ids.
+2067:             if self.use_vllm and self.vllm_mode == "colocate":
+2068:                 max_model_len = self.vllm_generation.llm.llm_engine.model_config.max_model_len
+2069:             else:
+2070:                 config = self.model.config.text_config if self._is_vlm else self.model.config
+2071:                 max_model_len = config.max_position_embeddings
+2072:             overlong = [
+2073:                 len(pct) - len(prompt_ids[i]) > self.max_completion_length or len(pct) >= max_model_len
+2074:                 for i, pct in zip(idxs_with_tool, prompt_completion_tool_ids, strict=True)
+2075:             ]
+2076:             for idx in range(len(idxs_with_tool)):
+2077:                 if overlong[idx]:
+2078:                     idx_with_tool = idxs_with_tool[idx]
+2079:                     del completions[idx_with_tool][completions_len_before[idx] :]
+2080:                     del tool_images[idx_with_tool][tool_images_len_before[idx] :]
+2081:                     del prompts[idx_with_tool][prompts_len_before[idx] :]
+2082:             # Keep only non-overlong items for further processing
+2083:             idxs_with_tool = [idx for idx, o in zip(idxs_with_tool, overlong, strict=True) if not o]
+2084:             prompt_completion_tool_ids = [
+2085:                 pct for pct, o in zip(prompt_completion_tool_ids, overlong, strict=True) if not o
+2086:             ]
+2087:             if not idxs_with_tool:
+2088:                 break  # all overlong, exit tool loop
+2089: 
+2090:             # Filter images and multimodal fields to match the current subset (index into full batch).
+2091:             # Merge tool response images so the model can see visual feedback during generation.
+2092:             merged_images = images
+2093:             if any(imgs for imgs in tool_images):
+2094:                 if merged_images is None:
+2095:                     merged_images = [imgs if imgs else None for imgs in tool_images]
+2096:                 else:
+2097:                     merged_images = [
+2098:                         (existing or []) + new for existing, new in zip(merged_images, tool_images, strict=True)
+2099:                     ]
+2100:             loop_images = [merged_images[i] for i in idxs_with_tool] if merged_images else None
+2101:             if multimodal_fields:
+2102:                 loop_multimodal_fields = {}
+2103:                 for k, v in multimodal_fields.items():
+2104:                     selected = [v[i] for i in idxs_with_tool]
+2105:                     # Per-token fields (e.g. token_type_ids) need zero-padding to match extended prompt length
+2106:                     if isinstance(selected[0], list):
+2107:                         selected = [
+2108:                             s + [0] * (len(pct) - len(s))
+2109:                             for s, pct in zip(selected, prompt_completion_tool_ids, strict=True)
+2110:                         ]
+2111:                     loop_multimodal_fields[k] = selected
+2112:             else:
+2113:                 loop_multimodal_fields = {}
+2114: 
+2115:             # Generate new completions after tool execution (using concatenated IDs, no re-tokenization)
+2116:             post_tool_ids, post_tool_logprobs = self._generate_single_turn(
+2117:                 prompt_completion_tool_ids, loop_images, loop_multimodal_fields
+2118:             )
+2119: 
+2120:             # Truncate so that pct[len(prompt_ids[idx]) :] + post_tool does not exceed max_completion_length.

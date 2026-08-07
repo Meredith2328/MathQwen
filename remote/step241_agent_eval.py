@@ -8,14 +8,15 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 def parse_tool_call(text):
-    m = re.search(r"\{.*\}", text, re.DOTALL)
-    if not m:
-        return None
-    try:
-        d = json.loads(m.group(0))
-        return d.get("name"), d.get("arguments")
-    except Exception:
-        return None
+    decoder = json.JSONDecoder()
+    for m in re.finditer(r"\{", text):
+        try:
+            obj, _ = decoder.raw_decode(text[m.start():])
+            if isinstance(obj, dict):
+                return obj.get("name"), obj.get("arguments")
+        except Exception:
+            continue
+    return None
 
 
 def norm(s):
@@ -24,13 +25,14 @@ def norm(s):
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", required=True)
+ap.add_argument("--adapter", default=None)
 ap.add_argument("--data", default="/mnt/data/projects/chap11/agent/data/test.jsonl")
 ap.add_argument("--n", type=int, default=150)
 ap.add_argument("--max-new-tokens", type=int, default=120)
 ap.add_argument("--out", default=None)
 args = ap.parse_args()
 
-tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+tok = AutoTokenizer.from_pretrained(args.adapter or args.model, trust_remote_code=True)
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
 tok.padding_side = "left"
@@ -38,6 +40,10 @@ model = AutoModelForCausalLM.from_pretrained(
     args.model, trust_remote_code=True, dtype=torch.bfloat16,
     attn_implementation="sdpa", device_map="auto",
 ).eval()
+if args.adapter:
+    from peft import PeftModel
+    model = PeftModel.from_pretrained(model, args.adapter)
+    model.eval()
 
 rows = [json.loads(l) for l in open(args.data)][: args.n]
 PROMPT_TMPL = (
@@ -45,7 +51,13 @@ PROMPT_TMPL = (
     "User request: {query}\n"
     'Output ONLY a single JSON tool call in this exact format: {{"name": "<tool_name>", "arguments": {{...}}}}'
 )
-prompts = [PROMPT_TMPL.format(tools=r["tools"], query=r["query"]) for r in rows]
+prompts = [
+    tok.apply_chat_template(
+        [{"role": "user", "content": PROMPT_TMPL.format(tools=r["tools"], query=r["query"])}],
+        tokenize=False, add_generation_prompt=True,
+    )
+    for r in rows
+]
 enc = tok(prompts, return_tensors="pt", padding=True, truncation=True, max_length=1024).to("cuda")
 
 name_ok = arg_ok = full_ok = fmt_ok = 0

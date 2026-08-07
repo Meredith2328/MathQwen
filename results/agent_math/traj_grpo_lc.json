@@ -1,0 +1,171 @@
+{
+  "tag": "grpo_lc",
+  "trajectories": [
+    {
+      "kind": "longchain",
+      "query": "Work step by step with the calculator: compute 949213 * 5644, 691221 * 1921, 391236 * 7129, 248403 * 5017, 784625 * 2443, 923895 * 4091 separately with the calculator, then compute the total of the 6 products. Use the calculator tool for each step and report the final answer.",
+      "expected": "16417046328",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 1: compute 949213 * 5644.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"949213 * 5644\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "949213 * 5644"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "5357358172"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 2: compute 691221 * 1921.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"691221 * 1921\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "691221 * 1921"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "1327835541"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 3: compute 391236 * 7129.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"391236 * 7129\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "391236 * 7129"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "2789121444"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 4: compute 248403 * 5017.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"248403 * 5017\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "248403 * 5017"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "1246237851"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 5: compute 784625 * 2443.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"784625 * 2443\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "784625 * 2443"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "1916838875"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 6: compute 923895 * 4091.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"923895 * 4091\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "923895 * 4091"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "3779654445"
+        },
+        {
+          "role": "assistant",
+          "content": "(max rounds reached)"
+        }
+      ]
+    },
+    {
+      "kind": "longchain",
+      "query": "Work step by step with the calculator: first compute 702501 * 1498, then add 15255, then multiply by 717, then add 685914, then multiply by 748, then add 172623. Use the calculator tool for each step and report the final answer.",
+      "expected": "564398959158243",
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 1: compute 702501 * 1498.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"702501 * 1498\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "702501 * 1498"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "1052346498"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 2: compute 1052346498 + 15255.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"1052346498 + 15255\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "1052346498 + 15255"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "1052361753"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 3: compute 1052361753 * 717.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"1052361753 * 717\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "1052361753 * 717"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "754543376901"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 4: compute 754543376901 + 685914.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"754543376901 + 685914\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "754543376901 + 685914"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "754544062815"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 5: compute 754544062815 * 748.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"754544062815 * 748\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "754544062815 * 748"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "564398958985620"
+        },
+        {
+          "role": "assistant",
+          "content": "<think>\nStep 6: compute 564398958985620 + 172623.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"564398958985620 + 172623\"}}\n</tool_call>",
+          "tool": "calculator",
+          "args": {
+            "expression": "564398958985620 + 172623"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "564398959158243"
+        },
+        {
+          "role": "assistant",
+          "content": "(max rounds reached)"
+        }
+      ]
+    }
+  ]
+}

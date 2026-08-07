@@ -1,0 +1,70 @@
+{
+  "seed": 42,
+  "n_train_per_template": 32,
+  "n_test_per_template": 20,
+  "n_train": 576,
+  "n_test": 120,
+  "train_tags": [
+    "calendar_msg",
+    "calendar_plan",
+    "data_clean",
+    "db_report",
+    "db_update",
+    "file_archive",
+    "file_db_summary",
+    "file_edit_fix",
+    "find_read_sum",
+    "group_sum_report",
+    "math_report",
+    "message_flow",
+    "multi_app_report",
+    "notes_cleanup",
+    "terminal_inspect",
+    "terminal_sort",
+    "text_format",
+    "text_parse_file"
+  ],
+  "test_tags": [
+    "calendar_multi",
+    "multi_app_plan",
+    "terminal_fix",
+    "text_join_flow",
+    "web_db",
+    "web_research"
+  ],
+  "train_step_range": [
+    4,
+    7
+  ],
+  "test_step_range": [
+    5,
+    8
+  ],
+  "n_train_tools": 45,
+  "n_test_tools": 47,
+  "train_apps": [
+    "workspace",
+    "data",
+    "notes",
+    "calendar",
+    "messages",
+    "math",
+    "text",
+    "terminal"
+  ],
+  "test_apps": [
+    "workspace",
+    "data",
+    "notes",
+    "calendar",
+    "messages",
+    "math",
+    "text",
+    "terminal",
+    "web"
+  ],
+  "held_out_apps": [
+    "web"
+  ],
+  "selfcheck_ok": true
+}

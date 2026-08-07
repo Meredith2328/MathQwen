@@ -1,0 +1,1774 @@
+{
+  "task": "toolcall",
+  "num_samples": 150,
+  "format_accuracy": 0.94,
+  "tool_name_accuracy": 0.88,
+  "args_accuracy": 0.38,
+  "full_accuracy": 0.38,
+  "per_sample": [
+    {
+      "query": "Convert 69 meters to feet.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "69",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert 69 meters to feet. The available functions include unit_converter, currency_converter, web_search, etc. The unit_converter function is suitable for this task.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": 69, \"from_unit\": \"meters\", \"to_unit\": \"feet\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to call mom at 6 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "call mom",
+        "time": "6 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to call mom at 6 PM. This involves setting a reminder.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"call mom\", \"time\": \"6 PM\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in Shanghai. The available functions include datetime, which gets current date and time. So, I need to call the datetime function with the city parameter set to \"Shanghai\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"city\": \"Shanghai\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to pay bills at 6 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "pay bills",
+        "time": "6 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to pay bills at 6 PM. This involves setting a reminder.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"pay bills at 6 PM\", \"time\": \"18:00\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Emma with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Emma",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Emma\", \"subject\": \"Project update\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 61 celsius to fahrenheit.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "61",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\nStep 1: use calculator tool to compute 61°C to °F.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"61 * 1.8000000000000001\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Meeting notes' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Meeting notes",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email to Carol with specific details.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"carol@example.com\", \"subject\": \"Meeting notes\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|e",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email to Carol with specific details.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"carol@example.com\", \"subject\": \"Project update\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in Sydney tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "Sydney"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in Sydney tomorrow. The available functions are weather, datetime, calculator, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Sydney\"}}\n</tool_call><|i",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about quantum computing.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "quantum computing"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about quantum computing. The appropriate function for this is web_search. The parameters required are a query string, so I need to construct that query. The user mentioned \"latest news about quantum computing,\" so the query would be \"latest news about quantum computing\". I call the web_search function with this query.\n</think>\n\n<tool_cal",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 3485 CNY to USD.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "3485",
+        "from_currency": "CNY",
+        "to_currency": "USD"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert 3485 CNY to USD. The available functions are calculator, weather, datetime, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar, and translate. The unit_converter function is suitable for this task as it converts between units.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"",
+      "format_ok": true,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email to Carol with specific details.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"carol@example.com\", \"subject\": \"Project update\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Ada Lovelace from Wikipedia.\n</think>\n\nTo summarize Ada Lovelace, I will use the wikipedia tool.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in London tomorrow. The available functions are weather, datetime, calculator, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"London\"}}\n</tool_call><|i",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Galileo Galilei from Wikipedia. The available functions are web_search, wikipedia, calculator, weather, datetime, unit_converter, currency_converter, email_sender, alarm, reminder, calendar. The wikipedia function is suitable for this task.\n</think>\n\n<tool_call>\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Gali",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about quantum computing.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "quantum computing"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about quantum computing. The appropriate function for this is web_search. The parameters required are a query string, so I need to construct that query. The user mentioned \"latest news about quantum computing,\" so the query would be \"latest news about quantum computing\". I call the web_search function with this query.\n</think>\n\n<tool_cal",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 2428 USD to CNY.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "2428",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert USD to CNY. The available functions include currency_converter and translate. Since currency_converter is for unit conversion, it's the correct choice here.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"2428\", \"from_unit\": \"USD\", \"to_unit\": \"CNY\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><",
+      "format_ok": true,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a sprint planning for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "sprint planning",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a sprint planning event for Friday at 3 PM. Looking at the available tools, the calendar function seems appropriate for creating a calendar event. The parameters required are title and time.\n</think>\n\n<tool_call>\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"sprint planning\", \"time\": \"2023-09-05T15:00:00Z\"}}\n</tool_call><|im_en",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What is 591 + 897? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "591 + 897"
+      },
+      "gen": "<think>\nStep 1: calculate 591 + 897.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"591 + 897\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to pay bills at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "pay bills",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to pay bills at 7 PM. This involves setting a reminder. The appropriate function is \"reminder\".\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"pay bills at 7 PM\", \"time\": \"7:00\"}}</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 79 celsius to fahrenheit.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "79",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\nStep 1: use calculator tool to compute 79°C to °F.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"79 * 1.8000000000000001\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 83 kilograms to pounds.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "83",
+        "from_unit": "kilograms",
+        "to_unit": "pounds"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert 83 kilograms to pounds. The available functions include unit_converter and currency_converter. Since the unit conversion is between kilograms and pounds, the unit_converter function is appropriate.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": 83, \"from_unit\": \"kg\", \"to_unit\": \"lb\"}}\n</tool_call><|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to water plants at 6 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "water plants",
+        "time": "6 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to be reminded to water plants at 6 PM. The available functions include reminder. The function name is \"reminder\" and requires \"text\" and \"time\". The user provided both: \"text\" is \"Remind me to water plants at 6 PM\" and \"time\" is \"6 PM\". So, call the reminder function with these arguments.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a team standup for next Monday 2 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a team standup for next Monday at 2 PM. The available tools include calendar, reminder, alarm, and calculator. The calendar function is for creating events, so I should use that.\n</think>\n\n<tool_call>\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"team standup\", \"time\": \"2 PM next Monday\"}}\n</tool_call><|im_end|><|endoftext|><|e",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a team standup for Friday at 3 PM. The available tools include calendar, reminder, alarm, and web_search. The calendar function is for creating events, so I should use that. However, the user didn't specify a particular event type or details beyond the time and date. The calendar tool requires title and time as parameters. The",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to Alice with subject 'Hello' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Alice",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Alice\", \"subject\": \"Hello\", \"body\": \"we are on track.\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Translate 'thank you' into French.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "thank you",
+        "target_language": "French"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to translate the word 'thank you' into French. The available tools include translate, which requires text and target_language.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"arguments\": {\"text\": \"thank you\", \"target_language\": \"french\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 2686 JPY to USD.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "2686",
+        "from_currency": "JPY",
+        "to_currency": "USD"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert 2686 JPY to USD. The available functions include currency_converter and translate. Since currency conversion is required, currency_converter is the appropriate function.\n</think>\n\n<tool_call>\n{\"name\": \"currency_converter\", \"arguments\": {\"value\": \"2686\", \"from_unit\": \"JPY\", \"to_unit\": \"USD\"}}\n</tool_call><|im_end|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in Tokyo. The available functions include datetime, which gets current date and time. So, I need to call the datetime function with the city parameter set to \"Tokyo\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in Sydney. The available functions include datetime, which gets current date and time. So, call the datetime function with the city parameter set to \"Sydney\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"city\": \"Sydney\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about quantum computing.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "quantum computing"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about quantum computing. The appropriate function for this is web_search. The parameters required are a query string, so I need to construct that query. The user mentioned \"latest news about quantum computing,\" so the query would be \"latest news about quantum computing\". I call the web_search function with this query.\n</think>\n\n<tool_cal",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 8:15 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "8:15 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 8:15 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"08:15\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endofte",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 3957 CNY to USD.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "3957",
+        "from_currency": "CNY",
+        "to_currency": "USD"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert 3957 CNY to USD. The available functions include currency_converter and translate. Since the user is asking for currency conversion, currency_converter is the right choice.\n</think>\n\n<tool_call>\n{\"name\": \"currency_converter\", \"arguments\": {\"value\": \"3957\", \"from_unit\": \"CNY\", \"to_unit\": \"USD\"}}\n</tool_call><|im_end|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into French.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "good morning",
+        "target_language": "French"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to translate 'good morning' into French. The available tools include translate, which handles text translation between languages.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"arguments\": {\"text\": \"good morning\", \"target_language\": \"fr\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Alice with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Alice",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email to Alice with specific details.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"alice@example.com\", \"subject\": \"Project update\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 88 meters to feet.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "88",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert meters to feet. The available functions include unit_converter.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": 88, \"from_unit\": \"meters\", \"to_unit\": \"feet\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|e",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Set an alarm for 8:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "8:00 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 8:00 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"8:00\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Isaac Newton from Wikipedia. The available functions are wikipedia, web_search, calculator, weather, datetime, unit_converter, currency_converter, email_sender, alarm, reminder, calendar. The wikipedia function is suitable for this task.\n</think>\n\n<tool_call>\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Isaac N",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 4405 USD to CNY.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "4405",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert USD to CNY. The available functions include currency_converter and translate. Since currency_converter is for unit conversion, it's the correct choice here.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"4405\", \"from_unit\": \"USD\", \"to_unit\": \"CNY\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><",
+      "format_ok": true,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Hello' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email to Carol with the specified subject and message.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Carol\", \"subject\": \"Hello\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endo",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to pay bills at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "pay bills",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to pay bills at 7 PM. This involves setting a reminder. The appropriate function is \"reminder\".\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"pay bills at 7 PM\", \"time\": \"7:00\"}}</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in London tomorrow. The available functions are weather, datetime, calculator, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"London\"}}\n</tool_call><|i",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to Alice with subject 'Hello' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Alice",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Alice\", \"subject\": \"Hello\", \"body\": \"we are on track.\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to call mom at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "call mom",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to call mom at 5 PM. This involves setting a reminder.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"call mom\", \"time\": \"5 PM\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Schedule a sprint planning for next Monday 2 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "sprint planning",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a sprint planning event for next Monday at 2 PM. The available tools include calendar, reminder, alarm, and web_search. The calendar function is designed to create calendar events, which fits the task. So, I should call the calendar function with the event details.\n</think>\n\n<tool_call>\n{\"name\": \"calendar\", \"arguments\": {\"titl",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 3354 USD to CNY.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "3354",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert USD to CNY. The available functions are calculator, weather, datetime, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar, translate.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": 3354, \"from_unit\": \"USD\", \"to_unit\": \"CNY\"}}\n</tool_call><|im_end|><|en",
+      "format_ok": true,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in Shanghai. The available functions include datetime, which gets current date and time. So, I need to call the datetime function with the city parameter set to \"Shanghai\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"city\": \"Shanghai\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What is 323 + 516? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "323 + 516"
+      },
+      "gen": "<think>\nStep 1: calculate 323 + 516.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"323 + 516\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in London tomorrow. The available functions are weather, datetime, calculator, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"London\"}}\n</tool_call><|i",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Set an alarm for 7:45 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "7:45 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 7:45 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"7:45\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Invoice' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Invoice",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email to Carol with specific details.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Carol\", \"subject\": \"Invoice\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to call mom at 8 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "call mom",
+        "time": "8 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to call mom at 8 PM. This involves setting a reminder, so the function is \"reminder\".\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"call mom\", \"time\": \"8 PM\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|e",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a team standup for Friday at 3 PM. The available tools include calendar, reminder, alarm, and web_search. The calendar function is for creating events, so I should use that. However, the user didn't specify a particular event type or details beyond the time and date. The calendar tool requires title and time as parameters. The",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to pay bills at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "pay bills",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to pay bills at 7 PM. This involves setting a reminder. The appropriate function is \"reminder\".\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"pay bills at 7 PM\", \"time\": \"7:00\"}}</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What is 718 - 391? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "718 - 391"
+      },
+      "gen": "<think>\nStep 1: compute 718 - 391.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"718 - 391\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endofte",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to David with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "David",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"David\", \"subject\": \"Project update\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endo",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about AI.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "AI"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about AI. The appropriate function for this is web_search. The function parameters require a query, so I need to construct that query. The user's query is \"latest news about AI\", so the function call would be to web_search with the query \"latest news about AI\".\n</think>\n\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"latest n",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a design review for next Monday 2 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "design review",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a design review for next Monday at 2 PM. The available tools are calculator, weather, datetime, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar, and translate. The calendar function is for creating events, which fits here.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endo",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a design review for tomorrow 10 AM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "design review",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to schedule a design review for tomorrow at 10 AM. The available functions are calculator, weather, datetime, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar, translate. The calendar function is for creating events, which matches the user's request. So, call the calendar function with",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Summarize Alan Turing from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Alan Turing"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Alan Turing from Wikipedia. The available functions are wikipedia, web_search, calculator, weather, datetime, unit_converter, currency_converter, email_sender, alarm, reminder, calendar. The wikipedia function is designed to look up a topic on Wikipedia, which fits the user's request. Therefore, I should call th",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 17 meters to feet.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "17",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert 17 meters to feet. The available functions include unit_converter, currency_converter, web_search, etc. The unit_converter function is suitable for this task.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": 17, \"from_unit\": \"meters\", \"to_unit\": \"feet\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in London tomorrow. The available functions are weather, datetime, calculator, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"London\"}}\n</tool_call><|i",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Schedule a team standup for tomorrow 10 AM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a team standup for tomorrow at 10 AM. The available tools include calendar, reminder, alarm, and calculator. The calendar function is for creating events, so I should use that.\n</think>\n\n<tool_call>\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"team standup\", \"time\": \"tomorrow 10:00\"}}\n</tool_call><|im_end|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about climate change. The appropriate function for this is web_search. The function parameters require a query, so I need to construct that query. The user's query is \"latest news about climate change\". I will use \"climate change\" as the query. Therefore, the function call should be to web_search with {\"query\": \"climate change\"}.\n</think",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in Sydney. The available functions include datetime, which gets current date and time. So, call the datetime function with the city parameter set to \"Sydney\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"city\": \"Sydney\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 10 kilograms to pounds.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "10",
+        "from_unit": "kilograms",
+        "to_unit": "pounds"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert 10 kilograms to pounds. The available functions include unit_converter and currency_converter. Since the unit conversion is between kilograms and pounds, the unit_converter function is appropriate.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": 10, \"from_unit\": \"kg\", \"to_unit\": \"lb\"}}\n</tool_call><|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to call mom at 6 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "call mom",
+        "time": "6 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to call mom at 6 PM. This involves setting a reminder.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"call mom\", \"time\": \"6 PM\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about climate change. The appropriate function for this is web_search. The function parameters require a query, so I need to construct that query. The user's query is \"latest news about climate change\". I will use \"climate change\" as the query. Therefore, the function call should be to web_search with {\"query\": \"climate change\"}.\n</think",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to buy milk at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "buy milk",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to buy milk at 7 PM. This involves setting a reminder. The appropriate function is \"reminder\".\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"Remind me to buy milk at 7 PM.\", \"time\": \"7:00\"}}</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in Tokyo. The available functions include datetime, which gets current date and time. So, I need to call the datetime function with the city parameter set to \"Tokyo\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 8:15 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "8:15 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 8:15 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"08:15\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endofte",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in Shanghai tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "Shanghai"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in Shanghai tomorrow. The available functions are weather, calendar, calculator, datetime, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Shanghai\"}}\n</tool_call",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in Shanghai. The available functions include datetime, which gets current date and time. So, I need to call the datetime function with the city parameter set to \"Shanghai\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"city\": \"Shanghai\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about climate change. The appropriate function for this is web_search. The function parameters require a query, so I need to construct that query. The user's query is \"latest news about climate change\". I will use \"climate change\" as the query. Therefore, the function call should be to web_search with {\"query\": \"climate change\"}.\n</think",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to water plants at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "water plants",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to be reminded to water plants at 5 PM. The available functions include reminder. The function name is \"reminder\" and requires \"text\" and \"time\". The user provided both: \"text\" is \"Remind me to water plants at 5 PM\" and \"time\" is \"5 PM\". So, call the reminder function with these arguments.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in London?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in London. The available functions include datetime, which gets current date and time. So, call the datetime function with the city parameter set to \"London\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Europe/London\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What is 141 / 771? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "141 / 771"
+      },
+      "gen": "<think>\nStep 1: calculate 141 / 771.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"141 / 771\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Set an alarm for 6:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "6:00 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 6:00 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"06:00\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endofte",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to David with subject 'Hello' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "David",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"David\", \"subject\": \"Hello\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 6:45 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "6:45 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 6:45 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"06:45\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endofte",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 7:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "7:00 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 7:00 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"7:00\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into Japanese.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "good morning",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to translate 'good morning' into Japanese. The available functions include translate.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"arguments\": {\"text\": \"good morning\", \"target_language\": \"Japanese\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Schedule a team standup for tomorrow 10 AM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a team standup for tomorrow at 10 AM. The available tools include calendar, reminder, alarm, and calculator. The calendar function is for creating events, so I should use that.\n</think>\n\n<tool_call>\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"team standup\", \"time\": \"tomorrow 10:00\"}}\n</tool_call><|im_end|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to David with subject 'Invoice' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "David",
+        "subject": "Invoice",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email to David with specific details.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"David\", \"subject\": \"Invoice\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a team standup for Friday at 3 PM. The available tools include calendar, reminder, alarm, and web_search. The calendar function is for creating events, so I should use that. However, the user didn't specify a particular event type or details beyond the time and date. The calendar tool requires title and time as parameters. The",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Translate 'see you later' into French.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "see you later",
+        "target_language": "French"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to translate the phrase 'see you later' into French. The available tools include the translate function.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"arguments\": {\"text\": \"see you later\", \"target_language\": \"fr\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in New York tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "New York"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in New York tomorrow. The available functions are weather, datetime, calculator, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"New York\"}}\n</tool_call",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to call mom at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "call mom",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to call mom at 5 PM. This involves setting a reminder.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"call mom\", \"time\": \"5 PM\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in London?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in London. The available functions include datetime, which gets current date and time. So, call the datetime function with the city parameter set to \"London\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Europe/London\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to water plants at 8 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "water plants",
+        "time": "8 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to be reminded to water plants at 8 PM. The available functions include reminder. The function name is \"reminder\" and requires \"text\" and \"time\". The user provided both: \"text\" is \"Remind me to water plants at 8 PM\" and \"time\" is \"8 PM\". So, call the reminder function with these arguments.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to water plants at 8 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "water plants",
+        "time": "8 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to be reminded to water plants at 8 PM. The available functions include reminder. The function name is \"reminder\" and requires \"text\" and \"time\". The user provided both: \"text\" is \"Remind me to water plants at 8 PM\" and \"time\" is \"8 PM\". So, call the reminder function with these arguments.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 9:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "9:00 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 9:00 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"9:00\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'hello' into Chinese.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "hello",
+        "target_language": "Chinese"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to translate the word 'hello' into Chinese. The available functions include translate, which requires text and target_language.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"arguments\": {\"text\": \"hello\", \"target_language\": \"zh\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'thank you' into Japanese.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "thank you",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to translate the word 'thank you' into Japanese. The available tools include translate, which handles text translation.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"arguments\": {\"text\": \"thank you\", \"target_language\": \"Japanese\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endofte",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to Bob with subject 'Invoice' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Bob",
+        "subject": "Invoice",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email to Bob with specific details.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Bob\", \"subject\": \"Invoice\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about Mars mission.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "Mars mission"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about Mars mission. The appropriate function for this is web_search. The function parameters require a query, so I need to construct that query. The user's query is \"latest news about Mars mission\". Therefore, the function call should be web_search with the query \"latest news about Mars mission\".\n</think>\n\n<tool_call>\n{\"name\": \"web_searc",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Ada Lovelace from Wikipedia.\n</think>\n\nTo summarize Ada Lovelace, I will use the wikipedia tool.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'hello' into German.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "hello",
+        "target_language": "German"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to translate the word 'hello' into German. The available functions include translate, which requires text and target_language.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"arguments\": {\"text\": \"hello\", \"target_language\": \"de\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Alan Turing from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Alan Turing"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Alan Turing from Wikipedia. The available functions are wikipedia, web_search, calculator, weather, datetime, unit_converter, currency_converter, email_sender, alarm, reminder, calendar. The wikipedia function is designed to look up a topic on Wikipedia, which fits the user's request. Therefore, I should call th",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Schedule a design review for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "design review",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a design review for Friday at 3 PM. The available tools include calendar, reminder, alarm, and web_search. The calendar function is for creating events, so I should use calendar with the title and time parameters. However, the user might need a reminder instead. Since the task is to schedule the review, the calendar function i",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\nStep 1: Determine if any function is needed to answer the user query.\n</think>\n\nThe user is asking for the current time in New_York.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|e",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in Beijing tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "Beijing"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in Beijing tomorrow. The available functions are weather, calendar, calculator, datetime, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Beijing\"}}\n</tool_call><",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Check the weather in Beijing tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "Beijing"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in Beijing tomorrow. The available functions are weather, calendar, calculator, datetime, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Beijing\"}}\n</tool_call><",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Isaac Newton from Wikipedia. The available functions are wikipedia, web_search, calculator, weather, datetime, unit_converter, currency_converter, email_sender, alarm, reminder, calendar. The wikipedia function is suitable for this task.\n</think>\n\n<tool_call>\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Isaac N",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into Spanish.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "good morning",
+        "target_language": "Spanish"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to translate 'good morning' into Spanish. The available functions include translate.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 6:30 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "6:30 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 6:30 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"6:30\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a team standup for Friday at 3 PM. The available tools include calendar, reminder, alarm, and web_search. The calendar function is for creating events, so I should use that. However, the user didn't specify a particular event type or details beyond the time and date. The calendar tool requires title and time as parameters. The",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about Mars mission.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "Mars mission"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about Mars mission. The appropriate function for this is web_search. The function parameters require a query, so I need to construct that query. The user's query is \"latest news about Mars mission\". Therefore, the function call should be web_search with the query \"latest news about Mars mission\".\n</think>\n\n<tool_call>\n{\"name\": \"web_searc",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'hello' into German.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "hello",
+        "target_language": "German"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to translate the word 'hello' into German. The available functions include translate, which requires text and target_language.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"arguments\": {\"text\": \"hello\", \"target_language\": \"de\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to water plants at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "water plants",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to be reminded to water plants at 7 PM. The available functions include reminder. The function name is \"reminder\" and requires \"text\" and \"time\". The user provided both: \"text\" is \"Remind me to water plants at 7 PM\" and \"time\" is \"7 PM\". So, call the reminder function with these arguments.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in London tomorrow. The available functions are weather, datetime, calculator, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"London\"}}\n</tool_call><|i",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\nStep 1: Determine if any function is needed to answer the user query.\n</think>\n\nThe user is asking for the current time in New_York.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|e",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 15 celsius to fahrenheit.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "15",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\nStep 1: use calculator tool to compute 15°C to °F.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"15 * 1.8000000000000001\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 8:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "8:00 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 8:00 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"8:00\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 4713 EUR to CNY.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "4713",
+        "from_currency": "EUR",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert 4713 EUR to CNY. The available functions are calculator, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar, translate. The unit_converter function is suitable for this task as it converts units.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"4713\", \"",
+      "format_ok": true,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Galileo Galilei from Wikipedia. The available functions are web_search, wikipedia, calculator, weather, datetime, unit_converter, currency_converter, email_sender, alarm, reminder, calendar. The wikipedia function is suitable for this task.\n</think>\n\n<tool_call>\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Gali",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to buy milk at 7 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "buy milk",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to buy milk at 7 PM. This involves setting a reminder. The appropriate function is \"reminder\".\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"Remind me to buy milk at 7 PM.\", \"time\": \"7:00\"}}</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What is 196 * 291? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "196 * 291"
+      },
+      "gen": "<think>\nStep 1: calculate 196 * 291.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"196 * 291\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about stock market.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "stock market"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about the stock market. The relevant function is web_search with query parameter \"latest news about stock market\".\n</think>\n\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"latest news about stock market\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What is 197 - 902? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "197 - 902"
+      },
+      "gen": "<think>\nStep 1: compute 197 - 902.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"197 - 902\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endofte",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Remind me to pay bills at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "pay bills",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to pay bills at 5 PM. This involves setting a reminder. The appropriate function is \"reminder\".\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"pay bills at 5 PM\", \"time\": \"17:00\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endofte",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in Shanghai. The available functions include datetime, which gets current date and time. So, I need to call the datetime function with the city parameter set to \"Shanghai\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"city\": \"Shanghai\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "London"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in London tomorrow. The available functions are weather, datetime, calculator, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"London\"}}\n</tool_call><|i",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Ada Lovelace from Wikipedia.\n</think>\n\nTo summarize Ada Lovelace, I will use the wikipedia tool.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Project update' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Carol",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email to Carol with specific details.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"carol@example.com\", \"subject\": \"Project update\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about stock market.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "stock market"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about the stock market. The relevant function is web_search with query parameter \"latest news about stock market\".\n</think>\n\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"latest news about stock market\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into Chinese.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "good morning",
+        "target_language": "Chinese"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to translate 'good morning' into Chinese. The available tools include translate, which handles text translation between languages.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"arguments\": {\"text\": \"good morning\", \"target_language\": \"zh\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to buy milk at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "buy milk",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to buy milk at 5 PM. This involves setting a reminder. The appropriate function is the \"reminder\" function.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"Remind me to buy milk at 5 PM.\", \"time\": \"17:00\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in Tokyo. The available functions include datetime, which gets current date and time. So, I need to call the datetime function with the city parameter set to \"Tokyo\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Remind me to buy milk at 5 PM.",
+      "expected": "reminder",
+      "expected_args": {
+        "text": "buy milk",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nStep 1: Determine the function to call. The user wants to be reminded to buy milk at 5 PM. This involves setting a reminder. The appropriate function is the \"reminder\" function.\n</think>\n\n<tool_call>\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"Remind me to buy milk at 5 PM.\", \"time\": \"17:00\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Convert 3639 JPY to USD.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "3639",
+        "from_currency": "JPY",
+        "to_currency": "USD"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert 3639 JPY to USD. The available functions include currency_converter and translate. Since currency conversion is required, currency_converter is the appropriate function.\n</think>\n\n<tool_call>\n{\"name\": \"currency_converter\", \"arguments\": {\"value\": \"3639\", \"from_unit\": \"JPY\", \"to_unit\": \"USD\"}}\n</tool_call><|im_end|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Send an email to Emma with subject 'Invoice' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Emma",
+        "subject": "Invoice",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email to Emma with a specific subject and body.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Emma\", \"subject\": \"Invoice\", \"body\": \"we are on track\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Alan Turing from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Alan Turing"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Alan Turing from Wikipedia. The available functions are wikipedia, web_search, calculator, weather, datetime, unit_converter, currency_converter, email_sender, alarm, reminder, calendar. The wikipedia function is designed to look up a topic on Wikipedia, which fits the user's request. Therefore, I should call th",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 98 miles to kilometers.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "98",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\nStep 1: determine which function to call.\n</think>\n\nThe user wants to convert 98 miles to kilometers.<|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": false,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about Mars mission.",
+      "expected": "web_search",
+      "expected_args": {
+        "query": "Mars mission"
+      },
+      "gen": "<think>\nStep 1: The user wants to search for the latest news about Mars mission. The appropriate function for this is web_search. The function parameters require a query, so I need to construct that query. The user's query is \"latest news about Mars mission\". Therefore, the function call should be web_search with the query \"latest news about Mars mission\".\n</think>\n\n<tool_call>\n{\"name\": \"web_searc",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Check the weather in Paris tomorrow.",
+      "expected": "weather",
+      "expected_args": {
+        "city": "Paris"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to check the weather in Paris tomorrow. The available functions are weather, datetime, calculator, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar. The weather function seems appropriate here.\n</think>\n\n<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call><|im_",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Schedule a sprint planning for next Monday 2 PM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "sprint planning",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to schedule a sprint planning event for next Monday at 2 PM. The available tools include calendar, reminder, alarm, and web_search. The calendar function is designed to create calendar events, which fits the task. So, I should call the calendar function with the event details.\n</think>\n\n<tool_call>\n{\"name\": \"calendar\", \"arguments\": {\"titl",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Schedule a design review for tomorrow 10 AM.",
+      "expected": "calendar",
+      "expected_args": {
+        "title": "design review",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to schedule a design review for tomorrow at 10 AM. The available functions are calculator, weather, datetime, unit_converter, currency_converter, web_search, wikipedia, email_sender, alarm, reminder, calendar, translate. The calendar function is for creating events, which matches the user's request. So, call the calendar function with",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 52 miles to kilometers.",
+      "expected": "unit_converter",
+      "expected_args": {
+        "value": "52",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert miles to kilometers. The available functions include unit_converter.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": 52, \"from_unit\": \"miles\", \"to_unit\": \"kilometers\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endo",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What is 221 - 320? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "221 - 320"
+      },
+      "gen": "<think>\nStep 1: compute 221 - 320.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"221 - 320\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endofte",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in London?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in London. The available functions include datetime, which gets current date and time. So, call the datetime function with the city parameter set to \"London\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Europe/London\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|en",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Convert 2697 USD to CNY.",
+      "expected": "currency_converter",
+      "expected_args": {
+        "amount": "2697",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nStep 1: Determine which function to use. The user wants to convert USD to CNY. The available functions include currency_converter and translate. Since currency_converter is for unit conversion, it's the correct choice here.\n</think>\n\n<tool_call>\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": 2697, \"from_unit\": \"USD\", \"to_unit\": \"CNY\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|e",
+      "format_ok": true,
+      "name_ok": false,
+      "args_ok": false
+    },
+    {
+      "query": "What is 521 / 776? Calculate it for me.",
+      "expected": "calculator",
+      "expected_args": {
+        "expression": "521 / 776"
+      },
+      "gen": "<think>\nStep 1: calculate 521 / 776.\n</think>\n\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"521 / 776\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endof",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "expected": "datetime",
+      "expected_args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nStep 1: Determine the required function. The user is asking for the current time in Tokyo. The available functions include datetime, which gets current date and time. So, I need to call the datetime function with the city parameter set to \"Tokyo\".\n</think>\n\n<tool_call>\n{\"name\": \"datetime\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoft",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Galileo Galilei from Wikipedia. The available functions are web_search, wikipedia, calculator, weather, datetime, unit_converter, currency_converter, email_sender, alarm, reminder, calendar. The wikipedia function is suitable for this task.\n</think>\n\n<tool_call>\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Gali",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Translate 'thank you' into Chinese.",
+      "expected": "translate",
+      "expected_args": {
+        "text": "thank you",
+        "target_language": "Chinese"
+      },
+      "gen": "<think>\nStep 1: Determine which tool to use. The user wants to translate the word 'thank you' into Chinese. The available tools include translate, which handles text translation.\n</think>\n\n<tool_call>\n{\"name\": \"translate\", \"arguments\": {\"text\": \"感谢\", \"target_language\": \"zh\"}}</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Set an alarm for 8:00 AM.",
+      "expected": "alarm",
+      "expected_args": {
+        "time": "8:00 AM"
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to set an alarm for 8:00 AM. The available functions include \"alarm\". The function requires \"time\" as a parameter.\n</think>\n\n<tool_call>\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"8:00\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftex",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": false
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Isaac Newton from Wikipedia. The available functions are wikipedia, web_search, calculator, weather, datetime, unit_converter, currency_converter, email_sender, alarm, reminder, calendar. The wikipedia function is suitable for this task.\n</think>\n\n<tool_call>\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Isaac N",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "expected": "wikipedia",
+      "expected_args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nStep 1: Determine the appropriate function to use. The user wants a summary of Isaac Newton from Wikipedia. The available functions are wikipedia, web_search, calculator, weather, datetime, unit_converter, currency_converter, email_sender, alarm, reminder, calendar. The wikipedia function is suitable for this task.\n</think>\n\n<tool_call>\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Isaac N",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    },
+    {
+      "query": "Send an email to Alice with subject 'Hello' saying we are on track.",
+      "expected": "email_sender",
+      "expected_args": {
+        "to": "Alice",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nStep 1: Determine which function to call. The user wants to send an email.\n</think>\n\n<tool_call>\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Alice\", \"subject\": \"Hello\", \"body\": \"we are on track.\"}}\n</tool_call><|im_end|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><",
+      "format_ok": true,
+      "name_ok": true,
+      "args_ok": true
+    }
+  ]
+}
