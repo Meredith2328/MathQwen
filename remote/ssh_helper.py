@@ -6,10 +6,11 @@ Usage examples (run with the moni conda python):
   python ssh_helper.py --put local_path --remote_path /home/ubuntu/xxx
   python ssh_helper.py --get remote_path --local_path local_path
 
-All commands run as user ubuntu@36.103.177.241:22.
+All commands run as user ubuntu@<HOST>:22 (default 36.103.199.229).
 """
 
 import argparse
+import json
 import os
 import posixpath
 import sys
@@ -21,20 +22,33 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-HOST = "36.103.177.241"
-USER = "ubuntu"
-PASSWORD = "46hFD.WzVpEEQaEI"
-PORT = 22
+_CREDS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".ssh_creds.json")
 
 
-def get_client():
+def _load_creds():
+    """Load remote credentials from the local (git-ignored) creds file."""
+    try:
+        with open(_CREDS_FILE, "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+_CREDS = _load_creds()
+HOST = os.environ.get("MATHQWEN_REMOTE_HOST") or _CREDS.get("host", "36.103.199.229")
+USER = os.environ.get("MATHQWEN_REMOTE_USER") or _CREDS.get("user", "ubuntu")
+PASSWORD = os.environ.get("MATHQWEN_REMOTE_PASSWORD") or _CREDS.get("password", "")
+PORT = int(os.environ.get("MATHQWEN_REMOTE_PORT") or _CREDS.get("port", 22))
+
+
+def get_client(host=HOST, port=PORT, user=USER, password=PASSWORD):
     client = paramiko.SSHClient()
     client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
     client.connect(
-        HOST,
-        port=PORT,
-        username=USER,
-        password=PASSWORD,
+        host,
+        port=port,
+        username=user,
+        password=password,
         timeout=30,
         banner_timeout=30,
         auth_timeout=30,
@@ -101,9 +115,13 @@ def main():
     ap.add_argument("--put", nargs=2, metavar=("LOCAL", "REMOTE"))
     ap.add_argument("--get", nargs=2, metavar=("REMOTE", "LOCAL"))
     ap.add_argument("--no-stream", action="store_true")
+    ap.add_argument("--host", default=HOST)
+    ap.add_argument("--user", default=USER)
+    ap.add_argument("--password", default=PASSWORD)
+    ap.add_argument("--port", type=int, default=PORT)
     args = ap.parse_args()
 
-    client = get_client()
+    client = get_client(host=args.host, port=args.port, user=args.user, password=args.password)
     try:
         if args.put:
             put_file(client, args.put[0], args.put[1])

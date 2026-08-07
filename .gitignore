@@ -23,3 +23,20 @@ __pycache__/
 wandb/
 .wandb/
 showcase/shot_*.png
+
+# credentials (never commit)
+remote/.ssh_creds.json
+
+# scratch / logs / rendered QA images
+remote/*.log
+remote/*.json
+paper/paper_page-*.png
+paper/ma_check_*.png
+paper/check_p*.png
+paper/test2.*
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.toc
+paper/*.log
