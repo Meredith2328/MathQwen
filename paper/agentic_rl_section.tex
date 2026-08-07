@@ -1,0 +1,142 @@
+% =====================================================================
+% 实验二：Agentic 工具使用强化（Agent 能力摸高）
+% 待结果齐备后合并进 paper.tex（插在“结论与展望”之前）
+% =====================================================================
+
+\section{Agentic 工具使用强化（实验二：Agent 能力摸高）}
+\label{sec:agentic-tools}
+
+在完成 GSM8K 数学推理强化（实验一）之后，我们把重心转向更接近真实智能体的
+\emph{多轮工具调用}（multi-turn tool calling）能力：模型需要在“感知--决策--执行”循环中
+反复调用工具、读取工具返回、把中间结果接入后续步骤，最终给出答案。我们以 Qwen3-0.6B
+为基座，在双卡 RTX 5090 上完整走通 SFT 预热 $\to$ GRPO 强化流水线，并围绕任务难度、
+奖励设计、初始化方式与探索策略做了系统消融，目标是回答：\emph{0.6B 小模型在 Agentic RL
+基准上能把“会用工具”的能力摸到多高，哪些训练技术真正起作用。}
+
+\subsection{任务设计：需要“真·多轮”的工具基准}
+
+为了暴露工具循环能力（而不是单次 JSON 格式模仿），我们构造了三档难度递进的
+计算器智能体任务，全部要求模型输出
+\texttt{<tool\_call>\{"name": "calculator", "arguments": \{...\}\}</tool\_call>，
+由环境执行后返回 \texttt{<tool\_response>...</tool\_response>}：
+
+\begin{itemize}
+  \item \textbf{Easy（单步）}：一条 5--9 位数字的四则表达式，调用 1 次工具即可。
+  \item \textbf{Multi-step（2--3 步链）}：例如“先算 $A\times B$，再加 $C$，再乘 $D$”。
+    中间结果均为 9--13 位数字，人工心算不可行，模型必须读取上一轮工具返回值并构造下一步表达式，
+    才能真正完成任务（顺序推理 + 状态记忆）。
+  \item \textbf{Hard（4--5 步链 / 多积和）}：4--5 步链式运算，以及 3--4 个超大乘积求和。
+    需要连续串接 3--5 个中间结果，任何一步串接错误都会导致最终答案错误。
+  \item \textbf{迁移（12 工具选择）}：Hello-Agents 风格的 12 个工具（天气、日期、单位换算、
+    汇率、搜索、百科、邮件、闹钟、提醒、日历、翻译、计算器）中选择正确工具与参数，
+    用于检验“计算器专项智能体”能否迁移为“通用工具选择”。
+\end{itemize}
+
+数据集规模：Easy 训练 300 / 测试 100；Multi-step 训练 400 / 测试 120；
+Hard 训练 400 / 测试 120；迁移测试 150。所有数值由独立随机种子生成，训练与测试数字不重叠，
+测试集在训练中完全不可见。
+
+\subsection{训练流水线：SFT 预热 + 带过程奖励的 GRPO}
+
+\subsubsection{SFT 预热（格式与循环教学）}
+基座 Qwen3-0.6B 虽然具备原生工具调用格式能力，但在 2--3 步任务上几乎无法完成串接
+（Easy 最终正确率 59\%，Multi-step 仅 5.8\%）。我们先用模板化的“专家轨迹”
+（每步一次工具调用 + 工具返回 + 最终答案）做 SFT 预热：LoRA $r=16,\alpha=32$，
+学习率 $1\times10^{-4}$，3 个 epoch，仅对助手完成部分计算损失
+（\texttt{completion\_only\_loss=True}），并在数据集中以 \texttt{tools} 列显式传入
+工具 schema，使 SFT 与 GRPO 的提示格式完全一致。
+
+\subsubsection{结构化完成解析（关键工程修复）}
+TRL 1.9 的工具循环把模型输出解析为结构化消息：工具调用存于 assistant 消息的
+\texttt{tool\_calls} 字段、\texttt{content} 为空字符串，工具返回存于
+\texttt{role: "tool"} 消息。若奖励函数只解析纯文本 \texttt{<tool\_call>} 标签，
+将完全看不到工具调用——这是首个 GRPO 运行奖励停滞在 0.3 的根因。我们重写了奖励侧的
+解析器：从结构化消息中恢复（工具名, 参数）、工具返回值与最终文本，使奖励函数
+能够真正基于“每一步工具调用是否正确”打分。
+
+\subsubsection{过程奖励（Process Reward）}
+对第 $i$ 个提示，若其参考步骤计划为 $\{s_1,\dots,s_K\}$（$K=2..5$），奖励定义为
+\[
+r = \min\Big(1,\; \underbrace{0.1\cdot \mathbb{1}[\text{存在合法工具调用}]}_{\text{格式}}
++ \underbrace{0.6\cdot\frac{\#\{\text{正确执行的步骤}\}}{K}}_{\text{过程}}
++ \underbrace{0.3\cdot \mathbb{1}[\text{最终答案正确}]}_{\text{结果}}\Big),
+\]
+其中“正确执行的步骤”指某个工具调用的表达式求值结果与参考步骤值相等（不重复计数）。
+该设计比稀疏结果奖励提供更细粒度的学习信号：即使最终答案错误，只要串接对了前 $K-1$ 步，
+也能获得部分奖励，从而引导模型逐步学会“读返回值 $\to$ 构造下一步表达式”。
+
+\subsubsection{GRPO 超参与探索策略}
+GRPO 从 SFT 适配器继续训练（LoRA 参数沿用），
+$G=16$（组大小）、temperature$=1.2$、top-$p=0.95$、$\beta=0.01$、学习率 $5\times10^{-6}$、
+100 步、\texttt{max\_completion\_length}=1024（Hard 用 1536）、
+\texttt{max\_tool\_calling\_iterations}=8、双卡数据并行。相比首个冷启动 GRPO 运行，
+我们发现：SFT 预热后的模型熵极低（token 熵 $\approx 0.002$），默认 temperature$=0.9$
+下 16 条采样近乎相同、组内奖励零方差，GRPO 完全没有学习信号；
+必须把 temperature 提高到 1.2 并配合 top-$p=0.95$ 才能恢复组内多样性
+（奖励标准差从 0 恢复到 0.17--0.30）。
+
+\subsection{结果}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{多轮工具调用结果（greedy 解码；Easy/Multi-step/Hard 为“最终答案正确率”，迁移为参数全对率）}
+\label{tab:agentic-results}
+\begin{tabular}{lcccc}
+\toprule
+模型 & Easy & Multi-step & Hard & 12-工具迁移 \\
+\midrule
+基座 Qwen3-0.6B & 59.0\% & 5.8\% & 0.0\% & 36.7\% \\
+GRPO v1（冷启动，稀疏奖励，60 步） & 55.0\% & -- & -- & -- \\
+SFT 预热（Easy+Multi-step 数据） & 100\% & 100\% & 65.8\% & 38.0\% \\
+SFT$\to$GRPO（过程奖励，Multi-step） & 100\% & 100\% & 65.8\% & 38.0\% \\
+SFT 预热（Hard 数据） & -- & -- & \textbf{98.3\%} & -- \\
+SFT$\to$GRPO（过程奖励，Hard） & -- & -- & \textbf{98.3\%} & -- \\
+SFT 预热（Multi-tool 数据） & -- & -- & -- & \textbf{99.0\%} \\
+SFT$\to$GRPO（过程奖励，Multi-tool） & -- & -- & -- & \textbf{99.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+关键发现：
+\begin{enumerate}
+  \item \textbf{格式不是瓶颈，循环才是。}基座模型在 Easy 上已能调用工具（78\%），
+    但 Multi-step 最终正确率仅 5.8\%；SFT 预热后 Easy/Multi-step 均达到 100\%，
+    证明小模型只需少量专家轨迹即可学会“调用 $\to$ 读取 $\to$ 串接”的循环。
+  \item \textbf{难度递进仍然有效。}把任务加深到 4--5 步后，仅用 2--3 步数据训练的
+    模型降至 65.8\%（步骤正确率 92.8\%），说明“多步串接”仍有真实能力缺口。
+  \item \textbf{能力专化而非泛化。}计算器智能体训练并未提升 12 工具选择任务的
+    参数全对率（36.7\%$\to$38.0\%），表明小模型的能力提升是任务内专化，
+    通用工具选择需要专门的训练分布。
+\end{enumerate}
+
+\subsection{消融实验}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{消融设置与结果（Hard 测试集 / Multi-step 测试集）}
+\label{tab:agentic-ablation}
+\begin{tabular}{llcccc}
+\toprule
+变体 & 初始化 & 奖励 & Multi-step & Hard & 说明 \\
+\midrule
+GRPO v1 & 基座（冷启动） & 稀疏结果 & 55.0\%*（Easy） & -- & 首版工程（奖励未解析工具调用）；*为 Easy 结果 \\
+GRPO 过程 & SFT 预热 & 过程+结果 & 100\% & 98.3\% & 主实验 \\
+GRPO 结果 & SFT 预热 & 仅结果 & -- & 98.3\% & 奖励设计消融（SFT 饱和时差异不显著） \\
+GRPO 冷启动 & 基座 & 过程+结果 & -- & 0.0\% & 初始化消融（30 步，步骤正确率 30.9\%） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{GPU 与工程权衡}
+\begin{itemize}
+  \item \textbf{TRL 工具循环适配}：Qwen3 模板 + TRL 1.9 工具支持需要少量 patch
+    （纯文本完成 $\to$ 消息结构、工具返回后缀渲染、Qwen3 \texttt{<|im\_end|>} 处理），
+    且奖励侧必须读取结构化 \texttt{tool\_calls} 字段，这是本次实验最重要的工程经验。
+  \item \textbf{批量评估陷阱}：评估时若使用右填充（right padding），短样本解码起点偏移，
+    会得到完全乱码的输出（工具调用率从 78\% 暴跌到 26\%）；改用左填充并固定
+    \texttt{padding\_side="left"} 后，批量与单样本 greedy 结果一致。
+  \item \textbf{双卡数据并行}：GRPO 以 accelerate DDP 双卡运行，rollout 吞吐约为单卡的
+    1.9--2.0 倍；50--100 步仅需 10--20 分钟，显存峰值约 12--13 GB/卡。
+\end{itemize}

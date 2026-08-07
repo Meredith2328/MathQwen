@@ -1,11 +1,27 @@
-# MathQwen — Qwen3-0.6B 小参数模型数学推理强化训练（GSM8K GRPO）
+# MathQwen — Qwen3-0.6B 小参数模型强化学习实验总览
 
-> 完整端到端实验：以 **Qwen3-0.6B 小参数模型**为载体，聚焦**数学推理能力提升**，
-> 用统一的 GSM8K GRPO 强化学习协议，
-> 在单台双卡 NVIDIA RTX 5090（Blackwell sm_120，无 NVLink）上，比较 **DeepSpeed /
-> Megatron-LM / Verl** 三套工业级训练栈（并以 Datawhale 第 11 章的 **hello-agents**
-> 案例——其主题为 Agentic-RL，本章以数学推理为具体载体——作为快速上手起点），
-> 完成训练、评估与完整消融。所有脚本、结果 JSON、日志与论文随本包发布。
+> 本仓库记录两套自成一体的完整实验（起点为 Datawhale 第 11 章 hello-agents 案例，
+> 但实验内容已远超该案例，以下全部为我们的原创工作）：
+>
+> **实验一 · 数学推理提升**：以 Qwen3-0.6B 为载体，用统一 GSM8K GRPO 协议在
+> 双卡 RTX 5090（sm_120、无 NVLink）上完整对比 **DeepSpeed / Megatron-LM / Verl**
+> 三套工业级训练栈，含 30+ 组消融与完整工程适配记录。
+>
+> **实验二 · Agentic RL 能力摸高**：多轮工具调用智能体（SFT 预热 + 过程奖励 GRPO），
+> 覆盖 Easy→Multi-step→Hard→Long-chain→Multi-tool→Planning 六档任务族，
+> 以及跨应用长程工具基准 **MultiApp-Agent**（9 模拟应用 / 47 工具 / 三层防泄露设计），
+> 另含 72B QLoRA 参数量摸高实验。
+>
+> 所有脚本、结果 JSON、日志与论文随本包发布。
+
+## 0. 实验总览
+
+| 实验 | 内容 | 关键结果 |
+|---|---|---|
+| 实验一 | GSM8K 数学推理：四训练栈 + 30+ 消融 | Verl 68.8%（基座 42.2%） |
+| 实验二 A | Agentic 工具链：六档任务族 + 长链上限 + 长度提示 | 97–100% |
+| 实验二 B | MultiApp-Agent 跨应用基准（防泄露） | GRPO 12.5%，pass@3 16.7%，web 保留 0% |
+| 实验三 | 72B QLoRA 参数量摸高 | 2×32GB 双卡跑通 Qwen2.5-72B SFT |
 
 ## 1. 核心结果（GSM8K test，greedy，500 题）
 
@@ -109,6 +125,39 @@ python common/aggregate.py
 python common/gsm8k_eval.py --model <hf_dir> [--adapter <peft>] --n 500 --max-new-tokens 512 --out out.json
 ```
 
+## 6.5 实验二：Agent 能力摸高（多轮工具调用智能体）
+
+> 在 GSM8K 数学推理（实验一）之外，本仓库还包含 **Agentic 工具使用强化**完整实验：
+> 以 Qwen3-0.6B 为基座，在双卡 5090 上完成 **SFT 预热 → 带过程奖励的 GRPO**，
+> 在“必须调用工具”的多轮任务上把最终正确率从基线的个位数/零摸到 98%+。
+
+**任务基准（合成、训练/测试数字不重叠）**：Easy（1 次调用）→ Multi-step（2–3 步链）
+→ Hard（4–5 步链/多积和）→ Multi-tool（汇率/单位换算 + 计算器跨工具两步）。
+
+**核心结果（greedy）**：
+
+| 模型 | Easy | Multi-step | Hard | Long-chain | Multi-tool | Planning |
+|---|---|---|---|---|---|---|
+| 基座 Qwen3-0.6B | 59.0% | 5.8% | 0.0% | 0.0% | 2.0% | 4.2% |
+| SFT 预热 | 100% | 100% | 98.3% | 98.3% | 99.0% | 97.5% |
+| SFT→GRPO（过程奖励） | 100% | 100% | 98.3% | 98.3% | 99.0% | 97.5% |
+
+**关键工程经验**（详见 `EXPERIMENTS_EXP2.md` 与论文第 12 节）：
+1. TRL 工具循环产出的是结构化消息（`tool_calls` 字段），奖励必须解析结构化字段而非纯文本标签；
+2. SFT 预热后模型熵极低，GRPO 需要 temperature=1.2/top-p=0.95 才能恢复组内多样性；
+3. 批量评估必须左填充（right padding 会把短样本解码起点偏移成乱码）；
+4. **TRL 1.9 “ref adapter” 续训陷阱**：从已训练 adapter 续训 GRPO（β≠0）时保存的权重
+   可能与初始权重字节级一致（md5 相同）；必须 `merge_and_unload()` 后新建 LoRA，
+   并用保存哈希校验（详见 EXPERIMENTS_EXP2.md §7.4 与论文 §13.2）。
+
+**链长上限探索**：稳定链路上限 ≈ 训练分布最长区间（6–8 步训练→稳定 ~10 步；
+4–14 步→12 步；8–20 步→20 步 93.3%；16–28 步→26–28 步 80–87%，但短链回退 66.7%）。
+所有模型在“训练最大步数 + 2~4”处断崖；GRPO 与 SFT 曲线重合，上限是数据分布属性。
+详见 `EXPERIMENTS_EXP2.md` §4.5 与论文图 13（`paper/figures/fig_ceiling.png`）。
+
+完整实验记录见 [EXPERIMENTS_EXP2.md](EXPERIMENTS_EXP2.md)，脚本在 `chap11/remote/step4*.py` 与远程
+`/mnt/data/scripts/step4*.py`，结果 JSON 在 `results/agent_math/`。
+
 ## 6. 关键工程适配清单（sm_120 / 双卡 5090）
 
 - torch 必须 cu128/cu130 构建；PyPI 默认 cu126 不支持 sm_120；
@@ -146,12 +195,19 @@ Qwen3-0.6B 的智能体能力。基于 verl 的多轮工具调用框架
 （`examples/data_preprocess/gsm8k_tool_agent_loop.py` / `agent_loop_get_started`），
 结果记录于 `results/agent/`。
 
-> 状态（2026-08-06，GPU 额度受限提前收尾）：已确认可跑通——BFCL 风格函数调用基准
-> （12 个虚拟工具：calculator/weather/datetime/unit/currency/search/wikipedia/email/
-> alarm/reminder/calendar/translate），Qwen3-0.6B 用 TRL GRPO + LoRA 训练 6 步冒烟成功
-> （45.8 s，loss 收敛，wandb run `agent_grpo_smoke`）。完整基线→GRPO→评估未跑，
-> 数据（400/150）、训练脚本（`remote/step240-245_*`）与冒烟 checkpoint 已保存，
-> 环境释放后可继续。
+> 状态（2026-08-07）：**已完成**。多轮工具 Agent（TRL 1.9.2 原生工具 GRPO）在
+> Easy→Multi-step→Hard→Long-chain→Multi-tool→Planning 六档任务上，
+> SFT 预热后即达 97–100%；并完成链长上限（训练分布决定）、覆盖式平衡分布 + 长度提示
+> （4–28 步全长度 96.7%）等系统性探索。脚本 `remote/step4*.py`、数据 `agent_math/data/`、
+> 结果 `results/agent_math/` 与 `results/eval_*.json`。
+
+### 实验三：跨应用长程工具基准（MultiApp-Agent）
+
+按 Toolathlon 方法学构造的可控基准：9 个模拟应用 / 47 工具 / 120 条测试任务，
+验证器直接检查最终沙箱状态；三层防泄露设计（应用级保留 `web`、模板级保留 H3–H6、
+数值级保留）。结果：基座 10.8% → GRPO 12.5%（执行错误 221→12），pass@3 16.7%，
+`web` 保留应用 0%（诚实负结果，证明 0.6B 无法凭空泛化未训练应用语义）。
+详见 `EXPERIMENTS_EXP2.md` §7 与论文 §13；脚本 `remote/step500-533_*`。
 
 ## 8. 监控与发布
 

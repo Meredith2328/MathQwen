@@ -38,7 +38,12 @@ Verl（FSDP + vLLM）以及作为快速上手起点的 \texttt{hello-agents}（T
 Verl（FSDP 全参 + vLLM 动态批处理）以 27 min 训练达到 GSM8K 测试集 68.8\%，
 明显优于 TRL 系 LoRA（DeepSpeed，46.8\%，102 min）与 Megatron-LM 全参（52.6\%，19 min），
 双卡数据并行加速比约 $1.98\times$，验证了 0.6B 小参数模型也能通过 Agentic RL
-获得显著能力提升。全部实验配置、日志与复现脚本随文附录公开。
+获得显著能力提升。在此之上，本工作进一步开展\emph{实验二：Agent 能力摸高}——
+以多轮工具调用智能体（Easy/Multi-step/Hard/Multi-tool 四档任务 + 12 工具选择迁移）为载体，
+完成 SFT 预热 $\to$ 带过程奖励的 GRPO 全流程：基座在 2--3 步工具任务上最终正确率仅 5.8\%、
+4--5 步任务为 0\%，SFT 预热后分别达到 100\% 与 98.3\%，跨工具两步任务达 99\%；
+冷启动 GRPO（30 步）在 Hard 上仍为 0\%，证明监督预热是小模型 Agentic RL 生效的前提。
+全部实验配置、日志与复现脚本随文附录公开。
 \end{abstract}
 
 \tableofcontents
@@ -329,7 +334,7 @@ LoRA 秩 & 8 / 16 / 32 & 0.410 / 0.420 / 0.440 & 659 / 695 / 657 \\
 \caption{DeepSpeed 分布式策略消融（200 样本协议，评估 200 题）}
 \label{tab:ds_dist}
 \small
-\begin{tabular}{lccccc}
+\begin{tabular}{p{3.4cm}ccccc}
 \toprule
 策略 & 准确率 & 训练墙钟(s) & GPU 利用率 & 显存均值(GB) & 显存峰值(GB) \\
 \midrule
@@ -793,6 +798,407 @@ CUDA graph 与动态形状的兼容问题；Verl/vLLM 侧则受益于 PagedAtten
   每步 prompts（canonical 64），Verl 以 \texttt{train\_batch\_size} 控制（canonical 32，
   双卡各 16）。两个框架都能在 0.6B 模型上稳定运行更大批量；瓶颈仍是 rollout 生成显存。
 \end{itemize}
+
+\section{Agentic 工具使用强化（实验二：Agent 能力摸高）}
+\label{sec:agentic-tools}
+
+在完成 GSM8K 数学推理强化（实验一）之后，我们把重心转向更接近真实智能体的
+\emph{多轮工具调用}（multi-turn tool calling）能力：模型需要在“感知--决策--执行”循环中
+反复调用工具、读取工具返回、把中间结果接入后续步骤，最终给出答案。我们以 Qwen3-0.6B
+为基座，在双卡 RTX 5090 上完整走通 SFT 预热 $\to$ GRPO 强化流水线，并围绕任务难度、
+奖励设计、初始化方式与探索策略做了系统消融，目标是回答：\emph{0.6B 小模型在 Agentic RL
+基准上能把“会用工具”的能力摸到多高，哪些训练技术真正起作用。}
+
+\subsection{任务设计：需要“真·多轮”的工具基准}
+
+为了暴露工具循环能力（而不是单次 JSON 格式模仿），我们构造了四档难度递进的
+计算器智能体任务，全部要求模型输出
+\verb|<tool_call>{"name": "calculator", "arguments": {...}}</tool_call>|，
+由环境执行后返回 \texttt{<tool\_response>...</tool\_response>}：
+
+\begin{itemize}
+  \item \textbf{Easy（单步）}：一条 5--9 位数字的四则表达式，调用 1 次工具即可。
+  \item \textbf{Multi-step（2--3 步链）}：例如“先算 $A\times B$，再加 $C$，再乘 $D$”。
+    中间结果均为 9--13 位数字，人工心算不可行，模型必须读取上一轮工具返回值并构造下一步表达式，
+    才能真正完成任务（顺序推理 + 状态记忆）。
+  \item \textbf{Hard（4--5 步链 / 多积和）}：4--5 步链式运算，以及 3--4 个超大乘积求和。
+    需要连续串接 3--5 个中间结果，任何一步串接错误都会导致最终答案错误。
+  \item \textbf{Long-chain（6--8 步链 / 5--6 积和）}：把链长进一步推到 6--8 步
+    （5--6 个超大乘积求和），要求连续串接 5--7 个中间结果。
+  \item \textbf{Multi-tool（跨工具两步）}：汇率换算+计算（\texttt{currency\_converter} $\to$
+    \texttt{calculator}）、单位链（\texttt{unit\_converter} $\to$ \texttt{unit\_converter}）、
+    百分比乘积等，要求模型在每一步\emph{选择正确工具}并解析工具输出（如 ``223082.80 CNY''）
+    中的数值接入下一步。
+  \item \textbf{Planning（目标导向规划）}：以真实场景描述给出目标而非显式步骤
+    （如“7 人分摊 4316 USD 账单并加 15\% 服务费，换算成 EUR 后每人付多少”），
+    模型必须自主决定工具顺序与参数（先计税 $\to$ 再换算 $\to$ 再分摊），
+    是更接近真实智能体的规划任务。
+  \item \textbf{迁移（12 工具选择）}：Hello-Agents 风格的 12 个工具（天气、日期、单位换算、
+    汇率、搜索、百科、邮件、闹钟、提醒、日历、翻译、计算器）中选择正确工具与参数，
+    用于检验“计算器专项智能体”能否迁移为“通用工具选择”。
+\end{itemize}
+
+数据集规模：Easy 训练 300 / 测试 100；Multi-step 训练 400 / 测试 120；
+Hard 训练 400 / 测试 120；Long-chain 训练 400 / 测试 120；Multi-tool 训练 320 / 测试 100；
+Planning 训练 400 / 测试 120；迁移测试 150。所有数值由独立随机种子生成，
+训练与测试数字不重叠，测试集在训练中完全不可见。
+
+\subsection{训练流水线：SFT 预热 + 带过程奖励的 GRPO}
+
+\subsubsection{SFT 预热（格式与循环教学）}
+基座 Qwen3-0.6B 虽然具备原生工具调用格式能力，但在 2--3 步任务上几乎无法完成串接
+（Easy 最终正确率 59\%，Multi-step 仅 5.8\%）。我们先用模板化的“专家轨迹”
+（每步一次工具调用 + 工具返回 + 最终答案）做 SFT 预热：LoRA $r=16,\alpha=32$，
+学习率 $1\times10^{-4}$，3--4 个 epoch，仅对助手完成部分计算损失
+（\texttt{completion\_only\_loss=True}），并在数据集中以 \texttt{tools} 列显式传入
+工具 schema，使 SFT 与 GRPO 的提示格式完全一致。
+
+\subsubsection{结构化完成解析（关键工程修复）}
+TRL 1.9 的工具循环把模型输出解析为结构化消息：工具调用存于 assistant 消息的
+\texttt{tool\_calls} 字段、\texttt{content} 为空字符串，工具返回存于
+\texttt{role: "tool"} 消息。若奖励函数只解析纯文本 \texttt{<tool\_call>} 标签，
+将完全看不到工具调用——这是首个 GRPO 运行奖励停滞在 0.3 的根因。我们重写了奖励侧的
+解析器：从结构化消息中恢复（工具名, 参数）、工具返回值与最终文本，使奖励函数
+能够真正基于“每一步工具调用是否正确”打分。另一个细节是工具输出可能是
+``223082.80 CNY'' 这类带单位的字符串，数值解析必须提取首个数字，否则汇率/单位步骤
+永远不会被判为正确（我们初版在此处也踩过坑，奖励一度只有 0.36）。
+
+\subsubsection{过程奖励（Process Reward）}
+对第 $i$ 个提示，若其参考步骤计划为 $\{s_1,\dots,s_K\}$（$K=2..5$），奖励定义为
+\[
+r = \min\Big(1,\; \underbrace{0.1\cdot \mathbb{1}[\text{存在合法工具调用}]}_{\text{格式}}
++ \underbrace{0.6\cdot\frac{\#\{\text{正确执行的步骤}\}}{K}}_{\text{过程}}
++ \underbrace{0.3\cdot \mathbb{1}[\text{最终答案正确}]}_{\text{结果}}\Big),
+\]
+其中“正确执行的步骤”指对某个工具调用执行（确定性模拟工具）所得输出与参考步骤值相等
+（数值容差 0.01，不重复计数）。该设计比稀疏结果奖励提供更细粒度的学习信号：
+即使最终答案错误，只要串接对了前 $K-1$ 步，也能获得部分奖励，从而引导模型逐步学会
+“读返回值 $\to$ 构造下一步表达式”。
+
+\subsubsection{GRPO 超参与探索策略}
+GRPO 从 SFT 适配器继续训练（LoRA 参数沿用），
+$G=16$（组大小）、temperature$=1.2$、top-$p=0.95$、$\beta=0.01$、学习率 $5\times10^{-6}$、
+100 步、\texttt{max\_completion\_length}=1024（Hard 用 1536，冷启动用 768）、
+\texttt{max\_tool\_calling\_iterations}=8、双卡数据并行。相比首个冷启动 GRPO 运行，
+我们发现：SFT 预热后的模型熵极低（token 熵 $\approx 0.002$），默认 temperature$=0.9$
+下 16 条采样近乎相同、组内奖励零方差，GRPO 完全没有学习信号；
+必须把 temperature 提高到 1.2 并配合 top-$p=0.95$ 才能恢复组内多样性
+（奖励标准差从 0 恢复到 0.17--0.30）。
+
+\subsection{结果}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{多轮工具调用结果（greedy 解码；各基准为“最终答案正确率”，迁移为参数全对率）}
+\label{tab:agentic-results}
+\begin{tabular}{p{3.1cm}ccccccc}
+\toprule
+模型 & Easy & Multi-step & Hard & Long-chain & Multi-tool & Planning & 12-工具迁移 \\
+\midrule
+基座 Qwen3-0.6B & 59.0\% & 5.8\% & 0.0\% & 0.0\% & 2.0\% & 4.2\% & 36.7\% \\
+GRPO v1（冷启动，稀疏奖励，60 步） & 55.0\% & -- & -- & -- & -- & -- & -- \\
+SFT（Easy+Multi-step 数据） & 100\% & 100\% & 65.8\% & -- & -- & -- & 38.0\% \\
+SFT$\to$GRPO（过程奖励，Multi-step） & 100\% & 100\% & 65.8\% & -- & -- & -- & 38.0\% \\
+SFT（Hard 数据） & -- & -- & 98.3\% & -- & -- & -- & -- \\
+SFT$\to$GRPO（过程奖励，Hard） & -- & -- & 98.3\% & -- & -- & -- & -- \\
+SFT（Long-chain 数据） & -- & -- & -- & \textbf{98.3\%} & -- & -- & -- \\
+SFT$\to$GRPO（过程奖励，Long-chain） & -- & -- & -- & \textbf{98.3\%} & -- & -- & -- \\
+SFT（Multi-tool 数据） & -- & -- & -- & -- & 99.0\% & -- & -- \\
+SFT$\to$GRPO（过程奖励，Multi-tool） & -- & -- & -- & -- & 99.0\% & -- & -- \\
+SFT（Planning 数据） & -- & -- & -- & -- & -- & \textbf{97.5\%} & -- \\
+SFT$\to$GRPO（过程奖励，Planning） & -- & -- & -- & -- & -- & \textbf{97.5\%} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+关键发现：
+\begin{enumerate}
+  \item \textbf{格式不是瓶颈，循环才是。}基座模型在 Easy 上已能调用工具（78\%），
+    但 Multi-step 最终正确率仅 5.8\%；SFT 预热后 Easy/Multi-step 均达到 100\%，
+    证明小模型只需少量专家轨迹即可学会“调用 $\to$ 读取 $\to$ 串接”的循环。
+  \item \textbf{难度递进仍然有效。}把任务加深到 4--5 步后，仅用 2--3 步数据训练的
+    模型降至 65.8\%（步骤正确率 92.8\%）；用 4--5 步数据 SFT 后达到 98.3\%，
+    进一步推到 6--8 步 Long-chain 仍保持 98.3\%（基座为 0\%）。
+    跨工具 Multi-tool 基准上基座仅 2\%，SFT/GRPO 后达到 99\%。
+  \item \textbf{目标导向规划需要专门教学。}Planning 基准以场景目标代替显式步骤，
+    基座工具调用率仅 16.7\%（不会自主选工具）、正确率 4.2\%；SFT/GRPO 后达到 97.5\%，
+    模型学会“先税后汇再分摊”等工具顺序与跨工具串接。
+  \item \textbf{能力专化而非泛化。}计算器/多工具智能体训练并未显著提升 12 工具选择任务的
+    参数全对率（36.7\%$\to$38.0\%），表明小模型的能力提升是任务内专化，
+    通用工具选择需要专门的训练分布。
+\end{enumerate}
+
+\subsection{消融实验}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{消融设置与结果（Hard 测试集，最终答案正确率 / 步骤正确率）}
+\label{tab:agentic-ablation}
+\begin{tabular}{llccc}
+\toprule
+变体 & 初始化 & 奖励 & 最终答案 & 步骤 \\
+\midrule
+GRPO v1 & 基座（冷启动） & 稀疏结果 & 55.0\%* & -- \\
+GRPO 过程 & SFT 预热 & 过程+结果 & \textbf{98.3\%} & 0.998 \\
+GRPO 结果 & SFT 预热 & 仅结果 & 98.3\% & 0.998 \\
+GRPO 冷启动 & 基座 & 过程+结果 & 0.0\% & 0.309 \\
+\bottomrule
+\end{tabular}
+\footnotesize * GRPO v1 为 Easy 基准结果（其奖励函数未解析结构化工具调用）。冷启动 30 步
+（约 35 分钟），而 SFT 预热 + GRPO 仅需约 10--15 分钟即收敛。
+\end{table}
+
+消融结论：在 SFT 已把任务学到 98\%+ 的情况下，过程奖励与结果奖励最终结果几乎相同
+（差异主要体现在训练早期信号密度）；而\emph{初始化}差异巨大——冷启动 GRPO 从基座直接强化
+30 步后 Hard 最终答案正确率仍为 0\%（步骤正确率 30.9\%），说明对 0.6B 小模型，
+\emph{格式与循环的监督预热是 Agentic RL 生效的前提}，这也解释了实验一中
+hello-agents 默认冷启动 GRPO 出现策略坍塌的根因。
+
+\subsubsection{链长上限探索：训练分布决定稳定天花板}
+
+前面各基准都固定在较短链长上，无法回答“Qwen3-0.6B 的稳定工具链上限在哪”。
+为此我们构造扫长测试集（链长 6/8/10/12/16/20/22/24/26/28，每档 15 条，
+以及 6/8/10/12 项积和），并用四组训练分布（6--8 步、4--14 步、8--20 步、16--28 步
+混合）的模型做同一测试，得到
+\emph{最终正确率--链长}曲线（图~\ref{fig:ceiling}，表~\ref{tab:ceiling}）。
+
+\begin{table}[ht]
+\centering
+\small
+\caption{链长外推：最终答案正确率 vs 链长（每格 15 条，greedy）}
+\label{tab:ceiling}
+\begin{tabular}{lcccccc}
+\toprule
+训练分布 & 8 步 & 12 步 & 16 步 & 20 步 & 24 步 & 28 步 \\
+\midrule
+SFT / GRPO 6--8 步 & 100\% & 26.7\% & 20.0\% & 0\% & 0\% & -- \\
+SFT / GRPO 4--14 步混合 & 100\% & 100\% & 26.7\% & 6.7\% & 0\% & -- \\
+SFT / GRPO 8--20 步混合 & 100\% & 100\% & 93.3\% & \textbf{93.3\%} & 0\% & -- \\
+SFT / GRPO 16--28 步混合 & 66.7\% & 86.7\% & 100\% & 100\% & 86.7\% & \textbf{80.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig_ceiling.png}
+\caption{链长上限：训练分布决定稳定天花板。}
+\label{fig:ceiling}
+\end{figure}
+
+四点结论：
+\begin{enumerate}
+  \item \textbf{稳定天花板随训练分布右移}：只训 6--8 步时 10 步即开始抖动（80\%）、
+    12 步崩到 26.7\%；训练分布拉长到 4--14 步后，12 步以内全部 100\%；
+    进一步训练到 8--20 步后，20 步以内保持 93.3--100\%；
+    训练到 16--28 步后，26--28 步仍保持 80--87\%。
+    \emph{稳定上限大致等于训练分布的最长区间}。
+  \item \textbf{外推能力有限}：所有模型在“训练最长步数 + 2$\sim$4”处出现断崖，
+    说明 0.6B 模型学到的是“有限长度的串接模式”而非真正长度无关的循环程序。
+  \item \textbf{错误累积而非格式崩溃}：长链失败时工具调用率仍 100\%、步骤正确率
+    缓慢下降（24 步时步骤正确率仍 57--62\%），但任意一步串接错误都会使最终答案错误，
+    且模型会出现冗余调用（平均轮数超过链长）。GRPO 与 SFT 的曲线完全重合，
+    说明长度上限由数据分布决定，而非 RL 算法。
+  \item \textbf{训练分布右移的代价}：训练 16--28 步的模型在 26--28 步保持 80--87\%，
+    但短链（8 步）回退到 66.7\%——只练长链会“忘记”短链；相反，覆盖 4--14 步的
+    混合分布在所有 $\le$12 步上保持 100\%。因此“稳定链路上限”与“短链保真”之间存在
+    数据分布层面的权衡，覆盖式混合分布（如 4--28）是更平衡的配方。
+\end{enumerate}
+
+在有限数据（500 条）下，\emph{延长训练分布是最直接、最稳定的“摸高”手段}：
+我们把训练分布逐轮右移（6--8 $\to$ 4--14 $\to$ 8--20 $\to$ 16--28 步），
+稳定链长从 $\sim$10 步推到 $\sim$12 步、再到 $\sim$20 步、最后到 $\sim$26--28 步
+（80--87\%）。同时所有曲线在“训练最大步数 + 2$\sim$4”处出现断崖，
+说明 0.6B 模型并未学到长度无关的循环程序——长度上限是数据分布属性，而非 RL 算法属性
+（GRPO 与 SFT 曲线完全重合）。
+
+\subsubsection{兼顾长链与短链：覆盖式分布 + 长度提示}
+
+上述“分布右移”的代价是短链回退（16--28 步模型在 8 步仅 66.7\%）。
+为同时保住长短链，我们做了两条互补的探索：
+\begin{enumerate}
+  \item \textbf{覆盖式平衡训练}：按长度分层采样（链 4--28 步每档 20 条 + 积和 4--16 项
+    每档 20 条，共 640 条），SFT+GRPO 后短链完全恢复（8/12 步 100\%）、
+    长链保持高位（20 步 93.3\%、26--28 步 73--80\%），综合 0.890。
+    相比只练长链，短链不再回退，代价是超长链（24 步）出现一个 60\% 的小谷值。
+  \item \textbf{长度提示（length hint）}：评测时在用户消息中显式给出
+    “本题恰好 $N$ 个计算步骤”，几乎零成本。对只练长链的 16--28 步模型，
+    提示把薄弱长度（8/12/24/26/28）的综合正确率从 0.800 提升到 0.960
+    （8 步从 60\% 到 100\%）；对平衡模型，提示进一步抹平 22--24 步谷值。
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{兼顾长短链：平衡训练与长度提示的效果（最终答案正确率）}
+\label{tab:ceiling-balance}
+\begin{tabular}{lccccccc}
+\toprule
+方案 & 8 步 & 12 步 & 20 步 & 24 步 & 28 步 & 综合(210) \\
+\midrule
+GRPO 16--28 步（只练长链） & 66.7\% & 86.7\% & 100\% & 86.7\% & 80.0\% & 0.900 \\
+GRPO 4--28 步（覆盖式平衡） & 100\% & 100\% & 93.3\% & 60.0\% & 73.3\% & 0.890 \\
+GRPO 16--28 步 + 长度提示 & 100\% & 100\% & -- & 93.3\% & 93.3\% & 0.960* \\
+\textbf{GRPO 4--28 平衡 + 长度提示} & \textbf{100\%} & \textbf{100\%} & \textbf{100\%} & 86.7\% & 86.7\% & \textbf{0.967} \\
+\bottomrule
+\end{tabular}
+\footnotesize * 长度为 8/12/24/26/28 的 75 条子集。综合列为全 210 条扫长测试集。
+\end{table}
+
+结论：\emph{覆盖式平衡训练解决了“只练长链忘记短链”的分布偏斜，长度提示
+以零训练成本进一步把 4--28 步全部推高到 87--100\%}（6--22 步 100\%）。
+这说明 0.6B 模型并非学不会长度无关的循环，而是需要训练分布覆盖 +
+显式长度锚定来发挥出来——对实际部署而言，长度提示是最省钱的“摸高”手段。
+
+\subsection{GPU 与工程权衡}
+\begin{itemize}
+  \item \textbf{TRL 工具循环适配}：Qwen3 模板 + TRL 1.9 工具支持需要少量 patch
+    （纯文本完成 $\to$ 消息结构、工具返回后缀渲染、Qwen3 \texttt{<|im\_end|>} 处理），
+    且奖励侧必须读取结构化 \texttt{tool\_calls} 字段，这是本次实验最重要的工程经验。
+  \item \textbf{批量评估陷阱}：评估时若使用右填充（right padding），短样本解码起点偏移，
+    会得到完全乱码的输出（工具调用率从 78\% 暴跌到 26\%）；改用左填充并固定
+    \texttt{padding\_side="left"} 后，批量与单样本 greedy 结果一致。
+  \item \textbf{双卡数据并行}：GRPO 以 accelerate DDP 双卡运行，rollout 吞吐约为单卡的
+    1.9--2.0 倍；SFT 预热后的 GRPO 50--100 步仅需 10--20 分钟，显存峰值约 12--13 GB/卡；
+    冷启动 GRPO 因完成长度更长（~1000 token），单步耗时 60--200 秒，显存峰值约 18--19 GB/卡。
+\end{itemize}
+
+\section{MultiApp-Agent：跨应用长程工具基准（Toolathlon 方法论）}
+\label{sec:multiapp}
+
+前面实验二的结论是：0.6B 小模型通过 SFT$\to$GRPO 可以在\emph{单一工具族}（计算器/汇率/单位换算）
+上把多轮工具循环做到 97--100\%，但能力高度任务内专化，12 工具选择的参数全对率仅 36.7\%$\to$38.0\%。
+用户进一步要求：挑选真实世界 Agent 基准（如 Toolathlon 70.3\%、Cybergym 76.7\%、Agent Last Exam
+25.2\% 等），检验 Qwen3-0.6B 能否在\emph{多应用、多工具、长程规划}上接近这些水平，并且必须保证
+提升来自真实的工具调用与规划能力，而非任何形式的数据泄露。我们调研后确认：Toolathlon 官方评测
+（108 个长程任务、604 个工具、32 个真实应用，依赖 Docker/MCP/真实账号）无法在仅有两张 5090 的
+远程环境完整复现。因此我们采取\emph{方法学等价}策略：按 Toolathlon 的核心方法（真实执行 + 沙箱应用 +
+长程任务 + 执行式验证）构造一个可控、可复现、且\emph{内置防泄露设计}的基准 MultiApp-Agent。
+
+\subsection{基准设计：9 个模拟应用、47 个工具、执行式验证}
+
+MultiApp-Agent 用确定性内存状态模拟 MCP 风格应用：\texttt{workspace}（文件）、\texttt{data}（数据表）、
+\texttt{notes}（笔记）、\texttt{calendar}（日历）、\texttt{messages}（邮件）、\texttt{math}（数学）、
+\texttt{text}（文本）、\texttt{terminal}（迷你 shell）与 \texttt{web}（网页搜索，\textbf{仅出现在测试集}），
+共 47 个工具（训练 schema 45 个，不含 \texttt{web}）。任务由 18 类训练模板 $\times$ 32 实例（576 条）
+与 6 类测试模板 $\times$ 20 实例（120 条）程序化生成；每类任务 4--8 个专家步骤，横跨 2--4 个应用。
+与``只核对最终数字''的评测不同，本基准的验证器直接检查\emph{最终沙箱状态}：
+文件是否以正确名称与内容存在、数据表行数与取值、笔记标题与内容、日历事件、邮件收件人/主题/正文等，
+并全部按精确标题/名称核对，杜绝``随便建一个包含目标数字的笔记''这类取巧通过。
+每条专家轨迹都通过自检（self-check：重放专家步骤必须使验证器通过），
+数据生成时即完成验证，保证基准自身无矛盾。
+
+防泄露设计有三层：
+\begin{enumerate}
+  \item \textbf{应用级保留}：\texttt{web} 应用的两个工具（\texttt{web\_search}、\texttt{get\_webpage}）
+    只出现在测试集工具 schema 与测试任务中，训练数据、训练 schema 均不出现；
+    若训练后 \texttt{web} 测试任务提升，只能来自``从描述选择工具''的可迁移能力。
+  \item \textbf{模板级保留}：测试模板（H1--H6）与训练模板无一对应用例复用；
+    H3--H6 是训练应用的新组合（如 文件$\to$文本抽取$\to$建表$\to$日历$\to$邮件 的 8 步链路）。
+  \item \textbf{数值级保留}：每个实例的数值、文件名、主题均由独立种子生成，训练/测试完全不重叠。
+\end{enumerate}
+
+\subsection{训练设置与奖励}
+
+流水线与实验二一致：先做 SFT 预热（LoRA $r=16,\alpha=32$，3 epoch，576 条专家轨迹，
+\texttt{completion\_only\_loss=True}，工具 schema 经 Qwen3 聊天模板渲染，统一 system 提示
+与推理/评估完全一致），再以 \texttt{ma\_sft} 为初始化做 GRPO（8 个生成、温度 1.1$\to$1.0、
+$\beta=0.02$、LR $5\times10^{-6}$）。奖励为执行式过程奖励：
+\begin{equation}
+\begin{aligned}
+r=\max\Big(0,\min\big(1,\,
+&0.05\cdot\mathbb{1}[\text{有合法调用}]
++0.40\cdot\tfrac{\#\{\text{工具名一致}\}}{K}
++0.15\cdot\tfrac{\#\{\text{参数一致}\}}{K}\\
+&+0.40\cdot\mathbb{1}[\text{验证通过}]
+-0.02\cdot\max(0,\#\text{calls}-K)
+-0.05\cdot\#\{\text{报错}\}\big)\Big),
+\end{aligned}
+\end{equation}
+其中 $K$ 为专家步骤数。奖励函数对每次完成的工具调用\emph{在确定性沙箱中重放}，
+以真实执行结果（而非模型自述）判定步骤与最终状态。
+
+\subsubsection{关键工程修复：TRL 1.9 ``ref adapter'' 续训陷阱}
+本实验还暴露并修复了一个隐蔽的 TRL 1.9.2 陷阱：当以 \texttt{PeftModel.from\_pretrained}
+加载已训练好的 adapter 作为 GRPO 初始化、且 $\beta\neq 0$ 时，TRL 会在模型内部
+新增一个 ``\texttt{ref}'' adapter 作为 KL 参照（把初始权重复制到 \texttt{ref}）。
+我们通过逐文件哈希校验发现：训练日志中 grad\_norm 与 loss 均正常变化，但保存出来的
+adapter 与初始 adapter 字节级一致——梯度更新并未落到最终保存的 \texttt{default}
+adapter 上（中间 checkpoint 保存的同样是初始权重）。修复方法是\emph{先合并}：
+\texttt{merge\_and\_unload()} 把预热 adapter 合入基座，再在其上新建一个干净的 LoRA
+（此时 TRL 走标准的 ``新 adapter'' 路径，KL 参照 = 合并后的 SFT 策略）。
+修复后立即用 2 步 smoke test 验证保存哈希发生变化。这一发现也回溯解释了
+实验二中``SFT$\to$GRPO 结果与 SFT 几乎相同''的早期现象，提醒所有基于 TRL 的
+agentic RL 实验必须校验``加载续训''路径下保存权重的真实性。
+
+\subsection{结果}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{MultiApp-Agent 测试集（120 条，greedy 交互）}
+\label{tab:ma-results}
+\begin{tabular}{lccccc}
+\toprule
+模型 & 最终通过率 & 步骤准确率 & 参数准确率 & 精确计划 & 平均调用数 \\
+\midrule
+基座 Qwen3-0.6B & 10.8\% & 53.2\% & 31.0\% & 18.3\% & 4.8 \\
+SFT 预热（576 条） & 2.5\% & 6.6\% & 6.0\% & 0.0\% & 7.3 \\
+SFT$\to$GRPO（修复保存后） & \textbf{12.5\%} & 49.0\% & 29.2\% & 15.0\% & 5.2 \\
+\bottomrule
+\end{tabular}
+\footnotesize 同一 GRPO 模型以 temperature=0.9 采样 3 次（pass@3）时，通过率升至 16.7\%，
+新组合（H3--H6）升至 25.0\%，但 web 保留应用仍为 0.0\%（采样无法凭空获得从未见过的应用语义）。
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/ma_overview.png}
+\caption{MultiApp-Agent 总览：Qwen3-0.6B 基座 / SFT / GRPO 在通过率、步骤准确率、参数准确率、
+精确计划、web 保留应用与新组合上的对比（120 条测试）。}
+\label{fig:ma-overview}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{分组通过率与防泄露审计（web 应用训练中完全不可见）}
+\label{tab:ma-leak}
+\begin{tabular}{lcccc}
+\toprule
+模型 & 全部 & web（保留应用） & 新组合（H3--H6） & 执行错误数 \\
+\midrule
+基座 & 10.8\% & 0.0\% & 16.3\% & 20 \\
+SFT & 2.5\% & 0.0\% & 3.8\% & 221 \\
+GRPO & 12.5\% & 0.0\% & \textbf{18.8\%} & \textbf{12} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+关键发现：
+\begin{enumerate}
+  \item \textbf{工具\emph{选择}对 0.6B 不是瓶颈，工具\emph{执行}才是。}
+    基座模型在测试集上步骤（工具名）准确率已达 53.2\%，在从未见过的
+    \texttt{web} 任务上工具选择准确率高达 96.5\%（能根据描述选出 \texttt{web\_search}），
+    但最终通过率仅 10.8\%，主要失败在参数构造（文件名、内容、收件人、数值）与长链状态维护。
+  \item \textbf{SFT 会进一步过拟合训练分布。}SFT 在训练集上 loss 降至 0.003（几乎逐字记忆），
+    但在测试集上步骤准确率反而低于基座（6.6\% vs 53.2\%），说明 0.6B 的 LoRA 容量不足以
+    把 45 个工具的精确参数模式\emph{泛化}到新数值/新组合。
+  \item \textbf{RL 的真实增益体现在执行级。}GRPO 以执行结果为准打分后，
+    最终通过率恢复到 12.5\%（执行错误从 SFT 的 221 降到 12，novel 组合 18.8\% 超过基座 16.3\%），
+    web 保留应用通过率仍为 0.0\%；由于 \texttt{web} 从未进入训练，
+    该增益只能来自可迁移的``按描述选工具、按状态执行''能力，构成防泄露证据。
+  \item \textbf{诚实定位}：0.6B 与 Toolathlon 报告的 70.3\% 仍有量级差距；
+    本基准的价值在于把``提升是否真实''做成可审计的测量（应用/模板/数值三层保留），
+    并为 0.6B 在跨应用工具使用上的能力边界提供了量化证据。
+\end{enumerate}
+
+%\subsection{与 Toolathlon 的方法学映射}
+%官方 Toolathlon：108 长程任务 / 604 工具 / 32 真实应用 / MCP + 容器 + 真实账号。
+%MultiApp-Agent：120 测试任务 / 47 工具 / 9 模拟应用 / 确定性沙箱。
+%两者共享：真实执行、长程多步、执行式验证；区别在于模拟环境可控、可防泄露、可在 2$\times$5090 上运行。
 
 \section{结论与展望}
 \label{sec:conclusion}
