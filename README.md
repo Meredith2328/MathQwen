@@ -2,40 +2,45 @@
 
 > 作者：Meredith2328 · 2026 年 8 月
 
-这个仓库记录的是一段完整的“小模型强化学习”实验旅程。起因很简单：想看看一个只有
-0.6B 参数的小模型，在两张 RTX 5090 上到底能不能被强化学习训出像样的数学推理和
-Agent 能力。起点是 Datawhale 第 11 章的 hello-agents 案例，做着做着就收不住了——
-最后做了四组实验：GSM8K 数学推理、Agentic 工具链、自己搭的跨应用基准，
-还有 72B 的 QLoRA 摸高。
+**0.6B 的小模型，在两张 RTX 5090 上，到底能不能被强化学习训出像样的数学推理和
+Agent 能力？这个仓库就是这次尝试的完整记录。**
 
-想快速了解我们做了什么，读这份 README 就够了；想看每一步的设计和踩过的坑，
-读 [REPORT.md](REPORT.md)；想要更正式的论述，看 [paper/paper.pdf](paper/paper.pdf)。
+起点是 Datawhale 第 11 章的 hello-agents 案例，本来只想跑通一个示例，
+结果做着做着就收不住了：GSM8K 数学推理、Agentic 工具链、自己搭的跨应用基准、
+还有 72B 的 QLoRA 摸高，一共四组实验。
+
+想快速知道我们做了什么，读这份 README 就够；想细看每一步的设计和踩过的坑，
+读 [REPORT.md](REPORT.md)；想要更正式一点的论述，看 [paper/paper.pdf](paper/paper.pdf)。
 所有数字都能在 `results/` 里找到对应的 JSON，训练曲线都在 wandb 项目
 `10pi-fudan-university-school-of-management/agenticrl` 里，可以逐条对账。
 
-## 两个值得单独说说的开源贡献
+## 顺手给开源回馈的两件事
 
-做实验的过程中，我们撞上了两个开源库的问题，解决之后都回馈给了上游：
+实验做一半，撞上了两个开源库的问题，解决完顺手回馈给了上游：
 
-### 1. hello-agents 默认学习率会把小模型练塌（PR 已合并）
+### 1. hello-agents 默认学习率会把小模型练塌（PR 已合入）
 
 hello-agents 第 11 章示例默认 lr=5e-5，对 0.6B 这种小模型来说，一步就能把好不容易
-学到的输出分布冲掉：GSM8K 从 SFT 后的 57.0% 直接掉到 2.4%。我们把学习率压到
-1e-6、配合 β=0.001 才稳定下来，这个修复已经合入上游：
+学到的输出分布冲掉：GSM8K 从 SFT 后的 57.0% 直接掉到 2.4%。把学习率压到 1e-6、
+配合 β=0.001 才稳下来。修复已经合入上游：
 [datawhalechina/hello-agents#771](https://github.com/datawhalechina/hello-agents/pull/771)。
 
 ### 2. 抓到 TRL 1.9.2 一个会“假装训练”的 bug（issue + PR）
 
 用 `PeftModel.from_pretrained` 加载已有 adapter 续训 GRPO（`beta != 0`）时，
 TRL 自动创建的 `ref` adapter 会继承 `inference_mode=True`，把策略 adapter 一起冻结，
-优化器被建成空的——但训练日志里 loss、reward、grad_norm 全都正常在动，
-保存出来的权重却和初始权重逐字节相同。我们靠权重哈希审计才发现整轮训练白跑了。
-修复思路：显式冻结 `ref` adapter，并且一旦发现模型没有任何可训练参数就直接报错，
-不再静默空转。完整证据链见 [docs/TRL_REF_ADAPTER_BUG.md](docs/TRL_REF_ADAPTER_BUG.md)，
+优化器被建成空的。训练日志里 loss、reward、grad_norm 全都正常在动，保存出来的权重
+却和初始权重逐字节相同——我们是靠权重哈希审计才发现整轮训练白跑了。
+~~真金白银租的卡，训了半天是废的，这谁绷得住啊。~~
+
+修复思路：显式冻结 `ref` adapter，发现模型没有任何可训练参数就直接报错，
+不再静默空转。完整证据链在 [docs/TRL_REF_ADAPTER_BUG.md](docs/TRL_REF_ADAPTER_BUG.md)，
 最小复现是一个公开的 [Kaggle notebook](https://www.kaggle.com/code/meredith10pi/trl-1-9-2-ref-adapter-silent-no-op-repro)：
 
 - issue：[huggingface/trl#6700](https://github.com/huggingface/trl/issues/6700)
 - PR：[huggingface/trl#6701](https://github.com/huggingface/trl/pull/6701)
+
+坐等审核。来龙去脉我也写了一篇[博客](https://meredith2328.github.io/posts/notes/ml/trl-1.9.2-grpo-ref-adapter-silent-noop.html)。
 
 ## 我们做了什么
 
