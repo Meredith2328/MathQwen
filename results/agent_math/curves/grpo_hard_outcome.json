@@ -1,0 +1,452 @@
+[
+ {
+  "step": 1,
+  "reward": 0.8875,
+  "reward_std": 0.3074,
+  "kl": 9.601e-05,
+  "entropy": 0.02427,
+  "loss": -0.2653,
+  "tools/call_frequency": 4.5
+ },
+ {
+  "step": 2,
+  "kl": 8.522e-06,
+  "entropy": 0.02428,
+  "loss": -0.2271
+ },
+ {
+  "step": 3,
+  "reward": 1.0,
+  "reward_std": 0.0,
+  "kl": 1.38e-06,
+  "entropy": 0.02273,
+  "loss": 1.38e-08,
+  "tools/call_frequency": 5.0
+ },
+ {
+  "step": 4,
+  "kl": 7.557e-07,
+  "entropy": 0.02273,
+  "loss": 7.557e-09
+ },
+ {
+  "step": 5,
+  "reward": 0.8813,
+  "reward_std": 0.325,
+  "kl": 0.0005307,
+  "entropy": 0.05158,
+  "loss": 0.09912,
+  "tools/call_frequency": 4.562
+ },
+ {
+  "step": 6,
+  "kl": 7.032e-07,
+  "entropy": 0.02286,
+  "loss": -0.3857
+ },
+ {
+  "step": 7,
+  "reward": 0.8312,
+  "reward_std": 0.3628,
+  "kl": 5.693e-07,
+  "entropy": 0.02251,
+  "loss": -0.303,
+  "tools/call_frequency": 4.375
+ },
+ {
+  "step": 8,
+  "kl": 6.16e-06,
+  "entropy": 0.02315,
+  "loss": -0.1395
+ },
+ {
+  "step": 9,
+  "reward": 0.9438,
+  "reward_std": 0.225,
+  "kl": 2.761e-06,
+  "entropy": 0.02207,
+  "loss": -0.03957,
+  "tools/call_frequency": 3.812
+ },
+ {
+  "step": 10,
+  "kl": 6.326e-07,
+  "entropy": 0.02188,
+  "loss": -0.2599
+ },
+ {
+  "step": 11,
+  "reward": 0.9438,
+  "reward_std": 0.225,
+  "kl": 1.023e-05,
+  "entropy": 0.02548,
+  "loss": -0.08117,
+  "tools/call_frequency": 3.812
+ },
+ {
+  "step": 12,
+  "kl": 7.995e-07,
+  "entropy": 0.02442,
+  "loss": -0.2613
+ },
+ {
+  "step": 13,
+  "reward": 0.8813,
+  "reward_std": 0.325,
+  "kl": 6.419e-07,
+  "entropy": 0.02308,
+  "loss": -0.224,
+  "tools/call_frequency": 3.562
+ },
+ {
+  "step": 14,
+  "kl": 1.152e-05,
+  "entropy": 0.0249,
+  "loss": -0.2834
+ },
+ {
+  "step": 15,
+  "reward": 1.0,
+  "reward_std": 0.0,
+  "kl": 6.138e-07,
+  "entropy": 0.02284,
+  "loss": 6.138e-09,
+  "tools/call_frequency": 5.0
+ },
+ {
+  "step": 16,
+  "kl": 4.056e-07,
+  "entropy": 0.02304,
+  "loss": 4.056e-09
+ },
+ {
+  "step": 17,
+  "reward": 0.8813,
+  "reward_std": 0.325,
+  "kl": 6.426e-07,
+  "entropy": 0.02315,
+  "loss": -0.3983,
+  "tools/call_frequency": 4.5
+ },
+ {
+  "step": 18,
+  "kl": 9.784e-05,
+  "entropy": 0.02573,
+  "loss": -0.07116
+ },
+ {
+  "step": 19,
+  "reward": 0.7625,
+  "reward_std": 0.4256,
+  "kl": 0.0003501,
+  "entropy": 0.03313,
+  "loss": -0.2517,
+  "tools/call_frequency": 3.125
+ },
+ {
+  "step": 20,
+  "kl": 1.624e-05,
+  "entropy": 0.02533,
+  "loss": -0.4918
+ },
+ {
+  "step": 21,
+  "reward": 0.8875,
+  "reward_std": 0.3074,
+  "kl": 1.036e-05,
+  "entropy": 0.02246,
+  "loss": 0.01609,
+  "tools/call_frequency": 4.625
+ },
+ {
+  "step": 22,
+  "kl": 4.746e-07,
+  "entropy": 0.02137,
+  "loss": -0.3928
+ },
+ {
+  "step": 23,
+  "reward": 0.9438,
+  "reward_std": 0.225,
+  "kl": 6.95e-07,
+  "entropy": 0.02444,
+  "loss": -0.2554,
+  "tools/call_frequency": 3.875
+ },
+ {
+  "step": 24,
+  "kl": 2.728e-06,
+  "entropy": 0.02483,
+  "loss": 0.09177
+ },
+ {
+  "step": 25,
+  "reward": 0.9438,
+  "reward_std": 0.225,
+  "kl": 8.668e-07,
+  "entropy": 0.02535,
+  "loss": 0.09177,
+  "tools/call_frequency": 3.875
+ },
+ {
+  "step": 26,
+  "kl": 7.138e-07,
+  "entropy": 0.02478,
+  "loss": -0.2554
+ },
+ {
+  "step": 27,
+  "reward": 0.8813,
+  "reward_std": 0.325,
+  "kl": 2.11e-05,
+  "entropy": 0.02646,
+  "loss": -0.2013,
+  "tools/call_frequency": 3.562
+ },
+ {
+  "step": 28,
+  "kl": 2.038e-05,
+  "entropy": 0.02867,
+  "loss": -0.2774
+ },
+ {
+  "step": 29,
+  "reward": 0.875,
+  "reward_std": 0.3416,
+  "kl": 4.26e-05,
+  "entropy": 0.05849,
+  "loss": -0.2035,
+  "tools/call_frequency": 4.375
+ },
+ {
+  "step": 30,
+  "kl": 2.505e-06,
+  "entropy": 0.02418,
+  "loss": -0.3022
+ },
+ {
+  "step": 31,
+  "reward": 0.8813,
+  "reward_std": 0.325,
+  "kl": 2.61e-06,
+  "entropy": 0.0219,
+  "loss": -0.1528,
+  "tools/call_frequency": 4.562
+ },
+ {
+  "step": 32,
+  "kl": 7.076e-05,
+  "entropy": 0.03213,
+  "loss": -0.3126
+ },
+ {
+  "step": 33,
+  "reward": 0.9438,
+  "reward_std": 0.225,
+  "kl": 5.076e-07,
+  "entropy": 0.02246,
+  "loss": -0.2599,
+  "tools/call_frequency": 3.812
+ },
+ {
+  "step": 34,
+  "kl": 5.414e-07,
+  "entropy": 0.0229,
+  "loss": -0.04108
+ },
+ {
+  "step": 35,
+  "reward": 0.9438,
+  "reward_std": 0.225,
+  "kl": 3.295e-06,
+  "entropy": 0.02389,
+  "loss": -0.05687,
+  "tools/call_frequency": 4.75
+ },
+ {
+  "step": 36,
+  "kl": 5.66e-07,
+  "entropy": 0.023,
+  "loss": -0.2605
+ },
+ {
+  "step": 37,
+  "reward": 0.8875,
+  "reward_std": 0.3074,
+  "kl": 1.522e-05,
+  "entropy": 0.02549,
+  "loss": -0.2257,
+  "tools/call_frequency": 4.5
+ },
+ {
+  "step": 38,
+  "kl": 2.456e-05,
+  "entropy": 0.02513,
+  "loss": -0.2257
+ },
+ {
+  "step": 39,
+  "reward": 1.0,
+  "reward_std": 0.0,
+  "kl": 6.483e-07,
+  "entropy": 0.02463,
+  "loss": 6.483e-09,
+  "tools/call_frequency": 4.0
+ },
+ {
+  "step": 40,
+  "kl": 5.218e-07,
+  "entropy": 0.02448,
+  "loss": 5.218e-09
+ },
+ {
+  "step": 41,
+  "reward": 0.8875,
+  "reward_std": 0.3074,
+  "kl": 1.758e-05,
+  "entropy": 0.02618,
+  "loss": 0.00745,
+  "tools/call_frequency": 3.625
+ },
+ {
+  "step": 42,
+  "kl": 7.123e-07,
+  "entropy": 0.02425,
+  "loss": -0.3935
+ },
+ {
+  "step": 43,
+  "reward": 0.8312,
+  "reward_std": 0.3628,
+  "kl": 4.278e-05,
+  "entropy": 0.02528,
+  "loss": -0.2627,
+  "tools/call_frequency": 4.25
+ },
+ {
+  "step": 44,
+  "kl": 3.267e-06,
+  "entropy": 0.02438,
+  "loss": -0.3695
+ },
+ {
+  "step": 45,
+  "reward": 0.8875,
+  "reward_std": 0.3074,
+  "kl": 1.048e-05,
+  "entropy": 0.02633,
+  "loss": -0.1951,
+  "tools/call_frequency": 3.625
+ },
+ {
+  "step": 46,
+  "kl": 3.409e-06,
+  "entropy": 0.02653,
+  "loss": -0.1948
+ },
+ {
+  "step": 47,
+  "reward": 0.7688,
+  "reward_std": 0.4143,
+  "kl": 5.878e-05,
+  "entropy": 0.04565,
+  "loss": -0.1751,
+  "tools/call_frequency": 3.938
+ },
+ {
+  "step": 48,
+  "kl": 8.343e-07,
+  "entropy": 0.02318,
+  "loss": -0.5161
+ },
+ {
+  "step": 49,
+  "reward": 1.0,
+  "reward_std": 0.0,
+  "kl": 6.672e-07,
+  "entropy": 0.02275,
+  "loss": 6.672e-09,
+  "tools/call_frequency": 4.0
+ },
+ {
+  "step": 50,
+  "kl": 7.547e-07,
+  "entropy": 0.02264,
+  "loss": 7.547e-09
+ },
+ {
+  "step": 51,
+  "reward": 0.8813,
+  "reward_std": 0.325,
+  "kl": 5.322e-05,
+  "entropy": 0.03981,
+  "loss": -0.1417,
+  "tools/call_frequency": 3.562
+ },
+ {
+  "step": 52,
+  "kl": 5.123e-07,
+  "entropy": 0.02523,
+  "loss": -0.4041
+ },
+ {
+  "step": 53,
+  "reward": 0.9438,
+  "reward_std": 0.225,
+  "kl": 2.732e-05,
+  "entropy": 0.03766,
+  "loss": 0.2188,
+  "tools/call_frequency": 3.938
+ },
+ {
+  "step": 54,
+  "kl": 7.932e-07,
+  "entropy": 0.02292,
+  "loss": -0.251
+ },
+ {
+  "step": 55,
+  "reward": 1.0,
+  "reward_std": 0.0,
+  "kl": 2.281e-05,
+  "entropy": 0.02839,
+  "loss": 2.28e-07,
+  "tools/call_frequency": 4.0
+ },
+ {
+  "step": 56,
+  "kl": 2.247e-05,
+  "entropy": 0.02926,
+  "loss": 2.248e-07
+ },
+ {
+  "step": 57,
+  "reward": 1.0,
+  "reward_std": 0.0,
+  "kl": 4.839e-07,
+  "entropy": 0.02244,
+  "loss": 4.839e-09,
+  "tools/call_frequency": 4.0
+ },
+ {
+  "step": 58,
+  "kl": 6.025e-07,
+  "entropy": 0.02254,
+  "loss": 6.025e-09
+ },
+ {
+  "step": 59,
+  "reward": 1.0,
+  "reward_std": 0.0,
+  "kl": 7.505e-07,
+  "entropy": 0.02444,
+  "loss": 7.505e-09,
+  "tools/call_frequency": 4.0
+ },
+ {
+  "step": 60,
+  "kl": 7.826e-07,
+  "entropy": 0.02461,
+  "loss": 7.826e-09
+ }
+]

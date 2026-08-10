@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 53/311 [00:00<00:00, 525.62it/s]Loading weights:  50%|████▉     | 155/311 [00:00<00:00, 802.18it/s]Loading weights:  83%|████████▎ | 257/311 [00:00<00:00, 900.02it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 895.77it/s]
+1/100 tool=1.000 final=1.000 solved=1.000
+2/100 tool=1.000 final=1.000 solved=1.000
+3/100 tool=1.000 final=0.667 solved=0.667
+4/100 tool=0.750 final=0.500 solved=0.500
+5/100 tool=0.800 final=0.400 solved=0.400
+6/100 tool=0.833 final=0.500 solved=0.500

@@ -1,0 +1,7 @@
+=== hint probe: grpo_28 no-hint (baseline) ===
+FINAL tool=1.000 final=0.800 solved=0.800 step=0.977 allsteps=0.92
+=== hint probe: grpo_28 with length hint ===
+FINAL tool=1.000 final=0.960 solved=0.960 step=0.993 allsteps=0.96
+=== hint probe: grpo_lm (8-20) with length hint ===
+FINAL tool=1.000 final=0.760 solved=0.760 step=0.912 allsteps=0.72
+HINT_PROBE_DONE

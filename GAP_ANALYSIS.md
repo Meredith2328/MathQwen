@@ -76,14 +76,20 @@ MultiApp 基准（SFT 未饱和 2.5%）修复后 GRPO 从 2.5% → 12.5%，RL �
 **更新结论（P1-1 关闭）**：web 0% 的根因是工具结果接地能力缺失，由分布内正对照确认；
 后续方向应围绕“显式要求模型引用工具返回片段”的奖励/数据设计，而非加数据量。
 
-### P1-2：70B QLoRA 实验只训未评
+### P1-2：70B QLoRA 评估结果已找回并核验（2026-08-08 备份审计时发现）
 
-**问题**：`qlora/models/qlora_70b_sft/` 仅有 adapter + train_info（40 步 SFT，loss 收敛），
-无 GSM8K 评估结果；且早期 commit 中 “base 95% vs SFT 50%” 无对应 JSON 记录，
-`results/qlora/` 目录不存在。当前远端无 Qwen2.5-72B 基座缓存。
+**原问题**：曾认为 `qlora/models/qlora_70b_sft/` 只有 adapter + train_info、
+无 GSM8K 评估结果，早期 commit 中 “base 95% vs SFT 50%” 找不到 JSON。
 
-**补充实验**：新环境下载 72B 基座（4-bit，~36 GB）后补评估；
-同时核查 SFT 后准确率下降是否由评测方式（模板/采样）导致。
+**现状（已解决）**：`results/qlora/base_72b_eval.json` 与
+`results/qlora/qlora_70b_sft_eval.json` 均存在，且为同一 100 条 GSM8K 子集
+（逐题对比，顺序一致）：基座 95/100，QLoRA-SFT 50/100；SFT 后平均回复长度
+从 171.6 字符降到 7.5 字符，模型直接报答案不写推理。adapter 权重
+（421 MB safetensors）已从 `backup/chap11_core_final_20260806.tar.gz` 恢复至
+`qlora/models/qlora_70b_sft/`。REPORT §6 / README 已同步更正。
+
+**遗留**：新环境无 72B 基座缓存未复跑；可进一步核查 SFT 下降是否由
+评测模板（纯问答 vs CoT）放大，以及用带 CoT 的 SFT 数据重训一轮。
 
 ### P1-3：数学推理（实验一）缺解码级指标
 
@@ -118,7 +124,7 @@ MultiApp 基准（SFT 未饱和 2.5%）修复后 GRPO 从 2.5% → 12.5%，RL �
 |---|---|---|
 | P0-1 | GRPO no-op | 已定位+修复；Hard 复跑完成（破坏性结论）；Multi-step 待跑 |
 | P1-1 | MultiApp web 可学习性 | 完成：SFT/GRPO 双正对照均 0%，根因=工具结果接地 |
-| P1-2 | 70B 评估缺失 | 待新环境基座 |
+| P1-2 | 70B 评估缺失 | 已解决：结果 JSON 已找回并核验（base 95% / SFT 50%），adapter 权重已恢复 |
 | P1-3 | GSM8K pass@k/分层 | 待跑（评估期） |
 | P1-4 | seed 方差 | 视额度 |
 | P2-1 | 协议对齐表 | 论文文档补充 |

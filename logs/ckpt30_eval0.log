@@ -1,0 +1,63 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5438.52it/s]
+[20/60] pass=0/20 (0.0%) elapsed=644s
+[40/60] pass=0/40 (0.0%) elapsed=1215s
+[60/60] pass=2/60 (3.3%) elapsed=1784s
+{
+ "all_n": 60,
+ "all_pass": 0.0333,
+ "all_step_acc": 0.1325,
+ "all_args_acc": 0.1192,
+ "all_exact_plan": 0.0,
+ "all_exec_errors": 91,
+ "all_avg_calls": 8.2,
+ "web_heldout_n": 40,
+ "web_heldout_pass": 0.0,
+ "web_heldout_step_acc": 0.12,
+ "web_heldout_args_acc": 0.1,
+ "web_heldout_exact_plan": 0.0,
+ "web_heldout_exec_errors": 69,
+ "web_heldout_avg_calls": 8.9,
+ "novel_combo_n": 20,
+ "novel_combo_pass": 0.1,
+ "novel_combo_step_acc": 0.1576,
+ "novel_combo_args_acc": 0.1576,
+ "novel_combo_exact_plan": 0.0,
+ "novel_combo_exec_errors": 22,
+ "novel_combo_avg_calls": 6.8,
+ "trained_apps_n": 0,
+ "by_tag": {
+  "web_research": {
+   "web-research_n": 1,
+   "web-research_pass": 0.0,
+   "web-research_step_acc": 0.2,
+   "web-research_args_acc": 0.0,
+   "web-research_exact_plan": 0.0,
+   "web-research_exec_errors": 1,
+   "web-research_avg_calls": 5.0
+  },
+  "web_db": {
+   "web-db_n": 1,
+   "web-db_pass": 0.0,
+   "web-db_step_acc": 0.0,
+   "web-db_args_acc": 0.0,
+   "web-db_exact_plan": 0.0,
+   "web-db_exec_errors": 2,
+   "web-db_avg_calls": 8.0
+  },
+  "multi_app_plan": {
+   "multi-app-plan_n": 1,
+   "multi-app-plan_pass": 0.0,
+   "multi-app-plan_step_acc": 0.2,
+   "multi-app-plan_args_acc": 0.2,
+   "multi-app-plan_exact_plan": 0.0,
+   "multi-app-plan_exec_errors": 1,
+   "multi-app-plan_avg_calls": 5.0
+  }
+ },
+ "n_total": 60,
+ "adapter": "/mnt/data/projects/chap11/ma_bench/models/ma_grpo/checkpoint-30",
+ "model": "/mnt/data/models/Qwen3-0.6B",
+ "elapsed_s": 1784.0
+}
+MA_EVAL_OK /mnt/data/projects/chap11/ma_bench/results/ckpt30_test_shard0.json
+[W807 04:48:27.829710653 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

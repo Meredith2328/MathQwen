@@ -1,0 +1,11 @@
+=== hard: outcome ablation ===
+FINAL tool=1.000 final=0.983 solved=0.983 step=0.998 allsteps=0.992
+=== hard: cold-start ablation ===
+FINAL tool=0.933 final=0.025 solved=0.000 step=0.309 allsteps=None
+=== multitool: base ===
+FINAL tool=0.440 final=0.020 solved=0.020 step=0.225 allsteps=0.01
+=== multitool: sft ===
+FINAL tool=1.000 final=0.000 solved=0.000 step=1.000 allsteps=1.0
+=== multitool: grpo ===
+FINAL tool=1.000 final=0.000 solved=0.000 step=1.000 allsteps=1.0
+FINAL_EVALS_DONE

@@ -1,0 +1,7 @@
+=== ceiling: sft_hard ===
+FINAL tool=1.000 final=0.750 soFINAL tool=1.000 final=0.500 solved=0.500 step=0.908 allsteps=0.633
+=== ceiling: grpo_longchain ===
+FINAL tool=1.000 final=0.583 solved=0.583 step=0.950 allsteps=0.81
+CEILING_CURRENT_DONE
+al=0.702 solved=0.702 step=0.971 allsteps=0.893
+CEILING_CURRENT_DONE

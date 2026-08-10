@@ -1,0 +1,58 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8142.20it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[20/60] pass=0/20 (0.0%) elapsed=1006s
+[40/60] pass=0/40 (0.0%) elapsed=1386s
+[60/60] pass=1/60 (1.7%) elapsed=2424s
+{
+ "all_n": 60,
+ "all_pass": 0.0167,
+ "all_step_acc": 0.2163,
+ "all_args_acc": 0.2004,
+ "all_exact_plan": 0.0,
+ "all_exec_errors": 277,
+ "all_avg_calls": 13.9,
+ "web_heldout_n": 0,
+ "novel_combo_n": 60,
+ "novel_combo_pass": 0.0167,
+ "novel_combo_step_acc": 0.2163,
+ "novel_combo_args_acc": 0.2004,
+ "novel_combo_exact_plan": 0.0,
+ "novel_combo_exec_errors": 277,
+ "novel_combo_avg_calls": 13.9,
+ "trained_apps_n": 0,
+ "by_tag": {
+  "terminal_fix": {
+   "terminal-fix_n": 1,
+   "terminal-fix_pass": 0.0,
+   "terminal-fix_step_acc": 0.0,
+   "terminal-fix_args_acc": 0.0,
+   "terminal-fix_exact_plan": 0.0,
+   "terminal-fix_exec_errors": 7,
+   "terminal-fix_avg_calls": 14.0
+  },
+  "calendar_multi": {
+   "calendar-multi_n": 1,
+   "calendar-multi_pass": 0.0,
+   "calendar-multi_step_acc": 0.7143,
+   "calendar-multi_args_acc": 0.7143,
+   "calendar-multi_exact_plan": 0.0,
+   "calendar-multi_exec_errors": 0,
+   "calendar-multi_avg_calls": 8.0
+  },
+  "text_join_flow": {
+   "text-join-flow_n": 1,
+   "text-join-flow_pass": 0.0,
+   "text-join-flow_step_acc": 0.1667,
+   "text-join-flow_args_acc": 0.0,
+   "text-join-flow_exact_plan": 0.0,
+   "text-join-flow_exec_errors": 2,
+   "text-join-flow_avg_calls": 7.0
+  }
+ },
+ "n_total": 60,
+ "adapter": "/mnt/data/projects/chap11/ma_bench/models/ma_sft_web",
+ "model": "/mnt/data/models/Qwen3-0.6B",
+ "elapsed_s": 2424.3
+}
+MA_EVAL_OK /mnt/data/projects/chap11/ma_bench/results/sft_web_test_shard1.json
+[W807 18:50:21.992658352 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

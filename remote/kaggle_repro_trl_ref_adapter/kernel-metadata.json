@@ -1,0 +1,13 @@
+{
+  "id": "meredith10pi/trl-1-9-2-ref-adapter-silent-no-op-repro",
+  "title": "TRL 1.9.2 ref adapter silent no-op repro",
+  "language": "python",
+  "kernel_type": "script",
+  "code_file": "main.py",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "competition_sources": [],
+  "dataset_sources": [],
+  "kernel_sources": []
+}

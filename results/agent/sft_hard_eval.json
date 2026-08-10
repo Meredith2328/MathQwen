@@ -1,0 +1,1760 @@
+{
+  "num_samples": 150,
+  "format_accuracy": 1.0,
+  "tool_name_accuracy": 1.0,
+  "args_accuracy": 1.0,
+  "full_accuracy": 1.0,
+  "per_sample": [
+    {
+      "query": "What time is it right now in Tokyo?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Asia/Tokyo\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 536 / 884? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "536 / 884"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"536 / 884\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "tool": "web_search",
+      "args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"climate change\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a client call for next Monday 2 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "client call",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"client call\", \"time\": \"next Monday 2 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Sydney tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Sydney"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Sydney\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a design review for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "design review",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"design review\", \"time\": \"Friday 3 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 4429 EUR to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "4429",
+        "from_currency": "EUR",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"4429\", \"from_currency\": \"EUR\", \"to_currency\": \"CNY\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Ada Lovelace\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 2592 EUR to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "2592",
+        "from_currency": "EUR",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"2592\", \"from_currency\": \"EUR\", \"to_currency\": \"CNY\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in New York tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "New York"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"New York\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'thank you' into German.",
+      "tool": "translate",
+      "args": {
+        "text": "thank you",
+        "target_language": "German"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"thank you\", \"target_language\": \"German\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"America/New_York\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "tool": "web_search",
+      "args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"climate change\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Australia/Sydney\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a sprint planning for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "sprint planning",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"sprint planning\", \"time\": \"Friday 3 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 42 miles to kilometers.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "42",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"42\", \"from_unit\": \"miles\", \"to_unit\": \"kilometers\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 642 * 465? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "642 * 465"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"642 * 465\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Asia/Tokyo\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 22 miles to kilometers.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "22",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"22\", \"from_unit\": \"miles\", \"to_unit\": \"kilometers\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'thank you' into French.",
+      "tool": "translate",
+      "args": {
+        "text": "thank you",
+        "target_language": "French"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"thank you\", \"target_language\": \"French\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 2783 USD to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "2783",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"2783\", \"from_currency\": \"USD\", \"to_currency\": \"CNY\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 6 meters to feet.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "6",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"6\", \"from_unit\": \"meters\", \"to_unit\": \"feet\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in London?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Europe/London\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Isaac Newton\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Sydney tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Sydney"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Sydney\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into Spanish.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Spanish"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"good morning\", \"target_language\": \"Spanish\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Isaac Newton\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'thank you' into Spanish.",
+      "tool": "translate",
+      "args": {
+        "text": "thank you",
+        "target_language": "Spanish"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"thank you\", \"target_language\": \"Spanish\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to David with subject 'Project update' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "David",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"David\", \"subject\": \"Project update\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Asia/Shanghai\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 447 * 672? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "447 * 672"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"447 * 672\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in London?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Europe/London\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a sprint planning for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "sprint planning",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"sprint planning\", \"time\": \"Friday 3 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Isaac Newton\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 78 celsius to fahrenheit.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "78",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"78\", \"from_unit\": \"celsius\", \"to_unit\": \"fahrenheit\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 37 miles to kilometers.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "37",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"37\", \"from_unit\": \"miles\", \"to_unit\": \"kilometers\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Ada Lovelace\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 4445 CNY to USD.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "4445",
+        "from_currency": "CNY",
+        "to_currency": "USD"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"4445\", \"from_currency\": \"CNY\", \"to_currency\": \"USD\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into Japanese.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"good morning\", \"target_language\": \"Japanese\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Ada Lovelace\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about AI.",
+      "tool": "web_search",
+      "args": {
+        "query": "AI"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"AI\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 4146 EUR to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "4146",
+        "from_currency": "EUR",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"4146\", \"from_currency\": \"EUR\", \"to_currency\": \"CNY\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to Carol with subject 'Project update' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Carol",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Carol\", \"subject\": \"Project update\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Shanghai tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Shanghai"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Shanghai\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 3033 USD to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "3033",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"3033\", \"from_currency\": \"USD\", \"to_currency\": \"CNY\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 9:45 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "9:45 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"9:45 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "London"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"London\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'hello' into French.",
+      "tool": "translate",
+      "args": {
+        "text": "hello",
+        "target_language": "French"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"hello\", \"target_language\": \"French\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'see you later' into Japanese.",
+      "tool": "translate",
+      "args": {
+        "text": "see you later",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"see you later\", \"target_language\": \"Japanese\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Asia/Shanghai\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Asia/Shanghai\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into German.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "German"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"good morning\", \"target_language\": \"German\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Galileo Galilei\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a sprint planning for tomorrow 10 AM.",
+      "tool": "calendar",
+      "args": {
+        "title": "sprint planning",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"sprint planning\", \"time\": \"tomorrow 10 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 265 / 254? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "265 / 254"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"265 / 254\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 3614 EUR to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "3614",
+        "from_currency": "EUR",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"3614\", \"from_currency\": \"EUR\", \"to_currency\": \"CNY\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Shanghai tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Shanghai"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Shanghai\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 31 meters to feet.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "31",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"31\", \"from_unit\": \"meters\", \"to_unit\": \"feet\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about quantum computing.",
+      "tool": "web_search",
+      "args": {
+        "query": "quantum computing"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"quantum computing\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about AI.",
+      "tool": "web_search",
+      "args": {
+        "query": "AI"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"AI\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a sprint planning for tomorrow 10 AM.",
+      "tool": "calendar",
+      "args": {
+        "title": "sprint planning",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"sprint planning\", \"time\": \"tomorrow 10 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into Spanish.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Spanish"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"good morning\", \"target_language\": \"Spanish\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"team standup\", \"time\": \"Friday 3 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a team standup for next Monday 2 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "team standup",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"team standup\", \"time\": \"next Monday 2 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"America/New_York\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Remind me to water plants at 5 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "water plants",
+        "time": "5 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"water plants\", \"time\": \"5 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 24 meters to feet.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "24",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"24\", \"from_unit\": \"meters\", \"to_unit\": \"feet\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"team standup\", \"time\": \"Friday 3 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to Alice with subject 'Meeting notes' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Alice",
+        "subject": "Meeting notes",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Alice\", \"subject\": \"Meeting notes\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in New York tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "New York"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"New York\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in London?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Europe/London\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 6:45 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "6:45 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"6:45 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 602 * 26? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "602 * 26"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"602 * 26\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 6:45 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "6:45 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"6:45 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 40 kilograms to pounds.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "40",
+        "from_unit": "kilograms",
+        "to_unit": "pounds"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"40\", \"from_unit\": \"kilograms\", \"to_unit\": \"pounds\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about stock market.",
+      "tool": "web_search",
+      "args": {
+        "query": "stock market"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"stock market\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Remind me to call mom at 8 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "call mom",
+        "time": "8 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"call mom\", \"time\": \"8 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about AI.",
+      "tool": "web_search",
+      "args": {
+        "query": "AI"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"AI\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Beijing tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Beijing"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Beijing\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Alan Turing from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Alan Turing"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Alan Turing\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 2 miles to kilometers.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "2",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"2\", \"from_unit\": \"miles\", \"to_unit\": \"kilometers\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"team standup\", \"time\": \"Friday 3 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in London?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Europe/London\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Australia/Sydney\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'hello' into German.",
+      "tool": "translate",
+      "args": {
+        "text": "hello",
+        "target_language": "German"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"hello\", \"target_language\": \"German\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "tool": "web_search",
+      "args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"climate change\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into Japanese.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"good morning\", \"target_language\": \"Japanese\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a sprint planning for next Monday 2 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "sprint planning",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"sprint planning\", \"time\": \"next Monday 2 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Remind me to buy milk at 7 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "buy milk",
+        "time": "7 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"buy milk\", \"time\": \"7 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "tool": "web_search",
+      "args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"climate change\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'thank you' into French.",
+      "tool": "translate",
+      "args": {
+        "text": "thank you",
+        "target_language": "French"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"thank you\", \"target_language\": \"French\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"America/New_York\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to Alice with subject 'Meeting notes' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Alice",
+        "subject": "Meeting notes",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Alice\", \"subject\": \"Meeting notes\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 96 meters to feet.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "96",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"96\", \"from_unit\": \"meters\", \"to_unit\": \"feet\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a design review for tomorrow 10 AM.",
+      "tool": "calendar",
+      "args": {
+        "title": "design review",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calendar\", \"arguments\": {\"title\": \"design review\", \"time\": \"tomorrow 10 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 17 celsius to fahrenheit.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "17",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"17\", \"from_unit\": \"celsius\", \"to_unit\": \"fahrenheit\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Asia/Tokyo\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"America/New_York\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 7:30 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "7:30 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"7:30 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 69 celsius to fahrenheit.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "69",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"69\", \"from_unit\": \"celsius\", \"to_unit\": \"fahrenheit\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Tokyo tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Tokyo"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Tokyo\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 7:15 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "7:15 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"7:15 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 6:00 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "6:00 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"6:00 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 9:45 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "9:45 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"9:45 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Isaac Newton\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Remind me to call mom at 6 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "call mom",
+        "time": "6 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"call mom\", \"time\": \"6 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Asia/Shanghai\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to Emma with subject 'Invoice' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Emma",
+        "subject": "Invoice",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Emma\", \"subject\": \"Invoice\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 7:00 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "7:00 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"7:00 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into Japanese.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"good morning\", \"target_language\": \"Japanese\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to Bob with subject 'Meeting notes' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Bob",
+        "subject": "Meeting notes",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Bob\", \"subject\": \"Meeting notes\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Beijing tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Beijing"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Beijing\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 3554 USD to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "3554",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"currency_converter\", \"arguments\": {\"amount\": \"3554\", \"from_currency\": \"USD\", \"to_currency\": \"CNY\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Galileo Galilei\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Galileo Galilei\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Remind me to pay bills at 5 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "pay bills",
+        "time": "5 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"pay bills\", \"time\": \"5 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Alan Turing from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Alan Turing"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Alan Turing\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 238 * 559? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "238 * 559"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"238 * 559\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in New York tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "New York"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"New York\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 757 / 845? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "757 / 845"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"757 / 845\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Beijing tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Beijing"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Beijing\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to Carol with subject 'Meeting notes' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Carol",
+        "subject": "Meeting notes",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Carol\", \"subject\": \"Meeting notes\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 140 - 969? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "140 - 969"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"140 - 969\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about stock market.",
+      "tool": "web_search",
+      "args": {
+        "query": "stock market"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"stock market\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Asia/Shanghai\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Remind me to buy milk at 6 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "buy milk",
+        "time": "6 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"buy milk\", \"time\": \"6 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "tool": "web_search",
+      "args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"climate change\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 27 miles to kilometers.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "27",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"27\", \"from_unit\": \"miles\", \"to_unit\": \"kilometers\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Asia/Tokyo\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 699 + 969? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "699 + 969"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"699 + 969\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into Japanese.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"good morning\", \"target_language\": \"Japanese\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Tokyo tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Tokyo"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Tokyo\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 7:00 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "7:00 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"7:00 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to Bob with subject 'Project update' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Bob",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Bob\", \"subject\": \"Project update\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to David with subject 'Project update' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "David",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"David\", \"subject\": \"Project update\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Remind me to buy milk at 7 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "buy milk",
+        "time": "7 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"buy milk\", \"time\": \"7 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to Bob with subject 'Project update' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Bob",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Bob\", \"subject\": \"Project update\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Australia/Sydney\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to Bob with subject 'Hello' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Bob",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"email_sender\", \"arguments\": {\"to\": \"Bob\", \"subject\": \"Hello\", \"body\": \"We are on track.\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 58 meters to feet.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "58",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"unit_converter\", \"arguments\": {\"value\": \"58\", \"from_unit\": \"meters\", \"to_unit\": \"feet\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about stock market.",
+      "tool": "web_search",
+      "args": {
+        "query": "stock market"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"stock market\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"wikipedia\", \"arguments\": {\"query\": \"Ada Lovelace\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 826 + 358? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "826 + 358"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"826 + 358\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"datetime\", \"arguments\": {\"timezone\": \"Australia/Sydney\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Remind me to buy milk at 7 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "buy milk",
+        "time": "7 PM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"reminder\", \"arguments\": {\"text\": \"buy milk\", \"time\": \"7 PM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 7:15 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "7:15 AM"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"alarm\", \"arguments\": {\"time\": \"7:15 AM\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about quantum computing.",
+      "tool": "web_search",
+      "args": {
+        "query": "quantum computing"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"quantum computing\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'hello' into French.",
+      "tool": "translate",
+      "args": {
+        "text": "hello",
+        "target_language": "French"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"translate\", \"arguments\": {\"text\": \"hello\", \"target_language\": \"French\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about Mars mission.",
+      "tool": "web_search",
+      "args": {
+        "query": "Mars mission"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"Mars mission\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Singapore tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Singapore"
+      },
+      "gen": "<think>\n\n</think>\n\n{\"name\": \"weather\", \"arguments\": {\"city\": \"Singapore\"}}",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    }
+  ]
+}

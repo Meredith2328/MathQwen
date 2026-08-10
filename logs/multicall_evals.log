@@ -1,0 +1,7 @@
+=== agent_grpo_hard_fixed ===
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4006.46it/s]
+/tmp/run_multicall.sh: line 2: 176710 Killed                  /mnt/data/envs/ds/bin/python /mnt/data/scripts/step482_eval_multicall.py --adapter /mnt/data/projects/chap11/agent_math/models/$tag --data /mnt/data/projects/chap11/agent_math/data/test_hard.jsonl --n 120 --max-new 512 --max-rounds 8 --out /mnt/data/projects/chap11/results/agent_math/eval_hard_multicall_${tag}.json
+=== agent_grpo_hard_fixed_outcome ===
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5037.57it/s]
+/tmp/run_multicall.sh: line 2: 183499 Killed                  /mnt/data/envs/ds/bin/python /mnt/data/scripts/step482_eval_multicall.py --adapter /mnt/data/projects/chap11/agent_math/models/$tag --data /mnt/data/projects/chap11/agent_math/data/test_hard.jsonl --n 120 --max-new 512 --max-rounds 8 --out /mnt/data/projects/chap11/results/agent_math/eval_hard_multicall_${tag}.json
+ALL_MULTICALL_DONE

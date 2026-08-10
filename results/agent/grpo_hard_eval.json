@@ -1,0 +1,1760 @@
+{
+  "num_samples": 150,
+  "format_accuracy": 0.26,
+  "tool_name_accuracy": 0.18666666666666668,
+  "args_accuracy": 0.09333333333333334,
+  "full_accuracy": 0.09333333333333334,
+  "per_sample": [
+    {
+      "query": "What time is it right now in Tokyo?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Tokyo. Let me think about the tools available. The tools include a calendar, datetime, and weather. The datetime tool has arguments for timezon",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What is 536 / 884? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "536 / 884"
+      },
+      "gen": "<think>\nOkay, the user is asking for the division of 536 by 884. Let me check the available tools. The calculator tool seems perfect here because it takes an expression as an argument. The expression ",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "tool": "web_search",
+      "args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about climate change. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Schedule a client call for next Monday 2 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "client call",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a client call for next Monday at 2 PM. Let me see which tool to use here. The available tools include calendar, reminder, alarm, and others. The calendar tool ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in Sydney tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Sydney"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Sydney tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool seems r",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Schedule a design review for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "design review",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a design review for Friday at 3 PM. Let me check the available tools. The tools listed include 'alarm', 'reminder', 'calendar', 'email_sender', etc. The 'calen",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 4429 EUR to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "4429",
+        "from_currency": "EUR",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 4429 EUR to CNY. Let me check the available tools. There's a unit_converter tool that takes a value, from_unit, and to_unit. The arguments are [\"value\", \"from_u",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Ada Lovelace from Wikipedia and output a single JSON tool call. Let me check the available tools. The tools listed include 'wikipedia' with arguments for a",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 2592 EUR to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "2592",
+        "from_currency": "EUR",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 2592 EUR to CNY. Let me check the available tools. There's a unit_converter tool that takes a value, from_unit, and to_unit. The arguments are [\"value\", \"from_u",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in New York tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "New York"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in New York tomorrow. Let me see which tool I can use here. The available tools include weather, which takes a city argument. The query is about check",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'thank you' into German.",
+      "tool": "translate",
+      "args": {
+        "text": "thank you",
+        "target_language": "German"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'thank you' into German. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"targe",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in New York. Let me think about the tools available. The tools listed include the datetime tool which takes a timezone argument. Since New York is",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "tool": "web_search",
+      "args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about climate change. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Sydney. Let me think about the tools available. The available tools include weather, datetime, unit_converter, currency_converter, web_search, ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Schedule a sprint planning for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "sprint planning",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a sprint planning for Friday at 3 PM. Let me check the available tools. The calendar tool has arguments for title and time. The title would be \"Sprint Planning",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 42 miles to kilometers.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "42",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 42 miles to kilometers. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here wo",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What is 642 * 465? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "642 * 465"
+      },
+      "gen": "<think>\nOkay, the user is asking for the product of 642 and 465. Let me think about how to approach this. The available tools include a calculator, which seems perfect for this. The calculator tool re",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Tokyo. Let me think about the tools available. The tools include a calendar, datetime, and weather. The datetime tool has arguments for timezon",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 22 miles to kilometers.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "22",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 22 miles to kilometers. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here wo",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'thank you' into French.",
+      "tool": "translate",
+      "args": {
+        "text": "thank you",
+        "target_language": "French"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'thank you' into French. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"targe",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 2783 USD to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "2783",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 2783 USD to CNY. Let me check the available tools. There's a unit_converter tool that takes a value, from_unit, and to_unit. The arguments are [\"value\", \"from_u",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 6 meters to feet.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "6",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 6 meters to feet. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here would be",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in London?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in London. Let me think about the tools available. The available tools include weather, datetime, unit_converter, currency_converter, web_search, ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Isaac Newton from Wikipedia. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_converter, web_",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in Sydney tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Sydney"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Sydney tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool seems r",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into Spanish.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Spanish"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into Spanish. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"t",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Isaac Newton from Wikipedia. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_converter, web_",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'thank you' into Spanish.",
+      "tool": "translate",
+      "args": {
+        "text": "thank you",
+        "target_language": "Spanish"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'thank you' into Spanish. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"targ",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to David with subject 'Project update' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "David",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to David with the subject 'Project update' and the body that we are on track. Let me check the available tools. There's an email_sender tool that takes to",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Shanghai. Let me think about the tools available. The tools include weather, datetime, unit_converter, currency_converter, etc. The datetime to",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What is 447 * 672? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "447 * 672"
+      },
+      "gen": "<think>\nOkay, the user is asking for the product of 447 and 672. Let me think about how to approach this. The available tools include a calculator, which seems perfect for this. The calculator tool re",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in London?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in London. Let me think about the tools available. The available tools include weather, datetime, unit_converter, currency_converter, web_search, ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Schedule a sprint planning for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "sprint planning",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a sprint planning for Friday at 3 PM. Let me check the available tools. The calendar tool has arguments for title and time. The title would be \"Sprint Planning",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Isaac Newton from Wikipedia. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_converter, web_",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 78 celsius to fahrenheit.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "78",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 78 degrees Celsius to Fahrenheit. Let me think about the tools available. There's a unit converter tool that takes a value, from_unit, and to_unit. The formula ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 37 miles to kilometers.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "37",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 37 miles to kilometers. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here wo",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Ada Lovelace from Wikipedia and output a single JSON tool call. Let me check the available tools. The tools listed include 'wikipedia' with arguments for a",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 4445 CNY to USD.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "4445",
+        "from_currency": "CNY",
+        "to_currency": "USD"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 4445 CNY to USD. Let me check the available tools. There's a currency_converter tool that takes amount, from_currency, and to_currency. The arguments are [\"amou",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into Japanese.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into Japanese. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Ada Lovelace from Wikipedia and output a single JSON tool call. Let me check the available tools. The tools listed include 'wikipedia' with arguments for a",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about AI.",
+      "tool": "web_search",
+      "args": {
+        "query": "AI"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about AI. Let me check the available tools. The web_search tool seems right here. The arguments for web_search are [\"query\"]. So I ne",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 4146 EUR to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "4146",
+        "from_currency": "EUR",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 4146 EUR to CNY. Let me check the available tools. There's a unit_converter tool that takes value, from_unit, and to_unit. The arguments are [\"value\", \"from_uni",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Project update' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Carol",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Carol with the subject 'Project update' and the body that we are on track. Let me check the available tools. There's an email_sender tool that takes to",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in Shanghai tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Shanghai"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Shanghai tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool seems",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 3033 USD to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "3033",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 3033 USD to CNY. Let me check the available tools. There's a unit_converter tool that takes a value, from_unit, and to_unit. The arguments are [\"value\", \"from_u",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Set an alarm for 9:45 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "9:45 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 9:45 AM. Let me check the available tools. There's an alarm tool with the argument \"time\". The required parameter is the time in the format \"time\". Sin",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in London tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "London"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in London tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool's argum",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'hello' into French.",
+      "tool": "translate",
+      "args": {
+        "text": "hello",
+        "target_language": "French"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'hello' into French. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"target_la",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'see you later' into Japanese.",
+      "tool": "translate",
+      "args": {
+        "text": "see you later",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\nOkay, the user wants to translate the phrase \"see you later\" into Japanese. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments ar",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Shanghai. Let me think about the tools available. The tools include weather, datetime, unit_converter, currency_converter, etc. The datetime to",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Shanghai. Let me think about the tools available. The tools include weather, datetime, unit_converter, currency_converter, etc. The datetime to",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into German.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "German"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into German. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"ta",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Galileo Galilei from Wikipedia. Let me check the available tools. The tools listed include the wikipedia tool which takes a query. So I should use that. Th",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a sprint planning for tomorrow 10 AM.",
+      "tool": "calendar",
+      "args": {
+        "title": "sprint planning",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a sprint planning for tomorrow at 10 AM. Let me check the available tools. The tools listed include calendar, reminder, alarm, and email_sender. The calendar t",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What is 265 / 254? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "265 / 254"
+      },
+      "gen": "<think>\nOkay, the user is asking for the result of dividing 265 by 254. Let me check the available tools. The calculator tool seems perfect here because it takes an expression as an argument. The expr",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 3614 EUR to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "3614",
+        "from_currency": "EUR",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 3614 EUR to CNY. Let me check the available tools. There's a unit_converter tool that takes a value, from_unit, and to_unit. The arguments are [\"value\", \"from_u",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in Shanghai tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Shanghai"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Shanghai tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool seems",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 31 meters to feet.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "31",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 31 meters to feet. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here would b",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about quantum computing.",
+      "tool": "web_search",
+      "args": {
+        "query": "quantum computing"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about quantum computing. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, curren",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about AI.",
+      "tool": "web_search",
+      "args": {
+        "query": "AI"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about AI. Let me check the available tools. The web_search tool seems right here. The arguments for web_search are [\"query\"]. So I ne",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a sprint planning for tomorrow 10 AM.",
+      "tool": "calendar",
+      "args": {
+        "title": "sprint planning",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a sprint planning for tomorrow at 10 AM. Let me check the available tools. The tools listed include calendar, reminder, alarm, and email_sender. The calendar t",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into Spanish.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Spanish"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into Spanish. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"t",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for Friday at 3 PM. Let me check the available tools. The tools listed include things like calendar, reminder, alarm, etc. The calendar tool has",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Schedule a team standup for next Monday 2 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "team standup",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for next Monday at 2 PM. Let me check the available tools. The alarm tool has arguments for time, so that's perfect. The name would be \"alarm\" w",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in New York. Let me think about the tools available. The tools listed include the datetime tool which takes a timezone argument. Since New York is",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Remind me to water plants at 5 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "water plants",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to water plants at 5 PM. Let me check the available tools. There's an alarm tool that takes a time argument. The parameters needed are the time in the corre",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Convert 24 meters to feet.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "24",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 24 meters to feet. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here would b",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for Friday at 3 PM. Let me check the available tools. The tools listed include things like calendar, reminder, alarm, etc. The calendar tool has",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Send an email to Alice with subject 'Meeting notes' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Alice",
+        "subject": "Meeting notes",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Alice with the subject 'Meeting notes' and the body that we are on track. Let me check the available tools. There's an email_sender tool that takes to,",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in New York tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "New York"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in New York tomorrow. Let me see which tool I can use here. The available tools include weather, which takes a city argument. The query is about check",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in London?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in London. Let me think about the tools available. The available tools include weather, datetime, unit_converter, currency_converter, web_search, ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Set an alarm for 6:45 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "6:45 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 6:45 AM. Let me check the available tools. There's an alarm tool with the argument \"time\". The required parameter is the time in the format \"time\". Sin",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What is 602 * 26? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "602 * 26"
+      },
+      "gen": "<think>\nOkay, the user is asking for the product of 602 and 26. Let me think about how to approach this. The available tools include a calculator, which seems perfect for this. The calculator tool req",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Set an alarm for 6:45 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "6:45 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 6:45 AM. Let me check the available tools. There's an alarm tool with the argument \"time\". The required parameter is the time in the format \"time\". Sin",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 40 kilograms to pounds.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "40",
+        "from_unit": "kilograms",
+        "to_unit": "pounds"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 40 kilograms to pounds. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here wo",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about stock market.",
+      "tool": "web_search",
+      "args": {
+        "query": "stock market"
+      },
+      "gen": "<think>\nOkay, the user wants me to search the web for the latest news about the stock market. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, curr",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Remind me to call mom at 8 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "call mom",
+        "time": "8 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to call mom at 8 PM. Let me check the available tools. There's a reminder tool with arguments \"text\" and \"time\". The text here is \"call mom\" and the time is",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about AI.",
+      "tool": "web_search",
+      "args": {
+        "query": "AI"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about AI. Let me check the available tools. The web_search tool seems right here. The arguments for web_search are [\"query\"]. So I ne",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Beijing tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Beijing"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Beijing tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool's argu",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Summarize Alan Turing from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Alan Turing"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Alan Turing from Wikipedia. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_converter, web_s",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 2 miles to kilometers.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "2",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 2 miles to kilometers. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here wou",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Schedule a team standup for Friday 3 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "team standup",
+        "time": "Friday 3 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a team standup for Friday at 3 PM. Let me check the available tools. The tools listed include things like calendar, reminder, alarm, etc. The calendar tool has",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in London?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Europe/London"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in London. Let me think about the tools available. The available tools include weather, datetime, unit_converter, currency_converter, web_search, ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Sydney. Let me think about the tools available. The available tools include weather, datetime, unit_converter, currency_converter, web_search, ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'hello' into German.",
+      "tool": "translate",
+      "args": {
+        "text": "hello",
+        "target_language": "German"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'hello' into German. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"target_la",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "tool": "web_search",
+      "args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about climate change. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into Japanese.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into Japanese. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Schedule a sprint planning for next Monday 2 PM.",
+      "tool": "calendar",
+      "args": {
+        "title": "sprint planning",
+        "time": "next Monday 2 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a sprint planning for next Monday at 2 PM. Let me check the available tools. The alarm tool has arguments for time, so that's perfect. The name would be \"alarm",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Remind me to buy milk at 7 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "buy milk",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to buy milk at 7 PM. Let me check the available tools. There's an alarm tool that takes a time argument. The parameters needed are the time in the correct f",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "tool": "web_search",
+      "args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about climate change. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'thank you' into French.",
+      "tool": "translate",
+      "args": {
+        "text": "thank you",
+        "target_language": "French"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'thank you' into French. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"targe",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in New York. Let me think about the tools available. The tools listed include the datetime tool which takes a timezone argument. Since New York is",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Send an email to Alice with subject 'Meeting notes' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Alice",
+        "subject": "Meeting notes",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Alice with the subject 'Meeting notes' and the body that we are on track. Let me check the available tools. There's an email_sender tool that takes to,",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 96 meters to feet.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "96",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 96 meters to feet. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here would b",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Schedule a design review for tomorrow 10 AM.",
+      "tool": "calendar",
+      "args": {
+        "title": "design review",
+        "time": "tomorrow 10 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to schedule a design review for tomorrow at 10 AM. Let me check the available tools. The tools listed include calendar, reminder, alarm, and email_sender. The calendar too",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 17 celsius to fahrenheit.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "17",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 17 degrees Celsius to Fahrenheit. Let me think about the tools available. There's a unit converter tool that takes a value, from_unit, and to_unit. The formula ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Tokyo. Let me think about the tools available. The tools include a calendar, datetime, and weather. The datetime tool has arguments for timezon",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in New_York?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "America/New_York"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in New York. Let me think about the tools available. The tools listed include the datetime tool which takes a timezone argument. Since New York is",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Set an alarm for 7:30 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "7:30 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 7:30 AM. Let me check the available tools. There's an alarm tool with the argument \"time\". The required parameter is the time in the format \"time\". The",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 69 celsius to fahrenheit.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "69",
+        "from_unit": "celsius",
+        "to_unit": "fahrenheit"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 69 degrees Celsius to Fahrenheit. Let me think about the tools available. There's a unit converter tool that takes a value, from_unit, and to_unit. The formula ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in Tokyo tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Tokyo"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Tokyo tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool seems re",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Set an alarm for 7:15 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "7:15 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 7:15 AM. Let me check the available tools. There's an alarm tool with the argument \"time\". The required parameter is the time in the format \"time\". The",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Set an alarm for 6:00 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "6:00 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 6:00 AM. Let me check the available tools. There's an alarm tool with the argument \"time\". The required parameter is the time, which should be in a JSO",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 9:45 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "9:45 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 9:45 AM. Let me check the available tools. There's an alarm tool with the argument \"time\". The required parameter is the time in the format \"time\". Sin",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Summarize Isaac Newton from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Isaac Newton"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Isaac Newton from Wikipedia. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_converter, web_",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Remind me to call mom at 6 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "call mom",
+        "time": "6 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to call mom at 6 PM. Let me check the available tools. There's a reminder tool with arguments \"text\" and \"time\". The text here is \"call mom\" and the time is",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Shanghai. Let me think about the tools available. The tools include weather, datetime, unit_converter, currency_converter, etc. The datetime to",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Send an email to Emma with subject 'Invoice' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Emma",
+        "subject": "Invoice",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Emma with the subject 'Invoice' and the body that we are on track. Let me check the available tools. There's an email_sender tool that takes to, subjec",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Set an alarm for 7:00 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "7:00 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 7:00 AM. Let me check the available tools. There's an alarm tool with the argument \"time\". The required parameter is the time in the format \"time\". The",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'good morning' into Japanese.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into Japanese. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Send an email to Bob with subject 'Meeting notes' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Bob",
+        "subject": "Meeting notes",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Bob with the subject 'Meeting notes' stating that we are on track. Let me check the available tools. There's an email_sender tool that takes to, subjec",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in Beijing tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Beijing"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Beijing tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool's argu",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 3554 USD to CNY.",
+      "tool": "currency_converter",
+      "args": {
+        "amount": "3554",
+        "from_currency": "USD",
+        "to_currency": "CNY"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 3554 USD to CNY. Let me check the available tools. There's a unit_converter tool that takes a value, from_unit, and to_unit. The arguments are [\"value\", \"from_u",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Galileo Galilei from Wikipedia. Let me check the available tools. The tools listed include the wikipedia tool which takes a query. So I should use that. Th",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Galileo Galilei from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Galileo Galilei"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Galileo Galilei from Wikipedia. Let me check the available tools. The tools listed include the wikipedia tool which takes a query. So I should use that. Th",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Remind me to pay bills at 5 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "pay bills",
+        "time": "5 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to pay bills at 5 PM. Let me check the available tools. There's a reminder tool with arguments \"text\" and \"time\". The text here is \"pay bills\" and the time ",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Summarize Alan Turing from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Alan Turing"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Alan Turing from Wikipedia. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_converter, web_s",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What is 238 * 559? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "238 * 559"
+      },
+      "gen": "<think>\nOkay, the user is asking for the product of 238 and 559. Let me check the available tools. The calculator tool seems perfect here because it takes an expression as an argument. The expression ",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in New York tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "New York"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in New York tomorrow. Let me see which tool I can use here. The available tools include weather, which takes a city argument. The query is about check",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What is 757 / 845? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "757 / 845"
+      },
+      "gen": "<think>\nOkay, the user is asking for the division of 757 by 845. Let me check the available tools. The calculator tool seems perfect here because it takes an expression as an argument. The expression ",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Check the weather in Beijing tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Beijing"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Beijing tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool's argu",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Send an email to Carol with subject 'Meeting notes' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Carol",
+        "subject": "Meeting notes",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Carol with the subject 'Meeting notes' and the body that we are on track. Let me check the available tools. There's an email_sender tool that takes to,",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What is 140 - 969? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "140 - 969"
+      },
+      "gen": "<think>\nOkay, the user is asking for the result of 140 minus 969. Let me check the available tools. The calculator tool seems perfect here because it takes an expression as an argument. The expression",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about stock market.",
+      "tool": "web_search",
+      "args": {
+        "query": "stock market"
+      },
+      "gen": "<think>\nOkay, the user wants me to search the web for the latest news about the stock market. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, curr",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in Shanghai?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Shanghai"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Shanghai. Let me think about the tools available. The tools include weather, datetime, unit_converter, currency_converter, etc. The datetime to",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Remind me to buy milk at 6 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "buy milk",
+        "time": "6 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to buy milk at 6 PM. Let me check the available tools. There's an alarm tool that takes a time argument. The parameters needed are the time in the correct f",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about climate change.",
+      "tool": "web_search",
+      "args": {
+        "query": "climate change"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about climate change. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, currency_",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 27 miles to kilometers.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "27",
+        "from_unit": "miles",
+        "to_unit": "kilometers"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 27 miles to kilometers. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here wo",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in Tokyo?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Asia/Tokyo"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Tokyo. Let me think about the tools available. The tools include a calendar, datetime, and weather. The datetime tool has arguments for timezon",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What is 699 + 969? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "699 + 969"
+      },
+      "gen": "<think>\nOkay, the user is asking to calculate 699 plus 969. Let me check the available tools. The calculator tool seems perfect here because it takes an expression as an argument. The expression is st",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "Translate 'good morning' into Japanese.",
+      "tool": "translate",
+      "args": {
+        "text": "good morning",
+        "target_language": "Japanese"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'good morning' into Japanese. Let me check the available tools. There's a translate tool that takes a text and a target language. The arguments are [\"text\", \"",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in Tokyo tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Tokyo"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Tokyo tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool seems re",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Set an alarm for 7:00 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "7:00 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 7:00 AM. Let me check the available tools. There's an alarm tool with the argument \"time\". The required parameter is the time in the format \"time\". The",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Send an email to Bob with subject 'Project update' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Bob",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Bob with the subject 'Project update' and the body that we are on track. Let me check the available tools. There's an email_sender tool that takes to, ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Send an email to David with subject 'Project update' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "David",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to David with the subject 'Project update' and the body that we are on track. Let me check the available tools. There's an email_sender tool that takes to",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Remind me to buy milk at 7 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "buy milk",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to buy milk at 7 PM. Let me check the available tools. There's an alarm tool that takes a time argument. The parameters needed are the time in the correct f",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Send an email to Bob with subject 'Project update' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Bob",
+        "subject": "Project update",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Bob with the subject 'Project update' and the body that we are on track. Let me check the available tools. There's an email_sender tool that takes to, ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Sydney. Let me think about the tools available. The available tools include weather, datetime, unit_converter, currency_converter, web_search, ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Send an email to Bob with subject 'Hello' saying we are on track.",
+      "tool": "email_sender",
+      "args": {
+        "to": "Bob",
+        "subject": "Hello",
+        "body": "We are on track."
+      },
+      "gen": "<think>\nOkay, the user wants to send an email to Bob with the subject 'Hello' and the body that they are on track. Let me check the available tools. There's an email_sender tool that takes to, subject",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Convert 58 meters to feet.",
+      "tool": "unit_converter",
+      "args": {
+        "value": "58",
+        "from_unit": "meters",
+        "to_unit": "feet"
+      },
+      "gen": "<think>\nOkay, the user wants to convert 58 meters to feet. Let me think about the tools available. There's a unit_converter tool that takes a value, from_unit, and to_unit. The expression here would b",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about stock market.",
+      "tool": "web_search",
+      "args": {
+        "query": "stock market"
+      },
+      "gen": "<think>\nOkay, the user wants me to search the web for the latest news about the stock market. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, curr",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Summarize Ada Lovelace from Wikipedia.",
+      "tool": "wikipedia",
+      "args": {
+        "query": "Ada Lovelace"
+      },
+      "gen": "<think>\nOkay, the user wants me to summarize Ada Lovelace from Wikipedia and output a single JSON tool call. Let me check the available tools. The tools listed include 'wikipedia' with arguments for a",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "What is 826 + 358? Calculate it for me.",
+      "tool": "calculator",
+      "args": {
+        "expression": "826 + 358"
+      },
+      "gen": "<think>\nOkay, the user is asking to calculate 826 plus 358. Let me check the available tools. The calculator tool seems perfect here because it takes an expression as an argument. The expression is st",
+      "name_ok": true,
+      "arg_ok": true,
+      "fmt_ok": true
+    },
+    {
+      "query": "What time is it right now in Sydney?",
+      "tool": "datetime",
+      "args": {
+        "timezone": "Australia/Sydney"
+      },
+      "gen": "<think>\nOkay, the user is asking for the current time in Sydney. Let me think about the tools available. The available tools include weather, datetime, unit_converter, currency_converter, web_search, ",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Remind me to buy milk at 7 PM.",
+      "tool": "reminder",
+      "args": {
+        "text": "buy milk",
+        "time": "7 PM"
+      },
+      "gen": "<think>\nOkay, the user wants to remind them to buy milk at 7 PM. Let me check the available tools. There's an alarm tool that takes a time argument. The parameters needed are the time in the format \"t",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Set an alarm for 7:15 AM.",
+      "tool": "alarm",
+      "args": {
+        "time": "7:15 AM"
+      },
+      "gen": "<think>\nOkay, the user wants to set an alarm for 7:15 AM. Let me check the available tools. There's an alarm tool with the argument \"time\". The required parameter is the time in the format \"time\". The",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Search the web for the latest news about quantum computing.",
+      "tool": "web_search",
+      "args": {
+        "query": "quantum computing"
+      },
+      "gen": "<think>\nOkay, the user wants to search the web for the latest news about quantum computing. Let me check the available tools. The tools listed are calculator, weather, datetime, unit_converter, curren",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Translate 'hello' into French.",
+      "tool": "translate",
+      "args": {
+        "text": "hello",
+        "target_language": "French"
+      },
+      "gen": "<think>\nOkay, the user wants to translate 'hello' into French. Let me check the available tools. There's a translate tool that takes 'text' and 'target_language'. The arguments are straightforward. Th",
+      "name_ok": true,
+      "arg_ok": false,
+      "fmt_ok": true
+    },
+    {
+      "query": "Search the web for the latest news about Mars mission.",
+      "tool": "web_search",
+      "args": {
+        "query": "Mars mission"
+      },
+      "gen": "<think>\nOkay, the user wants me to search the web for the latest news about Mars missions. Let me check the available tools. The tools listed are calculator, weather, datetime, unit converter, currenc",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    },
+    {
+      "query": "Check the weather in Singapore tomorrow.",
+      "tool": "weather",
+      "args": {
+        "city": "Singapore"
+      },
+      "gen": "<think>\nOkay, the user wants to check the weather in Singapore tomorrow. Let me see which tool I can use here. The available tools include weather, datetime, unit_converter, etc. The weather tool seem",
+      "name_ok": false,
+      "arg_ok": false,
+      "fmt_ok": false
+    }
+  ]
+}

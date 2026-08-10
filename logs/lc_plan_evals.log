@@ -1,0 +1,13 @@
+=== longchain: base ===
+FINAL tool=0.742 final=0.000 solved=0.000 step=0.187 allsteps=None
+=== longchain: sft ===
+FINAL tool=1.000 final=0.983 solved=0.983 step=0.998 allsteps=0.983
+=== longchain: grpo ===
+FINAL tool=1.000 final=0.983 solved=0.983 step=0.998 allsteps=0.983
+=== planning: base ===
+FINAL tool=0.167 final=0.042 solved=0.042 step=0.096 allsteps=0.033
+=== planning: sft ===
+FINAL tool=1.000 final=0.975 solved=0.975 step=0.986 allsteps=0.975
+=== planning: grpo ===
+FINAL tool=1.000 final=0.975 solved=0.975 step=0.986 allsteps=0.975
+LC_PLAN_EVALS_DONE

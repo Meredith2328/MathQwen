@@ -1,0 +1,31 @@
+The following values were not passed to `accelerate launch` and had defaults used instead:
+		More than one GPU was found, enabling multi-GPU training.
+		If this was unintended please pass in `--num_processes=1`.
+	`--num_machines` was set to a value of `1`
+	`--mixed_precision` was set to a value of `'no'`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+GRPO n_train: 18 tags: 18
+GRPO n_train: 18 tags: 18
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4111.70it/s]
+Loading weights:  97%|█████████▋| 301/311 [00:00<00:00, 2996.71it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2893.23it/s]
+MERGED_INIT_ADAPTER /mnt/data/projects/chap11/ma_bench/models/ma_sft
+MERGED_INIT_ADAPTER /mnt/data/projects/chap11/ma_bench/models/ma_sft
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+  0%|          | 0/3 [00:00<?, ?it/s][rank0]:[W807 08:27:01.986543823 reducer.cpp:1431] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[rank1]:[W807 08:27:01.989688029 reducer.cpp:1431] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+ 33%|███▎      | 1/3 [00:27<00:55, 27.61s/it]                                             {'loss': '-0.07137', 'grad_norm': '1.354', 'learning_rate': '5e-06', 'num_tokens': '1.57e+04', 'completions/mean_length': '533.2', 'completions/min_length': '435', 'completions/max_length': '593', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '533.2', 'completions/min_terminated_length': '435', 'completions/max_terminated_length': '593', 'rewards/reward_fn/mean': '0.2125', 'rewards/reward_fn/std': '0.2462', 'reward': '0.2125', 'reward_std': '0.2462', 'frac_reward_zero_std': '0', 'kl': '0', 'entropy': '0.2168', 'clip_ratio/low_mean': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/region_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0', 'step_time': '27.32', 'epoch': '0.02778'}
+ 33%|███▎      | 1/3 [00:27<00:55, 27.61s/it] 67%|██████▋   | 2/3 [00:28<00:11, 11.74s/it]                                             {'loss': '-0.03133', 'grad_norm': '1.671', 'learning_rate': '3.333e-06', 'kl': '0.002128', 'entropy': '0.2453', 'clip_ratio/low_mean': '0.004525', 'clip_ratio/high_mean': '0.00543', 'clip_ratio/region_mean': '0.009955', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0.01111', 'step_time': '0.5114', 'epoch': '0.05556'}
+ 67%|██████▋   | 2/3 [00:28<00:11, 11.74s/it]100%|██████████| 3/3 [01:58<00:00, 47.48s/it]                                             {'loss': '0.3559', 'grad_norm': '1.234', 'learning_rate': '1.667e-06', 'num_tokens': '3.366e+04', 'completions/mean_length': '1122', 'completions/min_length': '527', 'completions/max_length': '2044', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '1122', 'completions/min_terminated_length': '527', 'completions/max_terminated_length': '2044', 'rewards/reward_fn/mean': '0.4925', 'rewards/reward_fn/std': '0.3148', 'reward': '0.4925', 'reward_std': '0.3148', 'frac_reward_zero_std': '0', 'kl': '0.00103', 'entropy': '0.4188', 'clip_ratio/low_mean': '0.001523', 'clip_ratio/high_mean': '0.001523', 'clip_ratio/region_mean': '0.003046', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0.006873', 'step_time': '89.75', 'epoch': '0.08333'}
+100%|██████████| 3/3 [01:58<00:00, 47.48s/it]                                             {'train_runtime': '118.6', 'train_samples_per_second': '0.051', 'train_steps_per_second': '0.025', 'train_loss': '0.0844', 'epoch': '0.08333'}
+100%|██████████| 3/3 [01:58<00:00, 47.48s/it]100%|██████████| 3/3 [01:58<00:00, 39.53s/it]
+adapter switch warning: Adapter ref does not exist
+adapter switch warning: Adapter ref does not exist
+ADAPTER_HASH_INIT 7fe934b89d7a0a500d971eb20003aa5b ADAPTER_HASH_OUT 5e6d861343391c4a46e7dab214e9aa77
+MA_GRPO_OK /mnt/data/projects/chap11/ma_bench/models/ma_grpo_smoke2
+ADAPTER_HASH_INIT 7fe934b89d7a0a500d971eb20003aa5b ADAPTER_HASH_OUT 5e6d861343391c4a46e7dab214e9aa77
+MA_GRPO_OK /mnt/data/projects/chap11/ma_bench/models/ma_grpo_smoke2
+[rank0]:[W807 08:28:34.760214712 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[rank1]:[W807 08:28:34.046568207 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W807 08:28:35.075968454 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

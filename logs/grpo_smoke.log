@@ -1,0 +1,26 @@
+The following values were not passed to `accelerate launch` and had defaults used instead:
+		More than one GPU was found, enabling multi-GPU training.
+		If this was unintended please pass in `--num_processes=1`.
+	`--num_machines` was set to a value of `1`
+	`--mixed_precision` was set to a value of `'no'`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+GRPO n_train: 18 tags: 18
+GRPO n_train: 18 tags: 18
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5452.09it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3533.71it/s]
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [01:02<01:02, 62.14s/it]                                             {'loss': '-0.1262', 'grad_norm': '2.178', 'learning_rate': '5e-06', 'num_tokens': '1.596e+04', 'completions/mean_length': '599', 'completions/min_length': '467', 'completions/max_length': '703', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '599', 'completions/min_terminated_length': '467', 'completions/max_terminated_length': '703', 'rewards/reward_fn/mean': '0.2875', 'rewards/reward_fn/std': '0.3326', 'reward': '0.2875', 'reward_std': '0.3326', 'frac_reward_zero_std': '0', 'kl': '0.001518', 'entropy': '0.2238', 'clip_ratio/low_mean': '0.003419', 'clip_ratio/high_mean': '0.003419', 'clip_ratio/region_mean': '0.006838', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0.00569', 'step_time': '62.02', 'epoch': '0.02778'}
+ 50%|█████     | 1/2 [01:02<01:02, 62.14s/it]100%|██████████| 2/2 [01:02<00:00, 26.07s/it]                                             {'loss': '-0.06136', 'grad_norm': '2.202', 'learning_rate': '2.5e-06', 'kl': '0.001881', 'entropy': '0.2255', 'clip_ratio/low_mean': '0.004078', 'clip_ratio/high_mean': '0.006525', 'clip_ratio/region_mean': '0.0106', 'clip_ratio/low_min': '0', 'clip_ratio/high_max': '0.01274', 'step_time': '0.5857', 'epoch': '0.05556'}
+100%|██████████| 2/2 [01:02<00:00, 26.07s/it]                                             {'train_runtime': '63.31', 'train_samples_per_second': '0.063', 'train_steps_per_second': '0.032', 'train_loss': '-0.09378', 'epoch': '0.05556'}
+100%|██████████| 2/2 [01:03<00:00, 26.07s/it]100%|██████████| 2/2 [01:03<00:00, 31.65s/it]
+ADAPTER_HASH_INIT 7fe934b89d7a0a500d971eb20003aa5b ADAPTER_HASH_OUT 7fe934b89d7a0a500d971eb20003aa5b
+WARNING: saved adapter identical to init adapter (save may have failed)
+MA_GRPO_OK /mnt/data/projects/chap11/ma_bench/models/ma_grpo_smoke
+ADAPTER_HASH_INIT 7fe934b89d7a0a500d971eb20003aa5b ADAPTER_HASH_OUT 7fe934b89d7a0a500d971eb20003aa5b
+WARNING: saved adapter identical to init adapter (save may have failed)
+MA_GRPO_OK /mnt/data/projects/chap11/ma_bench/models/ma_grpo_smoke
+[rank0]:[W807 08:24:18.664092178 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[rank1]:[W807 08:24:18.712568887 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W807 08:24:19.773790283 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

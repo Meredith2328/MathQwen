@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3888.26it/s]
+Traceback (most recent call last):
+  File "/mnt/data/scripts/step501_ma_eval.py", line 242, in <module>
+    main()
+  File "/mnt/data/scripts/step501_ma_eval.py", line 212, in main
+    r = run_instance(model, tok, inst, tools, args.max_rounds, args.max_new, args.device)
+  File "/mnt/data/scripts/step501_ma_eval.py", line 140, in run_instance
+    ok, checks = verify_instance(st, inst)
+  File "/mnt/data/scripts/step500_ma_bench.py", line 1117, in verify_instance
+    checks.append(f"fixed_{p['idx']}.py" in state.files and "FIXED" in state.files[f"fixed_{p['idx']}.py"])
+TypeError: argument of type 'NoneType' is not iterable
+[W807 00:52:43.431112752 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

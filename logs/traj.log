@@ -1,0 +1,19 @@
+[base] multitool: 3 turns
+TRAJECTORIES_SAVED /mnt/data/projects/chap11/results/agent_math/traj_base.json
+[sft_multi] hard: 11 turns
+TRAJECTORIES_SAVED /mnt/data/projects/chap11/results/agent_math/traj_sft_multi.json
+[grpo_multi] hard: 11 turns
+TRAJECTORIES_SAVED /mnt/data/projects/chap11/results/agent_math/traj_grpo_multi.json
+[sft_hard] hard: 11 turns
+TRAJECTORIES_SAVED /mnt/data/projects/chap11/results/agent_math/traj_sft_hard.json
+[grpo_hard] hard: 11 turns
+TRAJECTORIES_SAVED /mnt/data/projects/chap11/results/agent_math/traj_grpo_hard.json
+[sft_mt] multitool: 5 turns
+TRAJECTORIES_SAVED /mnt/data/projects/chap11/results/agent_math/traj_sft_mt.json
+[grpo_mt] multitool: 5 turns
+TRAJECTORIES_SAVED /mnt/data/projects/chap11/results/agent_math/traj_grpo_mt.json
+[grpo_lc] longchain: 13 turns
+TRAJECTORIES_SAVED /mnt/data/projects/chap11/results/agent_math/traj_grpo_lc.json
+[grpo_plan] planning: 7 turns
+TRAJECTORIES_SAVED /mnt/data/projects/chap11/results/agent_math/traj_grpo_plan.json
+TRAJ_DONE

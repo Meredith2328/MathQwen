@@ -1,0 +1,4 @@
+/mnt/data/scGRPO_28_DONE
+_launch_train28.sh: line 20: ull: command not found
+/mnt/data/scripts/step464_launch_train28.sh: line 22: syntax error near unexpected token `done'
+/mnt/data/scripts/step464_launch_train28.sh: line 22: `done'

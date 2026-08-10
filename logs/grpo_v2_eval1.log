@@ -1,0 +1,57 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 240/311 [00:00<00:00, 2365.36it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2139.89it/s]
+[20/60] pass=0/20 (0.0%) elapsed=157s
+[40/60] pass=0/40 (0.0%) elapsed=515s
+[60/60] pass=0/60 (0.0%) elapsed=1015s
+{
+ "all_n": 60,
+ "all_pass": 0.0,
+ "all_step_acc": 0.4267,
+ "all_args_acc": 0.2541,
+ "all_exact_plan": 0.1833,
+ "all_exec_errors": 12,
+ "all_avg_calls": 5.3,
+ "web_heldout_n": 0,
+ "novel_combo_n": 60,
+ "novel_combo_pass": 0.0,
+ "novel_combo_step_acc": 0.4267,
+ "novel_combo_args_acc": 0.2541,
+ "novel_combo_exact_plan": 0.1833,
+ "novel_combo_exec_errors": 12,
+ "novel_combo_avg_calls": 5.3,
+ "trained_apps_n": 0,
+ "by_tag": {
+  "terminal_fix": {
+   "terminal-fix_n": 1,
+   "terminal-fix_pass": 0.0,
+   "terminal-fix_step_acc": 0.25,
+   "terminal-fix_args_acc": 0.0,
+   "terminal-fix_exact_plan": 0.0,
+   "terminal-fix_exec_errors": 0,
+   "terminal-fix_avg_calls": 4.0
+  },
+  "calendar_multi": {
+   "calendar-multi_n": 1,
+   "calendar-multi_pass": 0.0,
+   "calendar-multi_step_acc": 0.5,
+   "calendar-multi_args_acc": 0.5,
+   "calendar-multi_exact_plan": 0.0,
+   "calendar-multi_exec_errors": 0,
+   "calendar-multi_avg_calls": 6.0
+  },
+  "text_join_flow": {
+   "text-join-flow_n": 1,
+   "text-join-flow_pass": 0.0,
+   "text-join-flow_step_acc": 0.0,
+   "text-join-flow_args_acc": 0.0,
+   "text-join-flow_exact_plan": 0.0,
+   "text-join-flow_exec_errors": 0,
+   "text-join-flow_avg_calls": 0.0
+  }
+ },
+ "n_total": 60,
+ "adapter": "/mnt/data/projects/chap11/ma_bench/models/ma_grpo_v2",
+ "model": "/mnt/data/models/Qwen3-0.6B",
+ "elapsed_s": 1015.0
+}
+MA_EVAL_OK /mnt/data/projects/chap11/ma_bench/results/grpo_v2_test_shard1.json
+[W807 10:41:47.940628373 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

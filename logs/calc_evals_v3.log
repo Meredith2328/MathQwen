@@ -1,0 +1,8 @@
+=== base ===
+[round 1/3 done] finished=22/100 calls=78
+[round 2/3 done] finished=100/100 calls=78
+FINAL tool=0.780 final=0.590 solved=0.590
+=== grpo ckpt30 ===
+=== grpo ckpt60 ===
+[round 1/3 done] finished=20/100 calls=80
+ALL_DONE

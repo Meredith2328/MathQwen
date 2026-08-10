@@ -1,0 +1,63 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 142/311 [00:00<00:00, 1306.97it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1567.09it/s]
+[20/60] pass=0/20 (0.0%) elapsed=309s
+[40/60] pass=0/40 (0.0%) elapsed=748s
+[60/60] pass=15/60 (25.0%) elapsed=986s
+{
+ "all_n": 60,
+ "all_pass": 0.25,
+ "all_step_acc": 0.5533,
+ "all_args_acc": 0.33,
+ "all_exact_plan": 0.1167,
+ "all_exec_errors": 0,
+ "all_avg_calls": 5.1,
+ "web_heldout_n": 40,
+ "web_heldout_pass": 0.0,
+ "web_heldout_step_acc": 0.735,
+ "web_heldout_args_acc": 0.4,
+ "web_heldout_exact_plan": 0.175,
+ "web_heldout_exec_errors": 0,
+ "web_heldout_avg_calls": 5.0,
+ "novel_combo_n": 20,
+ "novel_combo_pass": 0.75,
+ "novel_combo_step_acc": 0.19,
+ "novel_combo_args_acc": 0.19,
+ "novel_combo_exact_plan": 0.0,
+ "novel_combo_exec_errors": 0,
+ "novel_combo_avg_calls": 5.3,
+ "trained_apps_n": 0,
+ "by_tag": {
+  "web_research": {
+   "web-research_n": 1,
+   "web-research_pass": 0.0,
+   "web-research_step_acc": 1.0,
+   "web-research_args_acc": 0.4,
+   "web-research_exact_plan": 1.0,
+   "web-research_exec_errors": 0,
+   "web-research_avg_calls": 5.0
+  },
+  "web_db": {
+   "web-db_n": 1,
+   "web-db_pass": 0.0,
+   "web-db_step_acc": 0.6,
+   "web-db_args_acc": 0.4,
+   "web-db_exact_plan": 0.0,
+   "web-db_exec_errors": 0,
+   "web-db_avg_calls": 5.0
+  },
+  "multi_app_plan": {
+   "multi-app-plan_n": 1,
+   "multi-app-plan_pass": 0.0,
+   "multi-app-plan_step_acc": 0.2,
+   "multi-app-plan_args_acc": 0.2,
+   "multi-app-plan_exact_plan": 0.0,
+   "multi-app-plan_exec_errors": 0,
+   "multi-app-plan_avg_calls": 5.0
+  }
+ },
+ "n_total": 60,
+ "adapter": "/mnt/data/projects/chap11/ma_bench/models/ma_grpo_v2",
+ "model": "/mnt/data/models/Qwen3-0.6B",
+ "elapsed_s": 986.4
+}
+MA_EVAL_OK /mnt/data/projects/chap11/ma_bench/results/grpo_v2_test_shard0.json
+[W807 10:41:18.202049272 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

@@ -1,0 +1,19 @@
+=== agent_grpo_hard_fixed ===
+ "num_samples": 120,
+ "tool_call_rate": 0.6,
+ "final_answer_accuracy": 0.025,
+ "step_accuracy": 0.2896,
+ "avg_calls": 1.41,
+ "adapter": "/mnt/data/projects/chap11/agent_math/models/agent_grpo_hard_fixed"
+}
+MULTICALL_EVAL_OK
+=== agent_grpo_hard_fixed_outcome ===
+ "num_samples": 120,
+ "tool_call_rate": 0.5833,
+ "final_answer_accuracy": 0.0083,
+ "step_accuracy": 0.2858,
+ "avg_calls": 1.36,
+ "adapter": "/mnt/data/projects/chap11/agent_math/models/agent_grpo_hard_fixed_outcome"
+}
+MULTICALL_EVAL_OK
+ALL_MULTICALL2_DONE

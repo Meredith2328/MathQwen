@@ -252,8 +252,11 @@ Docker/MCP/真实账号，双卡 5090 环境无法复现。我们按同样的方
 
 目标是在双卡 64 GB 显存上跑尽可能大的模型。方案：Qwen2.5-72B-Instruct 用
 bitsandbytes NF4 4-bit 量化（基座约 36 GB）+ LoRA r16，DeepSpeed ZeRO-3 + CPU offload。
-已跑通 40 步 SFT（`qlora/models/qlora_70b_sft/`，train_info 记录峰值显存 17.44 GB、
-loss 收敛）。GSM8K 评估因当前环境无 72B 基座缓存而缺失，待新环境补评。
+已跑通 40 步 SFT（`qlora/models/qlora_70b_sft/`，wall 356 s，torch 峰值分配
+17.44 GB/卡、nvidia-smi 峰值 27176 MiB/卡，loss 2.25→0.07 收敛）。旧环境做过
+一次 100 条 GSM8K 快速评估（`results/qlora/`）：基座 95%，QLoRA-SFT 仅 50%——
+SFT 数据为纯问答格式，模型直接报答案（平均回复 7.5 字符 vs 基座 171），
+在需要逐步推理的题上净退步；新环境因无 72B 基座缓存未复跑。
 
 ---
 

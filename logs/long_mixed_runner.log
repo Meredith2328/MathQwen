@@ -1,0 +1,4 @@
+SFT_LONG_MIXED_DONE
+/mnt/data/scripts/step458_launch_long_mixed.sh: line 35: ull: command not found
+/mnt/data/scripts/step458_launch_long_mixed.sh: line 37: syntax error near unexpected token `done'
+/mnt/data/scripts/step458_launch_long_mixed.sh: line 37: `done'

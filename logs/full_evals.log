@@ -1,0 +1,14 @@
+=========== 1) easy calc test (100) ===========
+FINAL tool=0.780 final=0.590 solved=0.590
+FINAL tool=0.800 final=0.550 solved=0.550
+FINAL tool=1.000 final=1.000 solved=1.000
+FINAL tool=1.000 final=1.000 solved=1.000
+=========== 2) multi-step calc test (120) ===========
+FINAL tool=0.917 final=0.150 solved=0.058 step=0.469 allsteps=0.075
+FINAL tool=1.000 final=1.000 solved=1.000 step=1.000 allsteps=1.000
+FINAL tool=1.000 final=1.000 solved=1.000 step=1.000 allsteps=1.000
+=========== 3) 12-tool transfer (150) ===========
+FINAL fmt=0.880 name=0.880 args=0.367 full=0.367
+FINAL fmt=0.940 name=0.880 args=0.380 full=0.380
+FINAL fmt=0.940 name=0.880 args=0.380 full=0.380
+ALL_EVALS_DONE
