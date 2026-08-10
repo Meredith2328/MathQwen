@@ -1,6 +1,6 @@
 # MathQwen：0.6B 小模型的数学推理与 Agentic RL
 
-> 作者：Meredith2328 · 2026 年 8 月
+> 2026 年 8 月 · 整件事我还写了一篇 [博客](https://meredith2328.github.io/posts/notes/ml/trl-1.9.2-grpo-ref-adapter-silent-noop.html)
 
 **0.6B 的小模型，在两张 RTX 5090 上，到底能不能被强化学习训出像样的数学推理和
 Agent 能力？这个仓库就是这次尝试的完整记录。**
@@ -40,7 +40,7 @@ TRL 自动创建的 `ref` adapter 会继承 `inference_mode=True`，把策略 ad
 - issue：[huggingface/trl#6700](https://github.com/huggingface/trl/issues/6700)
 - PR：[huggingface/trl#6701](https://github.com/huggingface/trl/pull/6701)
 
-坐等审核。来龙去脉我也写了一篇[博客](https://meredith2328.github.io/posts/notes/ml/trl-1.9.2-grpo-ref-adapter-silent-noop.html)。
+坐等审核。
 
 ## 我们做了什么
 
